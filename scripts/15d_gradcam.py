@@ -11,7 +11,7 @@ Além das figuras, uma medida simples por imagem: que fração do "calor" do map
 (laranja-amarelo, saturado e claro). Fração alta num falso alarme = a rede olhou para algo laranja que não era fogo.
 
 Entradas: data/treino_ignis/ (Etapa 11), data/modelos/<rede>_torchvision/modelo.pth, relatorios/12_treino/
-Saídas  : relatorios/15_robustez/gradcam_<rede>/ (grade_*.jpg, mapas/*.jpg, gradcam.csv, resumo.txt)
+Saídas  : relatorios/15_robustez/gradcam_<rede>/ (ou gradcam_<rede>_<sufixo>/), com grade_*.jpg, mapas/, gradcam.csv, resumo.txt
 Uso:
   python scripts/15d_gradcam.py                                  (EfficientNet-B0, a rede escolhida)
   python scripts/15d_gradcam.py --negativos relatorios\\14_negativos\\resultado\\predicoes_efficientnet_b0.csv
@@ -74,7 +74,7 @@ def main():
     if not pesos.exists() or not cfg.exists(): sys.exit(f"[PARADO] faltam pesos ou config de {nome} (Etapa 12).")
     limiar = json.loads(cfg.read_text(encoding="utf-8"))["limiar_calibrado_na_validacao"]
     m = T.criar_rede(a.rede, pre_treinada=False); m.load_state_dict(torch.load(pesos, map_location="cpu")["estado"]); m.eval()
-    sai = RAIZ / "relatorios/15_robustez" / f"gradcam_{a.rede}"; (sai / "mapas").mkdir(parents=True, exist_ok=True)
+    sai = RAIZ / "relatorios/15_robustez" / (f"gradcam_{a.rede}" if a.sufixo == "torchvision" else f"gradcam_{a.rede}_{a.sufixo}"); (sai / "mapas").mkdir(parents=True, exist_ok=True)
 
     # escolhe as imagens: erros do teste + amostra de acertos (pelas predições gravadas na Etapa 12)
     pred = list(csv.DictReader((RAIZ / "relatorios/12_treino" / nome / "predicoes_teste.csv").open(encoding="utf-8")))

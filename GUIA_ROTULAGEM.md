@@ -84,7 +84,7 @@ faróis ou lanternas. Se nada se parece com fogo, marque **nenhuma** ou **outra 
 
 - **Campo com algumas árvores:** é floresta se as árvores dominam a cena; senão, é outros.
 - **Casa no meio do mato:** é casa se a casa é o assunto da foto; se ela aparece pequena na paisagem, é floresta.
-- Foi aqui que a IA mais errou: 81 de 184 imagens tinham ambiente errado, quase sempre "outros" no lugar de floresta.
+- Foi aqui que a IA mais errou: 87 de 400 imagens tinham ambiente errado (81 das 184 da primeira amostra e 6 das 216 restantes), quase sempre "outros" no lugar de floresta.
 
 ## 5. Quando usar "incerto"
 

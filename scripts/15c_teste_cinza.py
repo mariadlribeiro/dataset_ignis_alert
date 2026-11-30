@@ -13,7 +13,7 @@ A rede nunca viu imagem cinza no treino, então alguma queda é esperada: o que 
 imagens mudam (predicoes_<rede>.csv, coluna mudou).
 
 Entradas: data/treino_ignis/ (Etapa 11), data/modelos/<rede>_torchvision/modelo.pth, relatorios/12_treino/
-Saídas  : relatorios/15_robustez/cinza/ (resumo.txt, metricas.csv, predicoes_<rede>.csv)
+Saídas  : relatorios/15_robustez/cinza/ (ou cinza_<sufixo>/ quando --sufixo não é torchvision)
 Uso    : python scripts/15c_teste_cinza.py [--redes efficientnet_b0]
 """
 import argparse, csv, importlib.util, json, sys
@@ -45,7 +45,7 @@ def main():
         sys.exit(f"[PARADO] Não achei {pasta / 'split_manifest.csv'}. Rode antes a Etapa 11.")
     linhas = [l for l in csv.DictReader((pasta / "split_manifest.csv").open(encoding="utf-8")) if l["split"] == a.split]
     y = np.array([int(l["label"] == "Fire") for l in linhas])
-    sai = RAIZ / "relatorios/15_robustez/cinza"; sai.mkdir(parents=True, exist_ok=True)
+    sai = RAIZ / "relatorios/15_robustez" / ("cinza" if a.sufixo == "torchvision" else f"cinza_{a.sufixo}"); sai.mkdir(parents=True, exist_ok=True)
     _, aval = T.transformacoes(224, "nenhum")
     Xc, Xg = [], []
     for l in linhas:

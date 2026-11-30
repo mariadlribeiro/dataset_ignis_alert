@@ -35,6 +35,7 @@ Na raiz do repositório, com o ambiente do projeto (Python 3.12, `torch`, `torch
 | `redes` | treino | Qual arquitetura? ResNet18 × DenseNet121 × EfficientNet-B0, mesmo protocolo | já feita |
 | `aumento` | treino | O aumento de dados ajuda? EfficientNet-B0 com e sem | ~30–50 min |
 | `sementes` | treino | Quanto o resultado muda por acaso? EfficientNet-B0 com 3 sementes | ~1–2 h |
+| `cor` | treino | O aumento de cor (matiz/saturação fortes + 25% em cinza) reduz o alarme falso no pôr do sol sem perder recall? Depois: `14b` e `15c` com `--sufixo cor` e `scripts/17_comparar_cor.py` | ~1 h |
 | `atalho` | avaliação | A rede olha a chama ou o formato? Redes treinadas em 297 fotos quadradas e pequenas | ~3 min |
 | `custo` | avaliação | Quanto custa rodar? Tempo por imagem, parâmetros e tamanho de cada rede | ~5 min |
 

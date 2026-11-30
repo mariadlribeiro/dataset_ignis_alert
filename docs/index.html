@@ -1083,7 +1083,7 @@ footer p{margin:0 0 6px}
   <div class="corpo">
    <h3 class="sub-titulo" style="margin-top:0">Quem decidiu se há fogo em cada imagem</h3>
    <div class="quem-barra" id="quem-barra"></div>
-   <ul class="limites"><li><div class="n">22%</div><h3>Alarme falso no pôr do sol</h3><p>6 de 27 fotos de pôr do sol e 3 de 19 de faróis à noite deram alarme na EfficientNet-B0.</p><p class="resolve"><b>Resolve:</b> pôr do sol e luzes à noite no treino, como negativos.</p></li><li><div class="n">25%</div><h3>Depende da cor</h3><p>Em tons de cinza, a rede acha só 25% do fogo. Um classificador só de cor já acerta 91%.</p><p class="resolve"><b>Resolve:</b> mais cenas laranja sem fogo no treino.</p></li><li><div class="n">591</div><h3>Fogo rotulado pelo CLIP</h3><p>Acertou 65 de 66 na auditoria, mas só onde estava seguro.</p><p class="resolve"><b>Resolve:</b> revisar uma amostra sorteada.</p></li><li class="medio"><div class="n">37</div><h3>Pouca cena urbana sem fogo</h3><p>O teste quase não mede alarme falso fora da floresta.</p><p class="resolve"><b>Resolve:</b> uma fonte de cenas urbanas comuns.</p></li><li class="medio"><div class="n">GPL 2</div><h3>Licença da 2ª fonte</h3><p>Confirmada no Kaggle: permite usar e redistribuir, mas as cópias seguem a mesma licença.</p><p class="resolve"><b>Resolve:</b> aviso GPL 2 na cópia pública e crédito ao autor.</p></li></ul>
+   <ul class="limites"><li><div class="n">22%</div><h3>Alarme falso no pôr do sol</h3><p>6 de 27 fotos de pôr do sol e 3 de 19 de faróis à noite deram alarme na EfficientNet-B0.</p><p class="resolve"><b>Resolve:</b> pôr do sol e luzes à noite no treino, como negativos.</p></li><li><div class="n">25%</div><h3>Depende da cor</h3><p>Em tons de cinza, a rede acha só 25% do fogo. Um classificador só de cor já acerta 91%.</p><p class="resolve"><b>Resolve:</b> mais cenas laranja sem fogo no treino.</p></li><li><div class="n">591</div><h3>Fogo rotulado pelo CLIP</h3><p>Acertou 65 de 66 na auditoria, mas só onde estava seguro.</p><p class="resolve"><b>Resolve:</b> revisar uma amostra sorteada.</p></li><li class="medio"><div class="n">37</div><h3>Pouca cena urbana sem fogo</h3><p>O teste quase não mede alarme falso fora da floresta.</p><p class="resolve"><b>Resolve:</b> uma fonte de cenas urbanas comuns.</p></li><li class="medio"><div class="n">GPL 2</div><h3>Licença da 2ª fonte</h3><p>Confirmada no Kaggle: permite usar e redistribuir, mas as cópias seguem a mesma licença.</p><p class="resolve"><b>Resolve:</b> aviso GPL 2 na cópia pública e crédito ao autor.</p></li><li class="medio"><div class="n">Android</div><h3>Medição no celular adiada</h3><p>O tamanho do modelo e o tempo de resposta no aparelho ainda não foram medidos: a prioridade foi validar o dataset e entender a dependência de cor.</p><p class="resolve"><b>Resolve:</b> exportar com quantização INT8 (TFLite ou ONNX) e medir no computador; depois, no aplicativo.</p></li></ul>
   </div>
  </div>
 </section>
@@ -1167,7 +1167,7 @@ const MARCOS = [
   texto:'Cada imagem do treino ganhou um peso de sorteio, sem criar nem apagar imagens. O diagnóstico mostrou o que o peso não resolve: havia só 2 imagens urbanas sem fogo.',
   etiquetas:['Etapa 8']},
  {data:'12–13 nov.', estado:'feito', titulo:'Segunda fonte: floresta empatada',
-  texto:'Um segundo dataset do Kaggle, com 11.034 arquivos, trazia 1.115 imagens que o projeto já tinha. Das 8.890 candidatas, 410 foram escolhidas pela diversidade e revisadas, e 400 entraram. A revisão humana depois corrigiu o ambiente de 81 delas: a floresta ficou com 511 com fogo e 578 sem fogo.',
+  texto:'Um segundo dataset do Kaggle, com 11.034 arquivos, trazia 1.115 imagens que o projeto já tinha. Das 8.890 candidatas, 410 foram escolhidas pela diversidade e revisadas, e 400 entraram. A revisão humana depois corrigiu o ambiente de 87 delas: a floresta ficou com 511 com fogo e 579 sem fogo.',
   detalhe:'Depois, todas as 400 foram revisadas às cegas por uma pessoa (Etapas 10e a 10j).', etiquetas:['Etapa 10','400 imagens']},
  {data:'13 nov.', estado:'feito', titulo:'Condições das imagens',
   texto:'Um script mediu luz, tamanho, formato, nitidez e cores das 1.388 imagens. As medidas mostraram um risco de atalho: 49% das imagens sem fogo são quadradas, contra 1% das com fogo.',
@@ -1182,8 +1182,8 @@ const MARCOS = [
   texto:'Mesmo F2 da DenseNet121 (99,1%), com treino 2 a 3 vezes mais rápido e resposta mais leve no celular. A DenseNet121 fica como referência de robustez.',
   etiquetas:['Decisão das autoras']},
  {data:'24–25 nov.', estado:'feito', titulo:'Revisão humana da 2ª fonte',
-  texto:'184 das 400 fotos rotuladas por IA foram revisadas às cegas por uma pessoa. O fogo bateu em 183; nenhum rótulo de fogo do teste mudou. O ambiente estava errado em 81: a floresta passou a 511 com fogo e 578 sem fogo.',
-  etiquetas:['Etapas 10e a 10i','184 imagens']},
+  texto:'400 das 400 fotos rotuladas por IA foram revisadas às cegas por uma pessoa. O fogo bateu em 399; nenhum rótulo de fogo do teste mudou. O ambiente estava errado em 87: a floresta passou a 511 com fogo e 579 sem fogo.',
+  etiquetas:['Etapas 10e a 10i','400 imagens']},
  {data:'25 nov.', estado:'feito', titulo:'Negativos difíceis',
   texto:'Em 128 fotos sem fogo que parecem fogo ou fumaça, as redes deram de 8,6% a 10,9% de alarme falso, contra cerca de 1% no teste principal. O pôr do sol engana mais: 6 em 27 na EfficientNet-B0.',
   etiquetas:['Etapa 14','240 imagens']},
@@ -1775,7 +1775,7 @@ const TRAJETO = [
   {d:'28 out.', t:'Pipeline reprodutível', x:'Scripts numerados, um CSV por decisão.', atual:true},
   {d:'3 nov.', t:'Revisão e auditoria cega', x:'Auditoria cega: 98,5% no fogo, 65% no ambiente.', atual:true},
   {d:'13 nov.', t:'Dataset v2', x:'1.388 imagens; floresta 510 e 510.', atual:true},
-  {d:'25 nov.', t:'Revisão humana da 2ª fonte', x:'A IA errou o ambiente de 81 fotos; o fogo do teste não mudou. Floresta 511 e 578.', atual:true}
+  {d:'25 nov.', t:'Revisão humana da 2ª fonte', x:'A IA errou o ambiente de 87 fotos; o fogo do teste não mudou. Floresta 511 e 579.', atual:true}
 ];
 function trajeto(){
   $('#trajeto').innerHTML = TRAJETO.map(m => `<li class="${m.rumo ? 'rumo' : ''} ${m.atual ? 'atual' : ''}"><time>${m.d}</time><b>${m.t}</b></li>`).join('');

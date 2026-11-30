@@ -86,12 +86,17 @@ def transformacoes(tam, aumento):
                                transforms.ToTensor(), transforms.Normalize(MEDIA, DESVIO)])
     if aumento == "nenhum":
         return aval, aval
-    treino = transforms.Compose([
-        transforms.RandomResizedCrop(tam, scale=(0.80, 1.0)),
-        transforms.RandomHorizontalFlip(),
-        transforms.RandomRotation(12),
-        transforms.ColorJitter(brightness=0.25, contrast=0.25, saturation=0.15),
-        transforms.ToTensor(), transforms.Normalize(MEDIA, DESVIO)])
+    base = [transforms.RandomResizedCrop(tam, scale=(0.80, 1.0)),
+            transforms.RandomHorizontalFlip(),
+            transforms.RandomRotation(12)]
+    if aumento == "cor":
+        # Experimento de 30/11: reduzir a dependência exclusiva da cor. Além do aumento padrão, variação forte
+        # de matiz e saturação e, em 25% das imagens, conversão para tons de cinza (3 canais). Só no treino.
+        cor = [transforms.ColorJitter(brightness=0.25, contrast=0.25, saturation=0.5, hue=0.08),
+               transforms.RandomGrayscale(p=0.25)]
+    else:
+        cor = [transforms.ColorJitter(brightness=0.25, contrast=0.25, saturation=0.15)]
+    treino = transforms.Compose(base + cor + [transforms.ToTensor(), transforms.Normalize(MEDIA, DESVIO)])
     return treino, aval
 
 
@@ -195,7 +200,8 @@ def main():
     ap.add_argument("--rede", choices=REDES, default="resnet18")
     ap.add_argument("--dados", default="data/treino_ignis")
     ap.add_argument("--nome", help="nome da execução (padrão: <rede>_<aumento>)")
-    ap.add_argument("--aumento", choices=("torchvision", "nenhum"), default="torchvision")
+    ap.add_argument("--aumento", choices=("torchvision", "nenhum", "cor"), default="torchvision",
+                    help="cor = torchvision + matiz/saturação fortes + 25%% em cinza (experimento de dependência de cor)")
     ap.add_argument("--epocas", type=int, default=20)
     ap.add_argument("--lote", type=int, default=8)
     ap.add_argument("--lr", type=float, default=1e-4)

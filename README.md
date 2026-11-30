@@ -13,7 +13,7 @@ Hoje o dataset tem **1.388 imagens**: as da fonte 1 (`fire-dataset`, 999 arquivo
 escolhidas entre os 11.034 arquivos da fonte 2 (`forest-fire-image-dataset`). Fogo = chamas visíveis; fumaça sozinha não conta como fogo.
 Cada grupo de duplicatas fica inteiro em uma só parte (treino, validação ou teste).
 
-Revisão humana da 2ª fonte (25/11/2026): 184 das 400 imagens novas passaram por revisão humana cega. O fogo bateu com a revisão por IA em todas, exceto uma marcada como incerta, que ficou em "outros" e sem fogo (`decisoes_pendencias.csv`); nenhum rótulo de fogo do teste mudou. O ambiente estava errado em 81 delas, quase sempre "outros" no lugar de floresta. Com a correção, a floresta tem **511 imagens com fogo e 578 sem fogo** (antes: 510 e 510). Detalhes em `relatorios/10_nova_fonte/rotulos_humanos_A/resumo.txt`.
+Revisão humana da 2ª fonte (24 a 26/11/2026): **as 400 imagens novas** passaram por revisão humana cega, por uma revisora. O fogo bateu com a revisão por IA em 399 de 400; a única diferença foi uma imagem marcada como incerta, que ficou em "outros" e sem fogo (`decisoes_pendencias.csv`). Nenhum rótulo de fogo do teste mudou. O ambiente estava errado em 87 das 400 (81 na primeira amostra de 184 e 6 nas 216 restantes), quase sempre "outros" no lugar de floresta. Com a correção, a floresta tem **511 imagens com fogo e 579 sem fogo** (antes: 510 e 510). Números consolidados no `DATASHEET.md`.
 
 | Etapa | Script(s) | O que faz |
 |---|---|---|
@@ -32,6 +32,7 @@ Revisão humana da 2ª fonte (25/11/2026): 184 das 400 imagens novas passaram po
 | 13. Teste de atalho | `13a`, `13b` | Imagens de floresta quadradas e pequenas da 2ª fonte, com e sem fogo, revisadas às cegas; mede se a rede usa o formato em vez da chama |
 | 14. Negativos difíceis | `14a`–`14c` | Cenas sem fogo que parecem fogo ou fumaça (pôr do sol, neblina, nuvens, outono, luzes à noite, reflexos), da 2ª fonte e fora do dataset, revisadas às cegas; mede a taxa de falso alarme só nelas. `14c`: 2ª rodada com faróis e chama controlada (lareira, vela, fogão), aceitando fotos da equipe |
 | 15. Robustez | `15a`–`15d` | Quase-duplicatas por conteúdo (CLIP/DINOv2) entre splits e fontes; linha de base só com cor; teste em tons de cinza; Grad-CAM (onde a rede olha) |
+| 17. Dependência de cor | `12 --aumento cor`, `17` | Treina a mesma rede com variação forte de matiz/saturação e 25% das imagens em cinza (só no treino) e compara com o treino atual: recall de fogo no teste, alarme falso no pôr do sol (com intervalo de 95%) e recall em cinza. Pedido do professor em 30/11/2026 |
 | 16. Privacidade e versão | `16` | Remove EXIF/GPS sem recodificar, borra rostos e placas marcados por uma pessoa e gera a cópia pública versionada com manifesto |
 
 Achado principal (etapa 9): igualar a quantidade não igualou as condições. Imagens sem fogo são mais

@@ -13,7 +13,7 @@ Comparação: taxa de falso alarme no teste principal (1 - especificidade, da Et
 
 Entradas: relatorios/14_negativos/ (origem.json, candidatos.csv), o CSV preenchido da revisão,
           data/modelos/<rede>_torchvision/modelo.pth e relatorios/12_treino/<rede>_torchvision/
-Saídas  : relatorios/14_negativos/resultado/ (resumo.txt, metricas.csv, predicoes_<rede>.csv, fora.csv)
+Saídas  : relatorios/14_negativos/resultado/ (ou resultado_<sufixo>/ quando --sufixo não é torchvision)
 
 Uso:
   python scripts/14b_avaliar_negativos.py --revisao relatorios\\14_negativos\\revisao_negativos_preenchida.csv
@@ -88,7 +88,7 @@ def main():
     ap.add_argument("--teste-sem-modelo", action="store_true", help="probabilidades aleatórias, só para testar o script")
     a = ap.parse_args()
 
-    pasta = RAIZ / a.pasta; sai = pasta / "resultado"; sai.mkdir(parents=True, exist_ok=True)
+    pasta = RAIZ / a.pasta; sai = pasta / ("resultado" if a.sufixo == "torchvision" else f"resultado_{a.sufixo}"); sai.mkdir(parents=True, exist_ok=True)
     if not Path(a.revisao).is_file():
         sys.exit(f"[PARADO] Não achei {a.revisao}. Exporte a revisão da página relatorios\\14_negativos\\revisao_negativos.html.")
     raiz_fonte = Path(json.loads((pasta / "origem.json").read_text(encoding="utf-8"))["caminho_local"])

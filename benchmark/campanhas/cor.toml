@@ -1,0 +1,15 @@
+# Campanha "cor": a rede escolhida com o aumento padrão e com aumento de cor (matiz/saturação fortes + 25% em cinza).
+# Pergunta (feedback de 30/11/2026): o aumento de cor reduz o alarme falso no pôr do sol sem perder recall de fogo?
+# Depois do treino, rode 14b e 15c com --sufixo cor e, por fim, scripts/17_comparar_cor.py.
+nome = "cor"
+descricao = "EfficientNet-B0 com aumento padrão e com aumento de cor (dependência de cor)"
+tipo = "treino"
+
+[base]
+epocas = 20
+lote = 8
+semente = 42
+
+[grade]
+rede = ["efficientnet_b0"]
+aumento = ["torchvision", "cor"]
