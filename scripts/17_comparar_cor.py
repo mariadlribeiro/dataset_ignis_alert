@@ -113,14 +113,15 @@ def main():
               ("Alarme falso, todos os negativos difíceis", "fa_dificeis")] + \
              [(f"Alarme falso: {n.lower()}", f"fa_{c}") for c, n in CENAS.items()]
     w0 = 44
+    wc = max(16, max(len(d["versao"]) for d in dados) + 2)
     res = [f"Etapa 17 | {datetime.now(timezone.utc).isoformat(timespec='seconds')} | dependência de cor | rede {a.rede}", "",
-           f"  {'medida':<{w0}}" + "".join(f"{d['versao']:>16}" for d in dados)]
+           f"  {'medida':<{w0}}" + "".join(f"{d['versao']:>{wc}}" for d in dados)]
     tab = []
     for rot, k in linhas:
         vals = [d.get(k) for d in dados]
         inteiro = k in ("fogo_perdido", "alarme_falso")
         txt = [("—" if v is None else str(v)) if inteiro else pct(v) for v in vals]
-        res.append(f"  {rot:<{w0}}" + "".join(f"{x:>16}" for x in txt))
+        res.append(f"  {rot:<{w0}}" + "".join(f"{x:>{wc}}" for x in txt))
         tab.append({"medida": rot} | {d["versao"]: ("" if v is None else v) for d, v in zip(dados, vals)})
 
     res += ["", "Pôr do sol com intervalo de 95% (Wilson):"]
@@ -128,10 +129,10 @@ def main():
     for d in dados:
         if "n_por_do_sol" in d:
             k, n = d["k_por_do_sol"], d["n_por_do_sol"]; lo, hi = wilson(k, n); ics.append((lo, hi))
-            res.append(f"  {d['versao']:<14} {k}/{n} = {pct(k / n)} (de {pct(lo)} a {pct(hi)})")
+            res.append(f"  {d['versao']:<{wc}} {k}/{n} = {pct(k / n)} (de {pct(lo)} a {pct(hi)})")
         else:
             res.append(f"  {d['versao']:<14} falta rodar a Etapa 14b com --sufixo {d['versao']}")
-    if len(ics) >= 2:
+    if len(ics) == 2:
         sobrepoe = ics[0][0] <= ics[1][1] and ics[1][0] <= ics[0][1]
         res.append("  Os intervalos se sobrepõem: com 27 fotos, a diferença ainda pode ser acaso." if sobrepoe else
                    "  Os intervalos NÃO se sobrepõem: a diferença no pôr do sol é maior que o acaso.")
