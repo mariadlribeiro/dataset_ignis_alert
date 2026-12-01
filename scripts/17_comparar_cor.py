@@ -19,6 +19,8 @@ Ordem para rodar (PowerShell, na raiz do repositório):
   .\.venv\Scripts\python.exe scripts\14b_avaliar_negativos.py --revisao relatorios\14_negativos\revisao_negativos_preenchida.csv --redes efficientnet_b0 --sufixo cor
   .\.venv\Scripts\python.exe scripts\15c_teste_cinza.py --redes efficientnet_b0 --sufixo cor
   .\.venv\Scripts\python.exe scripts\17_comparar_cor.py
+Várias sementes (treinos com --semente N --nome efficientnet_b0_cor_sN; avaliar cada um com --sufixo cor_sN):
+  .\.venv\Scripts\python.exe scripts\17_comparar_cor.py --versoes torchvision torchvision_s7 torchvision_s2026 cor cor_s7 cor_s2026
 
 Saídas: relatorios/17_cor/<rede>/ (comparacao.csv, mesmo_limiar.csv, resumo.txt)
 """
@@ -143,7 +145,27 @@ def main():
     for d in dados:
         cfg = RAIZ / "relatorios/12_treino" / f"{a.rede}_{d['versao']}" / "config.json"
         if cfg.is_file(): lims.append((d["versao"], json.loads(cfg.read_text(encoding="utf-8"))["limiar_calibrado_na_validacao"]))
-    ml = mesmo_limiar(a.rede, [d["versao"] for d in dados], lims) if len(lims) == len(dados) else None
+    ml = mesmo_limiar(a.rede, [d["versao"] for d in dados], lims) if len(lims) == len(dados) == 2 else None
+
+    # várias sementes: média e faixa por grupo (o grupo é o sufixo sem "_s<semente>")
+    grupos = {}
+    for d in dados:
+        g = d["versao"].split("_s")[0] if "_s" in d["versao"] and d["versao"].rsplit("_s", 1)[1].isdigit() else d["versao"]
+        grupos.setdefault(g, []).append(d)
+    if any(len(v) > 1 for v in grupos.values()):
+        res += ["", "Por grupo, juntando as sementes (média, e entre parênteses o menor e o maior valor):",
+                f"  {'medida':<{w0}}" + "".join(f"{g + ' (' + str(len(v)) + ')':>22}" for g, v in grupos.items())]
+        for rot, k in linhas[:7] + [("Alarme falso: pôr ou nascer do sol", "fa_por_do_sol")]:
+            cel = []
+            for v in grupos.values():
+                xs = [d[k] for d in v if d.get(k) is not None]
+                if not xs: cel.append("—"); continue
+                if k in ("fogo_perdido", "alarme_falso"):
+                    cel.append(f"{sum(xs) / len(xs):.1f} ({min(xs)}–{max(xs)})".replace(".", ","))
+                else:
+                    cel.append(f"{pct(sum(xs) / len(xs))} ({pct(min(xs))}–{pct(max(xs))})")
+            res.append(f"  {rot:<{w0}}" + "".join(f"{c:>22}" for c in cel))
+        res += ["  Se as faixas dos grupos se sobrepõem, a diferença entre eles é menor que a variação por semente."]
     if ml:
         res += ["", "Efeito do LIMIAR x efeito do TREINO (o limiar de cada versão aplicado às probabilidades de todas):",
                 f"  {'treino':<13} {'limiar':<20} {'fogo perdido':>13} {'alarme falso':>13} {'pôr do sol':>11} {'difíceis':>9} {'fogo perdido':>13}",
