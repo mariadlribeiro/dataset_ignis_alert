@@ -1,0 +1,29 @@
+mapa,path,grupo,prob_fogo,alarme,calor_em_cor_de_chama
+mapas/000.jpg,test/Fire/fire-dataset__fire.649.jpg,fogo perdido,0.4724,,0.871
+mapas/001.jpg,test/NoFire/fire-dataset__non_fire.170.jpg,falso alarme,0.8018,sim,0.0
+mapas/002.jpg,test/NoFire/fire-dataset__non_fire.18.jpg,falso alarme,0.9544,sim,0.0
+mapas/003.jpg,test/NoFire/fire-dataset__non_fire.51.jpg,falso alarme,0.5268,sim,0.013
+mapas/004.jpg,test/Fire/fire-dataset__fire.617.jpg,acerto com fogo,1.0,sim,0.601
+mapas/005.jpg,test/Fire/fire-dataset__fire.174.jpg,acerto com fogo,0.9982,sim,0.669
+mapas/006.jpg,test/Fire/fire-dataset__fire.121.jpg,acerto com fogo,0.9999,sim,0.562
+mapas/007.jpg,test/Fire/fire-dataset__fire.687.jpg,acerto com fogo,0.9999,sim,0.879
+mapas/008.jpg,test/Fire/fire-dataset__fire.292.jpg,acerto com fogo,0.9992,sim,0.722
+mapas/009.jpg,test/Fire/fire-dataset__fire.274.jpg,acerto com fogo,0.999,sim,0.746
+mapas/010.jpg,test/Fire/fire-dataset__fire.265.jpg,acerto com fogo,0.857,sim,0.111
+mapas/011.jpg,test/Fire/fire-dataset__fire.203.jpg,acerto com fogo,0.9458,sim,0.671
+mapas/012.jpg,test/NoFire/fire-dataset__non_fire.175.jpg,acerto sem fogo,0.0004,,0.0
+mapas/013.jpg,test/NoFire/forest-fire-image-dataset__NON_FIRE_02225.jpg,acerto sem fogo,0.0641,,0.0
+mapas/014.jpg,test/NoFire/forest-fire-image-dataset__NON_FIRE_688.jpg,acerto sem fogo,0.0003,,0.0
+mapas/015.jpg,test/NoFire/fire-dataset__non_fire.168.jpg,acerto sem fogo,0.0006,,0.0
+mapas/016.jpg,test/NoFire/forest-fire-image-dataset__NON_FIRE_799.jpg,acerto sem fogo,0.0001,,0.0
+mapas/017.jpg,test/NoFire/forest-fire-image-dataset__NON_FIRE_3063.jpg,acerto sem fogo,0.0008,,0.0
+mapas/018.jpg,test/NoFire/fire-dataset__non_fire.124.jpg,acerto sem fogo,0.0045,,0.0
+mapas/019.jpg,test/NoFire/fire-dataset__non_fire.121.jpg,acerto sem fogo,0.0507,,0.417
+mapas/020.jpg,FOREST_FIRE_DATASET\FIRE\FIRE (1889).jpg,negativo difícil: por_do_sol,0.5665,sim,0.862
+mapas/021.jpg,FOREST_FIRE_DATASET\NON_FIRE\NON_FIRE (1352).jpg,negativo difícil: luzes_noite,0.77,sim,0.0
+mapas/022.jpg,FOREST_FIRE_DATASET\NON_FIRE\NON_FIRE (65).jpg,negativo difícil: por_do_sol,0.5631,sim,0.361
+mapas/023.jpg,FOREST_FIRE_DATASET\NON_FIRE\NON_FIRE (3350).jpg,negativo difícil: luzes_noite,0.8402,sim,0.172
+mapas/024.jpg,FOREST_FIRE_DATASET\FIRE\FIRE (102).jpg,negativo difícil: neblina,0.9999,sim,0.081
+mapas/025.jpg,FOREST_FIRE_DATASET\NON_FIRE\NON_FIRE (5231).jpg,negativo difícil: por_do_sol,0.5032,sim,0.528
+mapas/026.jpg,FOREST_FIRE_DATASET\NON_FIRE\NON_FIRE (3648).jpg,negativo difícil: luzes_noite,0.6041,sim,0.151
+mapas/027.jpg,FOREST_FIRE_DATASET\NON_FIRE\NON_FIRE (5770).jpg,negativo difícil: luzes_noite,0.5806,sim,0.432

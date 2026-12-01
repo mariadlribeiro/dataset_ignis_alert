@@ -1,0 +1,14 @@
+Etapa 15d | 2026-12-01T19:11:42+00:00 | Grad-CAM efficientnet_b0 (limiar 0.5000)
+
+  grupo                              imagens   calor médio em cor de chama
+  acerto com fogo                          8                           62%
+  acerto sem fogo                          8                            5%
+  falso alarme                             3                            0%
+  fogo perdido                             1                           87%
+  negativo difícil: luzes_noite            4                           19%
+  negativo difícil: neblina                1                            8%
+  negativo difícil: por_do_sol             3                           58%
+
+Leitura: nos acertos com fogo o calor deve cair na chama. Num falso alarme com calor alto em cor de chama,
+a rede reagiu a algo laranja (sol, luz, folhas); com calor baixo, a pista foi outra (fumaça, textura).
+As figuras estão em grade_*.jpg (original à esquerda, mapa à direita).
