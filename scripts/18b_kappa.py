@@ -9,7 +9,8 @@ veio de revisão humana.
 Leitura usual do kappa (Landis e Koch): < 0,40 fraca; 0,41–0,60 moderada; 0,61–0,80 substancial; > 0,80 quase perfeita.
 
 Uso: .\.venv\Scripts\python.exe scripts\18b_kappa.py --revisora heduarda
-Saídas em relatorios/18_kappa/: kappa.txt, divergencias.csv
+Saídas em relatorios/18_kappa/: kappa_<revisora>.txt, divergencias_<revisora>.csv
+Se a revisora for a mesma pessoa que deu os rótulos do dataset, use --intra (concordância intra-avaliadora).
 """
 import argparse, csv, math
 from collections import Counter
@@ -52,6 +53,7 @@ def f(v): return f"{100 * v:.1f}%".replace(".", ",")
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--revisora", default="heduarda")
+    ap.add_argument("--intra", action="store_true", help="a revisora é a mesma pessoa que deu os rótulos do dataset (concordância intra-avaliadora)")
     a = ap.parse_args()
     pasta = RAIZ / "relatorios/18_kappa"
     amostra = {r["codigo"]: r for r in ler(pasta / "amostra.csv")}
@@ -60,7 +62,8 @@ def main():
         raise SystemExit(f"[PARADO] Falta {arq}. A revisora exporta pela página e o arquivo vem para esta pasta.")
     rev = {r["codigo"]: r for r in ler(arq)}
     vazias = [c for c in amostra if not all(rev.get(c, {}).get(k) for k in CAMPOS)]
-    txt = [f"Etapa 18b | {datetime.now(timezone.utc).isoformat(timespec='seconds')} | revisora {a.revisora} (cega) x rótulo humano do dataset",
+    txt = [f"Etapa 18b | {datetime.now(timezone.utc).isoformat(timespec='seconds')} | revisora {a.revisora} (cega) x rótulo humano do dataset | "
+           + ("INTRA-AVALIADORA: mesma pessoa que rotulou o dataset, em outro momento" if a.intra else "ENTRE REVISORAS"),
            f"imagens na amostra: {len(amostra)} | completas: {len(amostra) - len(vazias)}" + (f" | sem resposta completa: {len(vazias)} (ficam de fora)" if vazias else ""), ""]
     div = []
     for campo in CAMPOS:
@@ -88,11 +91,11 @@ def main():
             "com concordância alta (paradoxo da prevalência); por isso os dois números são reportados.",
             "O rótulo do dataset foi dado por uma pessoa que, na fonte 1, via a sugestão do CLIP; a segunda revisora não viu nada.",
             "Divergências não mudam o dataset: o desempate é uma decisão humana registrada à parte."]
-    with open(pasta / "divergencias.csv", "w", newline="", encoding="utf-8") as fo:
+    with open(pasta / f"divergencias_{a.revisora}.csv", "w", newline="", encoding="utf-8") as fo:
         w = csv.DictWriter(fo, fieldnames=["codigo", "campo", "revisora", "dataset", "destino"], lineterminator="\n")
         w.writeheader(); w.writerows(div)
-    (pasta / "kappa.txt").write_text("\n".join(txt) + "\n", encoding="utf-8")
-    print("\n".join(txt)); print(f"[OK] {pasta / 'kappa.txt'} | divergências: {len(div)} em divergencias.csv")
+    (pasta / f"kappa_{a.revisora}.txt").write_text("\n".join(txt) + "\n", encoding="utf-8")
+    print("\n".join(txt)); print(f"[OK] {pasta / f'kappa_{a.revisora}.txt'} | divergências: {len(div)} em divergencias_{a.revisora}.csv")
 
 
 if __name__ == "__main__":

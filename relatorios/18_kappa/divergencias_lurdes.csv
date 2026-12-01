@@ -1,0 +1,17 @@
+codigo,campo,revisora,dataset,destino
+K001,fumaca,nao,sim,data/dataset_organizado/casa/com_fogo/fire-dataset__fire.221.jpg
+K058,fumaca,incerto,nao,data/dataset_organizado/outros/sem_fogo/fire-dataset__non_fire.244.jpg
+K092,fumaca,nao,incerto,data/dataset_organizado/floresta/sem_fogo/fire-dataset__non_fire.65.jpg
+K098,fumaca,nao,incerto,data/dataset_organizado/floresta/sem_fogo/fire-dataset__non_fire.1.jpg
+K012,ambiente,predios,cidade,data/dataset_organizado/cidade/com_fogo/fire-dataset__fire.162.jpg
+K019,ambiente,cidade,casa,data/dataset_organizado/casa/com_fogo/fire-dataset__fire.241.jpg
+K044,ambiente,floresta,outros,data/dataset_organizado/outros/com_fogo/fire-dataset__fire.327.jpg
+K048,ambiente,outros,casa,data/dataset_organizado/casa/sem_fogo/forest-fire-image-dataset__NON_FIRE_44.jpg
+K050,ambiente,predios,cidade,data/dataset_organizado/cidade/com_fogo/fire-dataset__fire.149.jpg
+K052,ambiente,cidade,predios,data/dataset_organizado/predios/sem_fogo/fire-dataset__non_fire.20.jpg
+K056,ambiente,floresta,outros,data/dataset_organizado/outros/com_fogo/fire-dataset__fire.236.jpg
+K062,ambiente,floresta,outros,data/dataset_organizado/outros/sem_fogo/fire-dataset__non_fire.211.jpg
+K072,ambiente,cidade,outros,data/dataset_organizado/outros/com_fogo/fire-dataset__fire.219.jpg
+K084,ambiente,floresta,outros,data/dataset_organizado/outros/sem_fogo/forest-fire-image-dataset__FIRE_06021.jpg
+K086,ambiente,predios,outros,data/dataset_organizado/outros/com_fogo/fire-dataset__fire.226.jpg
+K100,ambiente,incerto,outros,data/dataset_organizado/outros/com_fogo/fire-dataset__fire.253.jpg

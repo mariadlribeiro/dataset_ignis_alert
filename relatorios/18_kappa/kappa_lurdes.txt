@@ -1,0 +1,28 @@
+Etapa 18b | 2026-12-01T21:53:36+00:00 | revisora lurdes (cega) x rótulo humano do dataset | INTRA-AVALIADORA: mesma pessoa que rotulou o dataset, em outro momento
+imagens na amostra: 100 | completas: 100
+
+FOGO: concordância 100/100 = 100,0% (95%: 96,3% a 100,0%) | kappa 1,00 (quase perfeita)
+  com 'incerto' de algum lado (fora do kappa): 0
+  matriz (linhas = revisora, colunas = dataset): nao | sim
+    nao               55         0
+    sim                0        45
+
+FUMACA: concordância 96/97 = 99,0% (95%: 94,4% a 99,8%) | kappa 0,98 (quase perfeita)
+  com 'incerto' de algum lado (fora do kappa): 3
+  matriz (linhas = revisora, colunas = dataset): nao | sim
+    nao               50         1
+    sim                0        46
+
+AMBIENTE: concordância 88/99 = 88,9% (95%: 81,2% a 93,7%) | kappa 0,78 (substancial)
+  com 'incerto' de algum lado (fora do kappa): 1
+  matriz (linhas = revisora, colunas = dataset): casa | cidade | floresta | outros | predios
+    casa               4         0         0         0         0
+    cidade             1         9         0         1         1
+    floresta           0         0        66         4         0
+    outros             1         0         0         3         0
+    predios            0         2         0         1         6
+
+Leitura: kappa corrige a concordância pelo acaso. Com uma classe muito rara, o kappa pode sair baixo mesmo
+com concordância alta (paradoxo da prevalência); por isso os dois números são reportados.
+O rótulo do dataset foi dado por uma pessoa que, na fonte 1, via a sugestão do CLIP; a segunda revisora não viu nada.
+Divergências não mudam o dataset: o desempate é uma decisão humana registrada à parte.
