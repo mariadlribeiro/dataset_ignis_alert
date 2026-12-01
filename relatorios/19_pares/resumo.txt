@@ -1,0 +1,11 @@
+Etapa 19a | 2026-12-01T19:22:33+00:00 | divisão v1.2
+pares confirmados: 34 (mesma cena 4, mesmo incêndio 30) | componentes ligados: 12
+imagens que mudam de split: 24 -> teste→treino: 11, teste→validacao: 1, validacao→treino: 12
+
+  split        com fogo (v1.1 → v1.2)   sem fogo (v1.1 → v1.2)   total
+  treino            525 → 547               446 → 447          971 → 994
+  validacao         114 → 104                96 → 95           210 → 199
+  teste             112 → 100                95 → 95           207 → 195
+
+Inventário v1.2: data/dataset_organizado/inventario_v1_2.csv (o original não foi alterado).
+Próximo: 11_exportar_treino.py --inventario ... --saida data\treino_ignis_v12, depois 12_treinar.py --dados data\treino_ignis_v12.

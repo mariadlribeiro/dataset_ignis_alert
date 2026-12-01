@@ -1,0 +1,17 @@
+Etapa 18a | 2026-12-01T19:22:55+00:00 | semente 42
+universo (fogo e ambiente por revisão humana): 793 | amostra: 100 | revisora: heduarda
+
+  estrato (ambiente|fogo)       no universo   na amostra
+  casa|nao                              2            2
+  casa|sim                              7            4
+  cidade|nao                           27            5
+  cidade|sim                           33            6
+  floresta|nao                        405           40
+  floresta|sim                        253           26
+  outros|nao                           22            5
+  outros|sim                           24            5
+  predios|nao                           5            3
+  predios|sim                          15            4
+
+Página cega: relatorios/18_kappa/revisao_kappa_heduarda.html (6.1 MB, imagens embutidas).
+A revisora exporta revisao_kappa_heduarda_preenchida.csv e o arquivo vai para relatorios/18_kappa/. Depois: scripts\18b_kappa.py --revisora heduarda

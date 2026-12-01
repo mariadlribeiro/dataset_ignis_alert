@@ -25,3 +25,6 @@ relatorios/15_robustez/**/*.html
 relatorios/15_robustez/**/mapas/
 relatorios/14_negativos/rodada2/*.html
 relatorios/16_privacidade/*.html
+
+# páginas de revisão com imagens embutidas (Etapa 18a): grandes demais para o git; ficam só no computador
+relatorios/18_kappa/revisao_kappa_*.html
