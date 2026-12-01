@@ -1,0 +1,11 @@
+Etapa 19b | v1.1 (efficientnet_b0_torchvision, limiar 0.227) x v1.2 (efficientnet_b0_v12, limiar 0.159)
+
+  conjunto                                        n    recall        F2     FN     FP
+  v1.1 no próprio teste                         207     99,1%     99,1%      1      1
+  v1.2 no próprio teste                         195    100,0%    100,0%      0      0
+  v1.1 nas 195 imagens comuns                   195     99,0%     99,0%      1      1
+  v1.2 nas 195 imagens comuns                   195    100,0%    100,0%      0      0
+
+Imagens do teste da v1.1 que saíram do teste na v1.2: 12.
+Leitura: se v1.1 e v1.2 ficam iguais nas imagens comuns, os pares não inflavam o resultado. Uma diferença de
+1 ou 2 imagens está dentro da variação por semente (Etapa 17: fogo perdido de 0 a 4 só trocando a semente).
