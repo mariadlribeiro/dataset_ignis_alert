@@ -33,6 +33,9 @@ Revisão humana da 2ª fonte (24 a 26/11/2026): **as 400 imagens novas** passara
 | 14. Negativos difíceis | `14a`–`14c` | Cenas sem fogo que parecem fogo ou fumaça (pôr do sol, neblina, nuvens, outono, luzes à noite, reflexos), da 2ª fonte e fora do dataset, revisadas às cegas; mede a taxa de falso alarme só nelas. `14c`: 2ª rodada com faróis e chama controlada (lareira, vela, fogão), aceitando fotos da equipe |
 | 15. Robustez | `15a`–`15d` | Quase-duplicatas por conteúdo (CLIP/DINOv2) entre splits e fontes; linha de base só com cor; teste em tons de cinza; Grad-CAM (onde a rede olha) |
 | 17. Dependência de cor | `12 --aumento cor`, `17` | Treina a mesma rede com variação forte de matiz/saturação e 25% das imagens em cinza (só no treino) e compara com o treino atual: recall de fogo no teste, alarme falso no pôr do sol (com intervalo de 95%) e recall em cinza. Pedido do professor em 30/11/2026 |
+| 18. Kappa entre revisoras | `18a`, `18b` | Amostra estratificada de 100 imagens já revisadas; página cega com as imagens embutidas (pode ser enviada à 2ª revisora) e kappa de Cohen para fogo, fumaça e ambiente. Pedido do professor em 30/11/2026 |
+| 19. Divisão v1.2 | `19a`, `19b` | Junta num só conjunto os 34 pares de mesma cena ou mesmo incêndio da Etapa 15a (treino > validação > teste) numa cópia do inventário; compara o treino v1.1 × v1.2 nas mesmas imagens de teste |
+| 20. Imagens novas | `20` | Fonte externa (The Wildfire Dataset) para testar generalização; mais pôr do sol e luzes à noite nos negativos difíceis; cenas laranja sem fogo para o treino, separadas por dHash de tudo que é avaliação. Tudo com revisão humana cega |
 | 16. Privacidade e versão | `16` | Remove EXIF/GPS sem recodificar, borra rostos e placas marcados por uma pessoa e gera a cópia pública versionada com manifesto |
 
 Achado principal (etapa 9): igualar a quantidade não igualou as condições. Imagens sem fogo são mais
