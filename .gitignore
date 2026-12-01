@@ -28,3 +28,5 @@ relatorios/16_privacidade/*.html
 
 # páginas de revisão com imagens embutidas (Etapa 18a): grandes demais para o git; ficam só no computador
 relatorios/18_kappa/revisao_kappa_*.html
+# páginas de revisão da Etapa 20 (apontam para imagens no disco local)
+relatorios/20_imagens_novas/revisao_*.html

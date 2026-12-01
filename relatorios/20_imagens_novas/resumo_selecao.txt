@@ -1,0 +1,10 @@
+Etapa 20 (seleção) | 2026-12-01T22:02:31+00:00 | semente 42 | openai/clip-vit-base-patch16
+fonte externa: C:\Users\maria\.cache\kagglehub\datasets\elmadafri\the-wildfire-dataset\versions\3 | imagens 2699 | quase iguais ao dataset ou ilegíveis: 210
+2ª fonte: candidatas 7940 | quase iguais ao dataset/externo ou ilegíveis: 206
+
+EXTERNO: 150 imagens -> revisao_externo.html | externa/luzes_noite: 2, externa/neblina: 46, externa/nuvens: 37, externa/outono: 7, externa/por_do_sol: 52, externa/reflexo_brilho: 6
+AMPLIACAO: 180 imagens -> revisao_ampliacao.html | externa/luzes_noite: 4, externa/por_do_sol: 72, segunda/luzes_noite: 86, segunda/por_do_sol: 18
+TREINO: 150 imagens -> revisao_treino.html | segunda/luzes_noite: 50, segunda/outono: 50, segunda/por_do_sol: 50
+
+Revise as três páginas (cena, fogo, fumaça), exporte os CSVs para relatorios\20_imagens_novas\ e siga o passo 3.
+Atenção: na lista de treino, só entram imagens com fogo = não E cena = pôr do sol, luzes à noite ou outono.
