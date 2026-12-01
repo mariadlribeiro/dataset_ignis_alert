@@ -23,6 +23,8 @@ Passos (PowerShell, na raiz do repositório):
   3) treino com os negativos laranja (sobre a divisão v1.2 da Etapa 19a):
        .\.venv\Scripts\python.exe scripts\20_imagens_novas.py exportar-treino
        .\.venv\Scripts\python.exe scripts\12_treinar.py --rede efficientnet_b0 --dados data\treino_ignis_v12_neg --nome efficientnet_b0_v12_neg
+  3b) se o externo tiver poucas imagens com chama (a revisão decide), completar com mais candidatas da pasta "fire":
+       .\.venv\Scripts\python.exe scripts\20_imagens_novas.py completar-externo --externa "<pasta da fonte externa>"
   4) avaliar (externo e negativos ampliados) as versões que quiser comparar:
        .\.venv\Scripts\python.exe scripts\20_imagens_novas.py avaliar --versoes efficientnet_b0_torchvision efficientnet_b0_cor efficientnet_b0_v12 efficientnet_b0_v12_neg
 Saídas: relatorios/20_imagens_novas/ (listas, páginas, resumos); data/treino_ignis_v12_neg/ (fora do git)
@@ -196,6 +198,36 @@ def selecionar(a):
     print("\n".join(resumo))
 
 
+def completar_externo(a):
+    """Mais imagens com chama para o EXTERNO. A pasta "fire" da fonte externa só serve para ESCOLHER candidatas
+    (lá há muita fumaça sem chama): o rótulo continua vindo da revisão cega. Códigos continuam a partir do último X."""
+    m = m14a(); rng = random.Random(a.semente + 7); ext = Path(a.externa)
+    if not ext.is_dir(): sys.exit(f"[PARADO] Pasta não existe: {ext}")
+    usados = set()
+    for nome in ("externo", "ampliacao", "externo2"):
+        if (SAI / f"lista_{nome}.csv").is_file(): usados |= {x["rel"] for x in ler(SAI / f"lista_{nome}.csv")}
+    ult = max(int(x["codigo"][1:]) for nome in ("externo", "externo2") if (SAI / f"lista_{nome}.csv").is_file()
+              for x in ler(SAI / f"lista_{nome}.csv"))
+    cand = [r for r in arquivos(ext) if Path(r).parent.name.lower() == "fire" and r not in usados]
+    rng.shuffle(cand); cand = sorted(cand[:a.pre])
+    man = ler(RAIZ / a.manifesto)
+    ref = np.array([int(r["dhash"], 16) for r in man] + [int(x["dhash"]) for x in ler(SAI / "lista_externo.csv")], dtype=np.uint64)
+    print(f"Candidatas na pasta fire ainda não usadas: {len(cand)} (sorteio de até {a.pre}). Conferindo quase iguais...")
+    ok, X, dh, fora = medir(m, ext, cand, ref, a.dist_min)
+    esc = m.k_centros(X, a.n) if ok else []
+    lista = [{"fonte": "externa", "raiz": str(ext.resolve()), "rel": ok[i], "dhash": dh[i], "tipo_sugerido": "", "nota_fogo": ""} for i in esc]
+    rng.shuffle(lista)
+    for k, x in enumerate(lista, ult + 1):
+        x["codigo"] = f"X{k:03d}"; x["url"] = url_de(x["raiz"], x["rel"])
+    gravar(SAI / "lista_externo2.csv", lista, ["codigo", "fonte", "raiz", "rel", "dhash", "tipo_sugerido", "nota_fogo"])
+    pagina(m, lista, "externo2", f"ignis_20_externo2_{a.semente}")
+    txt = [f"Etapa 20 (completar-externo) | {datetime.now(timezone.utc).isoformat(timespec='seconds')}",
+           f"candidatas sorteadas: {len(cand)} | quase iguais ou ilegíveis: {fora} | escolhidas (k-centros): {len(lista)} -> revisao_externo2.html",
+           "Revisão cega igual à do externo; exporte revisao_externo2_preenchida.csv para relatorios\\20_imagens_novas\\."]
+    (SAI / "resumo_externo2.txt").write_text("\n".join(txt) + "\n", encoding="utf-8")
+    print("\n".join(txt))
+
+
 def revisadas(nome):
     lista = {x["codigo"]: x for x in ler(SAI / f"lista_{nome}.csv")}
     arq = SAI / f"revisao_{nome}_preenchida.csv"
@@ -279,6 +311,8 @@ def avaliar(a):
     spec = importlib.util.spec_from_file_location("av14b", RAIZ / "scripts" / "14b_avaliar_negativos.py")
     b = importlib.util.module_from_spec(spec); spec.loader.exec_module(b)
     E = revisadas("externo"); A = revisadas("ampliacao")
+    E2 = revisadas("externo2") if (SAI / "lista_externo2.csv").is_file() else None
+    if E2: E = (E or []) + E2
     if E is None and A is None: sys.exit("[PARADO] Faltam os CSVs revisados do externo e da ampliação.")
     # negativos da 14a já revisados (mesma regra da 14b) somam-se à ampliação
     n14 = json.loads((RAIZ / "relatorios/14_negativos/origem.json").read_text(encoding="utf-8"))["caminho_local"]
@@ -337,11 +371,15 @@ def main():
     e = sub.add_parser("exportar-treino")
     e.add_argument("--base", default="data/treino_ignis_v12"); e.add_argument("--saida", default="data/treino_ignis_v12_neg")
     e.add_argument("--sobrescrever", action="store_true")
+    c = sub.add_parser("completar-externo")
+    c.add_argument("--externa", required=True); c.add_argument("--n", type=int, default=120); c.add_argument("--pre", type=int, default=600)
+    c.add_argument("--dist-min", type=int, default=10); c.add_argument("--semente", type=int, default=42)
+    c.add_argument("--manifesto", default="data/treino_ignis/split_manifest.csv")
     v = sub.add_parser("avaliar")
     v.add_argument("--versoes", nargs="+", default=["efficientnet_b0_torchvision", "efficientnet_b0_cor"])
     v.add_argument("--teste-sem-modelo", action="store_true")
     a = ap.parse_args()
-    {"selecionar": selecionar, "exportar-treino": exportar_treino, "avaliar": avaliar}[a.cmd](a)
+    {"selecionar": selecionar, "completar-externo": completar_externo, "exportar-treino": exportar_treino, "avaliar": avaliar}[a.cmd](a)
 
 
 if __name__ == "__main__":
