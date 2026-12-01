@@ -1,0 +1,38 @@
+Etapa 17 | 2026-12-01T01:14:00+00:00 | dependência de cor | rede efficientnet_b0
+
+  medida                                           torchvision             cor
+  Recall de fogo, teste principal                        99,1%           99,1%
+  F2, teste principal                                    99,1%           98,8%
+  Especificidade, teste principal                        98,9%           96,8%
+  Fogo perdido (de 112)                                      1               1
+  Alarme falso (de 95)                                       1               3
+  Recall de fogo em tons de cinza                        25,0%           88,4%
+  Alarme falso, todos os negativos difíceis              10,9%            6,2%
+  Alarme falso: pôr ou nascer do sol                     22,2%           11,1%
+  Alarme falso: luzes à noite                             9,5%            9,5%
+  Alarme falso: neblina ou névoa                         16,7%            8,3%
+  Alarme falso: nuvens                                    2,9%            0,0%
+  Alarme falso: folhagem de outono                       20,0%            0,0%
+  Alarme falso: reflexo ou brilho de sol                  0,0%            0,0%
+
+Pôr do sol com intervalo de 95% (Wilson):
+  torchvision    6/27 = 22,2% (de 10,6% a 40,8%)
+  cor            3/27 = 11,1% (de 3,9% a 28,1%)
+  Os intervalos se sobrepõem: com 27 fotos, a diferença ainda pode ser acaso.
+
+Recall de fogo no teste principal: +0,0 pontos (+0 fogo(s) perdido(s)).
+
+Efeito do LIMIAR x efeito do TREINO (o limiar de cada versão aplicado às probabilidades de todas):
+  treino        limiar                fogo perdido  alarme falso  pôr do sol  difíceis  fogo perdido
+                                           (teste)       (teste)                             (cinza)
+  torchvision   torchvision (0.227)              1             1        6/27    14/128        84/112
+  torchvision   cor (0.500)                      3             0        3/27     6/128       109/112
+  cor           torchvision (0.227)              0             3        4/27    16/128         5/112
+  cor           cor (0.500)                      1             3        3/27     8/128        13/112
+  Se, com o MESMO limiar, os dois treinos dão alarmes parecidos no pôr do sol, a queda vem do limiar
+  (calibrado na validação), não de a rede ter aprendido a separar o céu laranja da chama.
+
+Leitura: o aumento de cor só ajuda se o alarme falso no pôr do sol cair SEM o recall de fogo cair no teste
+principal. Subir o recall em cinza é esperado (a rede passa a ver cinza no treino) e mostra que ela usa também
+forma e textura. Nenhuma configuração foi escolhida olhando estes números do teste: a escolha da época e do
+limiar continua na validação (Etapa 12).

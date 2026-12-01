@@ -1,0 +1,15 @@
+condicao,valor,imagens,com_fogo,sem_fogo,recall_fogo,especificidade,falsos_negativos,falsos_positivos,aviso
+ambiente,casa,9,9,0,1.0,,0,0,poucas imagens (<20): ler com cuidado
+ambiente,cidade,12,9,3,1.0,0.6667,0,1,poucas imagens (<20): ler com cuidado
+ambiente,floresta,164,77,87,1.0,0.9885,0,1,
+ambiente,outros,10,6,4,1.0,1.0,0,0,poucas imagens (<20): ler com cuidado
+ambiente,predios,15,13,2,1.0,1.0,0,0,poucas imagens (<20): ler com cuidado
+fonte,fire-dataset,151,114,37,1.0,0.973,0,1,
+fonte,forest-fire-image-dataset,59,0,59,,0.9831,0,1,
+formato,nao_quadrada,160,111,49,1.0,0.9592,0,2,
+formato,quadrada,50,3,47,1.0,1.0,0,0,
+iluminacao,clara,55,21,34,1.0,1.0,0,0,
+iluminacao,escura,61,42,19,1.0,1.0,0,0,
+iluminacao,media,94,51,43,1.0,0.9535,0,2,
+tamanho,300 px ou mais,154,107,47,1.0,0.9574,0,2,
+tamanho,pequena (<300 px),56,7,49,1.0,1.0,0,0,

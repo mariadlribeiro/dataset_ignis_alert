@@ -1,0 +1,5 @@
+treino,limiar_de,limiar,fogo_perdido_teste,alarme_falso_teste,alarme_por_do_sol,n_por_do_sol,alarme_dificeis,n_dificeis,fogo_perdido_cinza,n_fogo
+torchvision,torchvision,0.2274,1,1,6,27,14,128,84,112
+torchvision,cor,0.5,3,0,3,27,6,128,109,112
+cor,torchvision,0.2274,0,3,4,27,16,128,5,112
+cor,cor,0.5,1,3,3,27,8,128,13,112
