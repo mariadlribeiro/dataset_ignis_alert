@@ -1,0 +1,9 @@
+Etapa 15c | 2026-12-01T18:52:22+00:00 | teste em tons de cinza (207 imagens de test)
+
+  rede             versão     acurácia  recall fogo  especific.  VP/VN/FP/FN
+  efficientnet_b0  colorida      97,6%        96,4%       98,9%  108/94/1/4
+  efficientnet_b0  cinza         93,2%        90,2%       96,8%  101/92/3/11
+                   em cinza: 13 decisões mudam | fogo que deixa de ser visto: 9 | novos alarmes falsos: 2
+
+Leitura: a queda do recall em cinza mede quanto a rede depende da cor. Queda grande + falso alarme no pôr do
+sol (14b) = a rede usa 'laranja' como atalho; o próximo treino deve trazer mais cenas laranja sem fogo.

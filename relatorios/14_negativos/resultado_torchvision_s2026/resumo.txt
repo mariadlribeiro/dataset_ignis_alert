@@ -1,0 +1,32 @@
+Etapa 14b | 2026-12-01T18:53:44+00:00 | negativos difíceis (só avaliação)
+128 negativos difíceis + 112 de controle, todos sem fogo pela revisão cega | fora: 0 (fora.csv)
+  por cena: Pôr ou nascer do sol 27, Neblina ou névoa 12, Nuvens 34, Folhagem de outono 5, Luzes à noite 42, Reflexo ou brilho de sol 8
+O tipo de cena sugerido pelo CLIP bateu com a revisão em 45% das imagens.
+
+Taxa de FALSO ALARME (alarmes / imagens sem fogo, intervalo de 95% de Wilson), mesmo limiar da validação:
+
+efficientnet_b0 (limiar 0.170)
+  teste principal (sem fogo)       5/95    5,3% ( 2,3 a 11,7)
+  controle: cena comum             9/112   8,0% ( 4,3 a 14,6)
+  NEGATIVOS DIFÍCEIS (todos)      26/128  20,3% (14,3 a 28,1)
+    Pôr ou nascer do sol           5/27   18,5% ( 8,2 a 36,7)
+    Neblina ou névoa               2/12   16,7% ( 4,7 a 44,8)
+    Nuvens                         2/34    5,9% ( 1,6 a 19,1)
+    Folhagem de outono             1/5    20,0% ( 3,6 a 62,4)
+    Luzes à noite                 15/42   35,7% (23,0 a 50,8)
+    Reflexo ou brilho de sol       1/8    12,5% ( 2,2 a 47,1)
+
+Imagens que mais enganam (média da prob. de fogo nas redes):
+  1.00  Neblina ou névoa           FOREST_FIRE_DATASET\FIRE\FIRE (102).jpg
+  0.98  Pôr ou nascer do sol       FOREST_FIRE_DATASET\NON_FIRE\NON_FIRE (5231).jpg
+  0.96  Luzes à noite              FOREST_FIRE_DATASET\NON_FIRE\NON_FIRE (1352).jpg
+  0.92  Folhagem de outono         FOREST_FIRE_DATASET\FIRE\FIRE (1860).jpg
+  0.77  Luzes à noite              FOREST_FIRE_DATASET\NON_FIRE\NON_FIRE (5770).jpg
+  0.70  Luzes à noite              FOREST_FIRE_DATASET\NON_FIRE\NON_FIRE (3350).jpg
+  0.68  Nuvens                     FOREST_FIRE_DATASET\NON_FIRE\NON_FIRE (2851).jpg
+  0.66  Luzes à noite              FOREST_FIRE_DATASET\NON_FIRE\NON_FIRE (5774).jpg
+  0.55  Luzes à noite              FOREST_FIRE_DATASET\NON_FIRE\NON_FIRE (3536).jpg
+  0.55  Luzes à noite              FOREST_FIRE_DATASET\NON_FIRE\NON_FIRE (4245).jpg
+
+Leitura: se a taxa nos difíceis for muito maior que no teste principal, o teste principal subestima os
+alarmes falsos do uso real. O tipo de cena com a maior taxa é o primeiro a reforçar no treino.

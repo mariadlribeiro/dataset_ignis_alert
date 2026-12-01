@@ -1,0 +1,2 @@
+rede,limiar,fa_teste_principal,fa_controle,fa_dificeis,alarmes_dificeis,imagens_dificeis,fa_por_do_sol,n_por_do_sol,fa_neblina,n_neblina,fa_nuvens,n_nuvens,fa_outono,n_outono,fa_luzes_noite,n_luzes_noite,fa_reflexo_brilho,n_reflexo_brilho
+efficientnet_b0,0.5,0.0105,0.0089,0.0391,5,128,0.0,27,0.0833,12,0.0294,34,0.2,5,0.0476,42,0.0,8

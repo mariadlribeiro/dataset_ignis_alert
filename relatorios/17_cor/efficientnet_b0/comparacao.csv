@@ -1,14 +1,14 @@
-medida,torchvision,cor
-"Recall de fogo, teste principal",0.9910714285714286,0.9910714285714286
-"F2, teste principal",0.9910714285714286,0.9875444839857651
-"Especificidade, teste principal",0.9894736842105263,0.968421052631579
-Fogo perdido (de 112),1,1
-Alarme falso (de 95),1,3
-Recall de fogo em tons de cinza,0.25,0.8839285714285714
-"Alarme falso, todos os negativos difíceis",0.1094,0.0625
-Alarme falso: pôr ou nascer do sol,0.2222,0.1111
-Alarme falso: luzes à noite,0.0952,0.0952
-Alarme falso: neblina ou névoa,0.1667,0.0833
-Alarme falso: nuvens,0.0294,0.0
-Alarme falso: folhagem de outono,0.2,0.0
-Alarme falso: reflexo ou brilho de sol,0.0,0.0
+medida,torchvision,torchvision_s7,torchvision_s2026,cor,cor_s7,cor_s2026
+"Recall de fogo, teste principal",0.9910714285714286,0.9910714285714286,1.0,0.9910714285714286,1.0,0.9642857142857143
+"F2, teste principal",0.9910714285714286,0.9910714285714286,0.991150442477876,0.9875444839857651,0.991150442477876,0.9694793536804309
+"Especificidade, teste principal",0.9894736842105263,0.9894736842105263,0.9473684210526315,0.968421052631579,0.9473684210526315,0.9894736842105263
+Fogo perdido (de 112),1,1,0,1,0,4
+Alarme falso (de 95),1,1,5,3,5,1
+Recall de fogo em tons de cinza,0.25,0.3392857142857143,0.6428571428571429,0.8839285714285714,0.9642857142857143,0.9017857142857143
+"Alarme falso, todos os negativos difíceis",0.1094,0.2031,0.2031,0.0625,0.1797,0.0391
+Alarme falso: pôr ou nascer do sol,0.2222,0.3704,0.1852,0.1111,0.1481,0.0
+Alarme falso: luzes à noite,0.0952,0.2857,0.3571,0.0952,0.2857,0.0476
+Alarme falso: neblina ou névoa,0.1667,0.0833,0.1667,0.0833,0.1667,0.0833
+Alarme falso: nuvens,0.0294,0.0588,0.0588,0.0,0.0588,0.0294
+Alarme falso: folhagem de outono,0.2,0.2,0.2,0.0,0.2,0.2
+Alarme falso: reflexo ou brilho de sol,0.0,0.0,0.125,0.0,0.25,0.0
