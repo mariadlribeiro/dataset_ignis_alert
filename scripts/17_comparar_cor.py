@@ -20,7 +20,7 @@ Ordem para rodar (PowerShell, na raiz do repositório):
   .\.venv\Scripts\python.exe scripts\15c_teste_cinza.py --redes efficientnet_b0 --sufixo cor
   .\.venv\Scripts\python.exe scripts\17_comparar_cor.py
 
-Saídas: relatorios/17_cor/<rede>/ (comparacao.csv, resumo.txt)
+Saídas: relatorios/17_cor/<rede>/ (comparacao.csv, mesmo_limiar.csv, resumo.txt)
 """
 import argparse, csv, json, math, sys
 from datetime import datetime, timezone
@@ -71,6 +71,27 @@ def coletar(rede, suf):
     return d
 
 
+def mesmo_limiar(rede, versoes, limiares):
+    """Separa o efeito do treino do efeito do limiar: aplica o limiar de cada versão às probabilidades de todas.
+    Usa as predições salvas pelas Etapas 14b (negativos) e 15c (teste colorido e em cinza)."""
+    pasta = lambda base, s: base if s == "torchvision" else f"{base}_{s}"
+    out = []
+    for s in versoes:
+        pn = RAIZ / "relatorios/14_negativos" / pasta("resultado", s) / f"predicoes_{rede}.csv"
+        pt = RAIZ / "relatorios/15_robustez" / pasta("cinza", s) / f"predicoes_{rede}.csv"
+        if not pn.is_file() or not pt.is_file(): return None
+        neg = list(csv.DictReader(pn.open(encoding="utf-8"))); tst = list(csv.DictReader(pt.open(encoding="utf-8")))
+        for s_lim, lim in limiares:
+            sol = [l for l in neg if l["cena"] == "por_do_sol"]; dif = [l for l in neg if l["grupo"] == "dificil"]
+            fogo = [l for l in tst if l["classe_real"] == "Fire"]; sem = [l for l in tst if l["classe_real"] != "Fire"]
+            a = lambda X, col="prob_fogo": sum(float(l[col]) >= lim for l in X)
+            out.append({"treino": s, "limiar_de": s_lim, "limiar": round(lim, 4),
+                        "fogo_perdido_teste": len(fogo) - a(fogo, "prob_colorida"), "alarme_falso_teste": a(sem, "prob_colorida"),
+                        "alarme_por_do_sol": a(sol), "n_por_do_sol": len(sol), "alarme_dificeis": a(dif), "n_dificeis": len(dif),
+                        "fogo_perdido_cinza": len(fogo) - a(fogo, "prob_cinza"), "n_fogo": len(fogo)})
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rede", default="efficientnet_b0")
@@ -118,6 +139,23 @@ def main():
         dr = 100 * (novo["recall_fogo"] - ref["recall_fogo"])
         res += ["", f"Recall de fogo no teste principal: {dr:+.1f} pontos ({novo['fogo_perdido'] - ref['fogo_perdido']:+d} fogo(s) perdido(s))."
                 .replace(".", ",", 1)]
+    lims = []
+    for d in dados:
+        cfg = RAIZ / "relatorios/12_treino" / f"{a.rede}_{d['versao']}" / "config.json"
+        if cfg.is_file(): lims.append((d["versao"], json.loads(cfg.read_text(encoding="utf-8"))["limiar_calibrado_na_validacao"]))
+    ml = mesmo_limiar(a.rede, [d["versao"] for d in dados], lims) if len(lims) == len(dados) else None
+    if ml:
+        res += ["", "Efeito do LIMIAR x efeito do TREINO (o limiar de cada versão aplicado às probabilidades de todas):",
+                f"  {'treino':<13} {'limiar':<20} {'fogo perdido':>13} {'alarme falso':>13} {'pôr do sol':>11} {'difíceis':>9} {'fogo perdido':>13}",
+                f"  {'':<13} {'':<20} {'(teste)':>13} {'(teste)':>13} {'':>11} {'':>9} {'(cinza)':>13}"]
+        for r in ml:
+            res.append(f"  {r['treino']:<13} {r['limiar_de'] + ' (' + format(r['limiar'], '.3f') + ')':<20} {r['fogo_perdido_teste']:>13} "
+                       f"{r['alarme_falso_teste']:>13} {str(r['alarme_por_do_sol']) + '/' + str(r['n_por_do_sol']):>11} "
+                       f"{str(r['alarme_dificeis']) + '/' + str(r['n_dificeis']):>9} {str(r['fogo_perdido_cinza']) + '/' + str(r['n_fogo']):>13}")
+        res += ["  Se, com o MESMO limiar, os dois treinos dão alarmes parecidos no pôr do sol, a queda vem do limiar",
+                "  (calibrado na validação), não de a rede ter aprendido a separar o céu laranja da chama."]
+        with (sai / "mesmo_limiar.csv").open("w", newline="", encoding="utf-8") as f:
+            wr = csv.DictWriter(f, fieldnames=list(ml[0]), lineterminator="\n"); wr.writeheader(); wr.writerows(ml)
     res += ["", "Leitura: o aumento de cor só ajuda se o alarme falso no pôr do sol cair SEM o recall de fogo cair no teste",
             "principal. Subir o recall em cinza é esperado (a rede passa a ver cinza no treino) e mostra que ela usa também",
             "forma e textura. Nenhuma configuração foi escolhida olhando estes números do teste: a escolha da época e do",
