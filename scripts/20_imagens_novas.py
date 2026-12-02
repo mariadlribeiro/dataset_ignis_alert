@@ -339,8 +339,11 @@ def avaliar(a):
         fp = sum(bool(pe[i]) for i, x in enumerate(ext) if x["fogo"] == "nao"); nn = len(ext) - nf
         rec = vf / nf if nf else float("nan"); pre = vf / (vf + fp) if vf + fp else float("nan")
         f2 = 5 * pre * rec / (4 * pre + rec) if pre == pre and rec == rec and (pre + rec) else float("nan")
+        fs = [i for i, x in enumerate(ext) if x["fogo"] == "nao" and x.get("fumaca") == "sim"]
+        fl = [i for i, x in enumerate(ext) if x["fogo"] == "nao" and x.get("fumaca") != "sim"]
         txt += [f"{v} (limiar {lim:.3f})",
                 f"  externo: recall de fogo {taxa(vf, nf)} | alarme falso {taxa(fp, nn)} | F2 {pct(f2)}",
+                f"    alarme em fumaça SEM chama: {taxa(sum(bool(pe[i]) for i in fs), len(fs))} | em cena sem fumaça: {taxa(sum(bool(pe[i]) for i in fl), len(fl))}",
                 f"  negativos difíceis (todos): alarme falso {taxa(sum(bool(x) for x in pn), len(neg))}"]
         lin = {"versao": v, "limiar": round(lim, 4), "externo_recall": round(rec, 4) if nf else "", "externo_fa": round(fp / nn, 4) if nn else "",
                "externo_f2": round(f2, 4) if f2 == f2 else "", "neg_fa": round(sum(bool(x) for x in pn) / len(neg), 4) if neg else ""}
@@ -350,6 +353,10 @@ def avaliar(a):
                 k = sum(bool(pn[i]) for i in idx); txt.append(f"    {b.TIPOS[t]:<26} {taxa(k, len(idx))}")
                 lin[f"fa_{t}"] = round(k / len(idx), 4); lin[f"n_{t}"] = len(idx)
         txt.append(""); linhas.append(lin)
+        gravar(SAI / f"predicoes_{v}.csv", [{"codigo": x.get("codigo", ""), "grupo": "externo" if k < len(ext) else "negativo",
+                                             "fogo": x["fogo"], "fumaca": x.get("fumaca", ""), "cena": x.get("cena", ""),
+                                             "prob_fogo": round(float(p[k]), 4), "alarme": int(bool(al[k]))}
+                                            for k, x in enumerate(ext + neg)], ["codigo", "grupo", "fogo", "fumaca", "cena", "prob_fogo", "alarme"])
     txt += ["Leitura: o externo mede se a rede generaliza para fotos de outra fonte; a taxa em cada cena difícil, com",
             "cerca de 100 imagens, tem intervalo bem mais estreito que com 27. Nenhuma destas imagens entrou no treino."]
     if linhas:

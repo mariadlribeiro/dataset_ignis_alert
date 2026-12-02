@@ -1,0 +1,8 @@
+versao,externo_f2,externo_fa,externo_recall,fa_luzes_noite,fa_neblina,fa_nuvens,fa_outono,fa_por_do_sol,fa_reflexo_brilho,limiar,n_luzes_noite,n_neblina,n_nuvens,n_outono,n_por_do_sol,n_reflexo_brilho,neg_fa
+efficientnet_b0_torchvision,0.7837,0.2798,0.9615,0.0952,0.1667,0.0294,0.2,0.2222,0.0,0.2274,42,12,34,5,27,8,0.1094
+efficientnet_b0_torchvision_s7,0.721,0.2982,0.8846,0.2857,0.0833,0.0588,0.2,0.3704,0.0,0.5,42,12,34,5,27,8,0.2031
+efficientnet_b0_torchvision_s2026,0.7321,0.3028,0.9038,0.3571,0.1667,0.0588,0.2,0.1852,0.125,0.1699,42,12,34,5,27,8,0.2031
+efficientnet_b0_cor,0.6513,0.0872,0.6538,0.0952,0.0833,0.0,0.0,0.1111,0.0,0.5,42,12,34,5,27,8,0.0625
+efficientnet_b0_cor_s7,0.6885,0.2523,0.8077,0.2857,0.1667,0.0588,0.2,0.1481,0.25,0.223,42,12,34,5,27,8,0.1797
+efficientnet_b0_cor_s2026,0.7246,0.1284,0.7692,0.0476,0.0833,0.0294,0.2,0.0,0.0,0.5,42,12,34,5,27,8,0.0391
+efficientnet_b0_v12,0.7096,0.2385,0.8269,0.2857,0.0833,0.0588,0.2,0.2222,0.0,0.1592,42,12,34,5,27,8,0.1719
