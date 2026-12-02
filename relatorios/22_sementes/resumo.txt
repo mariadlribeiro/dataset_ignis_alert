@@ -1,4 +1,4 @@
-Etapa 22 (sementes) | 2026-12-02T15:43:37+00:00
+Etapa 22 (sementes) | 2026-12-02T16:13:12+00:00
 comparação: efficientnet_b0_v12  x  efficientnet_b0_v12_neg | sementes: 42, 7, 2026
 imagens: externo 270 | negativos difíceis 274
 regra: só chama visível é fogo (fumaça sem chama = sem fogo)
