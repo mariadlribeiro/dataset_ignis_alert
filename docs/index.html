@@ -1187,11 +1187,17 @@ const MARCOS = [
  {data:'25 nov.', estado:'feito', titulo:'Negativos difíceis',
   texto:'Em 128 fotos sem fogo que parecem fogo ou fumaça, as redes deram de 8,6% a 10,9% de alarme falso, contra cerca de 1% no teste principal. O pôr do sol engana mais: 6 em 27 na EfficientNet-B0.',
   etiquetas:['Etapa 14','240 imagens']},
- {data:'26 nov.', estado:'agora', titulo:'Robustez, privacidade e versão',
+ {data:'26 nov.', estado:'feito', titulo:'Robustez, privacidade e versão',
   texto:'Todas as 400 fotos da 2ª fonte revisadas por uma pessoa (fogo 399 de 400 iguais à IA). Em tons de cinza a rede acha só 25% do fogo: depende da cor. EXIF e GPS removidos da cópia pública; dataset marcado como v1.0.',
   etiquetas:['Etapas 10j, 14c, 15 e 16','400 imagens revisadas']},
- {data:'a seguir', estado:'depois', titulo:'Levar a EfficientNet-B0 ao aplicativo',
-  texto:'Exportar o modelo para o aplicativo e treinar de novo com pôr do sol, faróis e luzes à noite como negativos, para depender menos do laranja.'}
+ {data:'30 nov.–1 dez.', estado:'feito', titulo:'Pedidos do professor: cor, kappa e pares',
+  texto:'Treino com variação forte de cor e 25% das imagens em cinza. 100 imagens revisadas de novo às cegas: fogo igual em 100 de 100. Os 34 pares da mesma cena ou do mesmo incêndio foram para um só conjunto, e 24 imagens mudaram de lugar.',
+  etiquetas:['Etapas 17, 18 e 19','100 imagens revisadas']},
+ {data:'1–2 dez.', estado:'agora', titulo:'Imagens novas e três sementes',
+  texto:'270 fotos de outra fonte, 274 negativos difíceis e 106 cenas laranja sem fogo no treino. Na média de 3 sementes, as cenas laranja baixam o alarme falso no pôr do sol de 25% para 8%, mas o fogo achado em outra fonte cai de 94% para 71%. Com o mesmo recall, as duas versões empatam.',
+  etiquetas:['Etapas 20, 21 e 22','544 imagens novas']},
+ {data:'a seguir', estado:'depois', titulo:'Fumaça, mais fontes e o celular',
+  texto:'Decidir se fumaça sem chama vira uma classe própria, treinar com fogo de mais fontes e medir num teste externo nunca usado. Depois, medir a EfficientNet-B0 comprimida (INT8) no computador e no aplicativo.'}
 ];
 
 /* Etapa 14b: falso alarme (alarmes, imagens) no teste principal, no controle e nos negativos difíceis */

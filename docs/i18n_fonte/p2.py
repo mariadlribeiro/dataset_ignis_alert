@@ -436,3 +436,15 @@ T += [
 ("Android","Android","Android"),
 ("exportar com quantização INT8 (TFLite ou ONNX) e medir no computador; depois, no aplicativo.","export with INT8 quantization (TFLite or ONNX) and measure on the computer; then in the app.","exportar con cuantización INT8 (TFLite u ONNX) y medir en la computadora; después, en la aplicación."),
 ]
+T += [
+("# nov.–# dez.","Nov. # – Dec. #","# nov.–# dic."),
+("#–# dez.","Dec. #–#","#–# dic."),
+("Pedidos do professor: cor, kappa e pares","The professor's requests: color, kappa and pairs","Pedidos del profesor: color, kappa y pares"),
+("Treino com variação forte de cor e #% das imagens em cinza. # imagens revisadas de novo às cegas: fogo igual em # de #. Os # pares da mesma cena ou do mesmo incêndio foram para um só conjunto, e # imagens mudaram de lugar.","Training with strong color variation and #% of the images in grayscale. # images reviewed again, blind: fire matched in # of #. The # pairs from the same scene or the same fire went into a single split, and # images changed places.","Entrenamiento con variación fuerte de color y el #% de las imágenes en gris. # imágenes revisadas de nuevo a ciegas: fuego igual en # de #. Los # pares de la misma escena o del mismo incendio fueron a un solo conjunto, y # imágenes cambiaron de lugar."),
+("Etapas #, # e #","Stages #, # and #","Etapas #, # y #"),
+("Imagens novas e três sementes","New images and three seeds","Imágenes nuevas y tres semillas"),
+("# fotos de outra fonte, # negativos difíceis e # cenas laranja sem fogo no treino. Na média de # sementes, as cenas laranja baixam o alarme falso no pôr do sol de #% para #%, mas o fogo achado em outra fonte cai de #% para #%. Com o mesmo recall, as duas versões empatam.","# photos from another source, # hard negatives and # orange no-fire scenes in training. Averaging # seeds, the orange scenes cut sunset false alarms from #% to #%, but the fire found in another source drops from #% to #%. At the same recall, both versions tie.","# fotos de otra fuente, # negativos difíciles y # escenas naranjas sin fuego en el entrenamiento. En el promedio de # semillas, las escenas naranjas bajan la falsa alarma en la puesta de sol del #% al #%, pero el fuego hallado en otra fuente cae del #% al #%. Con el mismo recall, las dos versiones empatan."),
+("# imagens novas","# new images","# imágenes nuevas"),
+("Fumaça, mais fontes e o celular","Smoke, more sources and the phone","Humo, más fuentes y el celular"),
+("Decidir se fumaça sem chama vira uma classe própria, treinar com fogo de mais fontes e medir num teste externo nunca usado. Depois, medir a EfficientNet-B0 comprimida (INT8) no computador e no aplicativo.","Decide whether smoke without flame becomes its own class, train with fire from more sources and measure on an external test never used before. Then measure the compressed EfficientNet-B0 (INT8) on the computer and in the app.","Decidir si el humo sin llama pasa a ser una clase propia, entrenar con fuego de más fuentes y medir en una prueba externa nunca usada. Después, medir EfficientNet-B0 comprimida (INT8) en la computadora y en la aplicación."),
+]
