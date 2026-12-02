@@ -242,7 +242,7 @@ def revisadas(nome):
 def exportar_treino(a):
     T = revisadas("treino")
     if T is None: sys.exit("[PARADO] Falta relatorios\\20_imagens_novas\\revisao_treino_preenchida.csv.")
-    entra = [x for x in T if x["fogo"] == "nao" and x["cena"] in LARANJA]
+    entra = [x for x in T if x["fogo"] == "nao" and x["cena"] in a.cenas]
     base, dest = RAIZ / a.base, RAIZ / a.saida
     if not (base / "split_manifest.csv").is_file(): sys.exit(f"[PARADO] Falta {a.base}\\split_manifest.csv (rode 19a e 11 antes).")
     if dest.exists():
@@ -276,7 +276,7 @@ def exportar_treino(a):
         gravar(dest / "estratos.csv", est + extra, ce)
     c = Counter(x["cena"] for x in entra)
     txt = [f"Etapa 20 (exportar-treino) | {datetime.now(timezone.utc).isoformat(timespec='seconds')}",
-           f"base: {a.base} | saída: {a.saida}", f"revisadas na lista de treino: {len(T)} | entram (fogo = não e cena laranja): {len(entra)} -> {dict(c)}",
+           f"base: {a.base} | saída: {a.saida}", f"revisadas na lista de treino: {len(T)} | entram (fogo = não e cena em {a.cenas}): {len(entra)} -> {dict(c)}",
            f"copiadas para train/NoFire: {len(novas)} | puladas: {len(pul)} {pul[:3]}", "",
            f"Próximo: 12_treinar.py --rede efficientnet_b0 --dados {a.saida} --nome efficientnet_b0_v12_neg"]
     (SAI / "resumo_treino.txt").write_text("\n".join(txt) + "\n", encoding="utf-8")
@@ -352,6 +352,16 @@ def avaliar(a):
             if idx:
                 k = sum(bool(pn[i]) for i in idx); txt.append(f"    {b.TIPOS[t]:<26} {taxa(k, len(idx))}")
                 lin[f"fa_{t}"] = round(k / len(idx), 4); lin[f"n_{t}"] = len(idx)
+        pos = [float(p[i]) for i, x in enumerate(ext) if x["fogo"] == "sim"]
+        sem = [float(p[i]) for i, x in enumerate(ext) if x["fogo"] == "nao"]
+        sol = [float(p[len(ext) + i]) for i, x in enumerate(neg) if x["cena"] == "por_do_sol"]
+        auc = lambda ps, ns: sum((q > n) + 0.5 * (q == n) for q in ps for n in ns) / (len(ps) * len(ns)) if ps and ns else float("nan")
+        if pos and sol:
+            t90 = sorted(pos)[int(math.floor(0.10 * len(pos)))]
+            fa90 = sum(q >= t90 for q in sol) / len(sol)
+            txt.append(f"  sem limiar: AUC externo {auc(pos, sem):.3f} | AUC fogo x pôr do sol {auc(pos, sol):.3f} | "
+                       f"pôr do sol com o limiar que dá 90% de recall no externo: {pct(fa90)} (análise; limiar escolhido no próprio externo)")
+            lin |= {"auc_externo": round(auc(pos, sem), 4), "auc_fogo_por_do_sol": round(auc(pos, sol), 4), "fa_por_do_sol_recall90": round(fa90, 4)}
         txt.append(""); linhas.append(lin)
         gravar(SAI / f"predicoes_{v}.csv", [{"codigo": x.get("codigo", ""), "grupo": "externo" if k < len(ext) else "negativo",
                                              "fogo": x["fogo"], "fumaca": x.get("fumaca", ""), "cena": x.get("cena", ""),
@@ -378,6 +388,9 @@ def main():
     e = sub.add_parser("exportar-treino")
     e.add_argument("--base", default="data/treino_ignis_v12"); e.add_argument("--saida", default="data/treino_ignis_v12_neg")
     e.add_argument("--sobrescrever", action="store_true")
+    e.add_argument("--cenas", nargs="+", default=["por_do_sol", "luzes_noite", "outono", "reflexo_brilho"],
+                   help="cenas (pela revisão) que entram como sem fogo no treino; reflexo_brilho entrou em 02/12, antes de qualquer "
+                        "treino ou avaliação com elas: a revisão marcou assim a maioria das sugeridas como outono")
     c = sub.add_parser("completar-externo")
     c.add_argument("--externa", required=True); c.add_argument("--n", type=int, default=120); c.add_argument("--pre", type=int, default=600)
     c.add_argument("--dist-min", type=int, default=10); c.add_argument("--semente", type=int, default=42)
