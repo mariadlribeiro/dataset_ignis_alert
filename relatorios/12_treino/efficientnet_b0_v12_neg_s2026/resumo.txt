@@ -1,0 +1,22 @@
+Etapa 12 | efficientnet_b0_v12_neg_s2026 | 2026-12-02T13:25:06+00:00 | 22.1 min em cpu
+melhor época 1 de 8 | limiar calibrado na validação: 0.4626
+
+TESTE (195 imagens, usado uma única vez)
+  recall de fogo 1.000 | precisão 0.971 | F2 0.994 | especificidade 0.968 | AUC 1.000
+  fogo perdido (falso negativo): 0 | alarme falso (falso positivo): 3
+
+Por condição no teste (recall = fogo encontrado; especificidade = sem fogo reconhecido):
+  ambiente   casa               n=  8  recall    1.0  espec.    1.0  FN 0 FP 0  poucas imagens (<20): ler com cuidado
+  ambiente   cidade             n= 13  recall    1.0  espec.    1.0  FN 0 FP 0  poucas imagens (<20): ler com cuidado
+  ambiente   floresta           n=152  recall    1.0  espec. 0.9655  FN 0 FP 3  
+  ambiente   outros             n=  8  recall    1.0  espec.    1.0  FN 0 FP 0  poucas imagens (<20): ler com cuidado
+  ambiente   predios            n= 14  recall    1.0  espec.    1.0  FN 0 FP 0  poucas imagens (<20): ler com cuidado
+  fonte      fire-dataset       n=137  recall    1.0  espec. 0.9189  FN 0 FP 3  
+  fonte      forest-fire-image-dataset n= 58  recall      -  espec.    1.0  FN 0 FP 0  
+  formato    nao_quadrada       n=146  recall    1.0  espec. 0.9362  FN 0 FP 3  
+  formato    quadrada           n= 49  recall    1.0  espec.    1.0  FN 0 FP 0  
+  iluminacao clara              n= 65  recall    1.0  espec. 0.9773  FN 0 FP 1  
+  iluminacao escura             n= 46  recall    1.0  espec.    1.0  FN 0 FP 0  
+  iluminacao media              n= 84  recall    1.0  espec. 0.9512  FN 0 FP 2  
+  tamanho    300 px ou mais     n=140  recall    1.0  espec. 0.9348  FN 0 FP 3  
+  tamanho    pequena (<300 px)  n= 55  recall    1.0  espec.    1.0  FN 0 FP 0  

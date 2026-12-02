@@ -1,0 +1,121 @@
+regra,medida,n,versao_1,versao_2,acertos_1,acertos_2,so_1_acerta,so_2_acerta,p,p_holm
+chama,fogo encontrado (final),26,efficientnet_b0_v12,efficientnet_b0_v12_s7,23,20,3,0,0.25,1.0
+chama,fogo encontrado (final),26,efficientnet_b0_v12,efficientnet_b0_v12_s2026,23,22,2,1,1.0,1.0
+chama,fogo encontrado (final),26,efficientnet_b0_v12,efficientnet_b0_v12_neg,23,20,3,0,0.25,1.0
+chama,fogo encontrado (final),26,efficientnet_b0_v12,efficientnet_b0_v12_neg_s7,23,24,0,1,1.0,1.0
+chama,fogo encontrado (final),26,efficientnet_b0_v12,efficientnet_b0_v12_neg_s2026,23,25,0,2,0.5,1.0
+chama,fogo encontrado (final),26,efficientnet_b0_v12_s7,efficientnet_b0_v12_s2026,20,22,2,4,0.6875,1.0
+chama,fogo encontrado (final),26,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg,20,20,3,3,1.0,1.0
+chama,fogo encontrado (final),26,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg_s7,20,24,0,4,0.125,1.0
+chama,fogo encontrado (final),26,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg_s2026,20,25,0,5,0.0625,0.9375
+chama,fogo encontrado (final),26,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg,22,20,2,0,0.5,1.0
+chama,fogo encontrado (final),26,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg_s7,22,24,0,2,0.5,1.0
+chama,fogo encontrado (final),26,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg_s2026,22,25,0,3,0.25,1.0
+chama,fogo encontrado (final),26,efficientnet_b0_v12_neg,efficientnet_b0_v12_neg_s7,20,24,0,4,0.125,1.0
+chama,fogo encontrado (final),26,efficientnet_b0_v12_neg,efficientnet_b0_v12_neg_s2026,20,25,0,5,0.0625,0.9375
+chama,fogo encontrado (final),26,efficientnet_b0_v12_neg_s7,efficientnet_b0_v12_neg_s2026,24,25,0,1,1.0,1.0
+chama,sem alarme falso (final),108,efficientnet_b0_v12,efficientnet_b0_v12_s7,70,87,0,17,2e-05,0.00021
+chama,sem alarme falso (final),108,efficientnet_b0_v12,efficientnet_b0_v12_s2026,70,81,4,15,0.01921,0.15369
+chama,sem alarme falso (final),108,efficientnet_b0_v12,efficientnet_b0_v12_neg,70,89,2,21,7e-05,0.00086
+chama,sem alarme falso (final),108,efficientnet_b0_v12,efficientnet_b0_v12_neg_s7,70,74,7,11,0.48068,1.0
+chama,sem alarme falso (final),108,efficientnet_b0_v12,efficientnet_b0_v12_neg_s2026,70,68,13,11,0.83882,1.0
+chama,sem alarme falso (final),108,efficientnet_b0_v12_s7,efficientnet_b0_v12_s2026,87,81,8,2,0.10938,0.55371
+chama,sem alarme falso (final),108,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg,87,89,4,6,0.75391,1.0
+chama,sem alarme falso (final),108,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg_s7,87,74,13,0,0.00024,0.00269
+chama,sem alarme falso (final),108,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg_s2026,87,68,21,2,7e-05,0.00086
+chama,sem alarme falso (final),108,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg,81,89,1,9,0.02148,0.15369
+chama,sem alarme falso (final),108,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg_s7,81,74,10,3,0.09229,0.55371
+chama,sem alarme falso (final),108,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg_s2026,81,68,14,1,0.00098,0.00879
+chama,sem alarme falso (final),108,efficientnet_b0_v12_neg,efficientnet_b0_v12_neg_s7,89,74,17,2,0.00073,0.00729
+chama,sem alarme falso (final),108,efficientnet_b0_v12_neg,efficientnet_b0_v12_neg_s2026,89,68,21,0,0.0,1e-05
+chama,sem alarme falso (final),108,efficientnet_b0_v12_neg_s7,efficientnet_b0_v12_neg_s2026,74,68,10,4,0.17957,0.71826
+chama,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12,efficientnet_b0_v12_s7,167,252,1,86,0.0,0.0
+chama,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12,efficientnet_b0_v12_s2026,167,223,8,64,0.0,0.0
+chama,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12,efficientnet_b0_v12_neg,167,252,0,85,0.0,0.0
+chama,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12,efficientnet_b0_v12_neg_s7,167,240,2,75,0.0,0.0
+chama,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12,efficientnet_b0_v12_neg_s2026,167,241,2,76,0.0,0.0
+chama,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12_s7,efficientnet_b0_v12_s2026,252,223,33,4,0.0,1e-05
+chama,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg,252,252,7,7,1.0,1.0
+chama,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg_s7,252,240,17,5,0.0169,0.0845
+chama,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg_s2026,252,241,17,6,0.03469,0.10407
+chama,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg,223,252,2,31,0.0,0.0
+chama,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg_s7,223,240,10,27,0.00763,0.04579
+chama,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg_s2026,223,241,7,25,0.0021,0.01682
+chama,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12_neg,efficientnet_b0_v12_neg_s7,252,240,14,2,0.00418,0.02927
+chama,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12_neg,efficientnet_b0_v12_neg_s2026,252,241,15,4,0.01921,0.0845
+chama,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12_neg_s7,efficientnet_b0_v12_neg_s2026,240,241,12,13,1.0,1.0
+chama,sem alarme falso (pôr do sol),108,efficientnet_b0_v12,efficientnet_b0_v12_s7,52,91,0,39,0.0,0.0
+chama,sem alarme falso (pôr do sol),108,efficientnet_b0_v12,efficientnet_b0_v12_s2026,52,80,2,30,0.0,0.0
+chama,sem alarme falso (pôr do sol),108,efficientnet_b0_v12,efficientnet_b0_v12_neg,52,93,0,41,0.0,0.0
+chama,sem alarme falso (pôr do sol),108,efficientnet_b0_v12,efficientnet_b0_v12_neg_s7,52,86,2,36,0.0,0.0
+chama,sem alarme falso (pôr do sol),108,efficientnet_b0_v12,efficientnet_b0_v12_neg_s2026,52,83,2,33,0.0,0.0
+chama,sem alarme falso (pôr do sol),108,efficientnet_b0_v12_s7,efficientnet_b0_v12_s2026,91,80,15,4,0.01921,0.15369
+chama,sem alarme falso (pôr do sol),108,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg,91,93,4,6,0.75391,1.0
+chama,sem alarme falso (pôr do sol),108,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg_s7,91,86,9,4,0.26685,1.0
+chama,sem alarme falso (pôr do sol),108,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg_s2026,91,83,12,4,0.07681,0.46088
+chama,sem alarme falso (pôr do sol),108,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg,80,93,2,15,0.00235,0.0235
+chama,sem alarme falso (pôr do sol),108,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg_s7,80,86,7,13,0.26318,1.0
+chama,sem alarme falso (pôr do sol),108,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg_s2026,80,83,6,9,0.60724,1.0
+chama,sem alarme falso (pôr do sol),108,efficientnet_b0_v12_neg,efficientnet_b0_v12_neg_s7,93,86,8,1,0.03906,0.27344
+chama,sem alarme falso (pôr do sol),108,efficientnet_b0_v12_neg,efficientnet_b0_v12_neg_s2026,93,83,12,2,0.01294,0.11646
+chama,sem alarme falso (pôr do sol),108,efficientnet_b0_v12_neg_s7,efficientnet_b0_v12_neg_s2026,86,83,8,5,0.58105,1.0
+fumaca,fogo encontrado (final),74,efficientnet_b0_v12,efficientnet_b0_v12_s7,72,73,0,1,1.0,1.0
+fumaca,fogo encontrado (final),74,efficientnet_b0_v12,efficientnet_b0_v12_s2026,72,74,0,2,0.5,1.0
+fumaca,fogo encontrado (final),74,efficientnet_b0_v12,efficientnet_b0_v12_neg,72,74,0,2,0.5,1.0
+fumaca,fogo encontrado (final),74,efficientnet_b0_v12,efficientnet_b0_v12_neg_s7,72,74,0,2,0.5,1.0
+fumaca,fogo encontrado (final),74,efficientnet_b0_v12,efficientnet_b0_v12_neg_s2026,72,74,0,2,0.5,1.0
+fumaca,fogo encontrado (final),74,efficientnet_b0_v12_s7,efficientnet_b0_v12_s2026,73,74,0,1,1.0,1.0
+fumaca,fogo encontrado (final),74,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg,73,74,0,1,1.0,1.0
+fumaca,fogo encontrado (final),74,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg_s7,73,74,0,1,1.0,1.0
+fumaca,fogo encontrado (final),74,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg_s2026,73,74,0,1,1.0,1.0
+fumaca,fogo encontrado (final),74,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg,74,74,0,0,1.0,1.0
+fumaca,fogo encontrado (final),74,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg_s7,74,74,0,0,1.0,1.0
+fumaca,fogo encontrado (final),74,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg_s2026,74,74,0,0,1.0,1.0
+fumaca,fogo encontrado (final),74,efficientnet_b0_v12_neg,efficientnet_b0_v12_neg_s7,74,74,0,0,1.0,1.0
+fumaca,fogo encontrado (final),74,efficientnet_b0_v12_neg,efficientnet_b0_v12_neg_s2026,74,74,0,0,1.0,1.0
+fumaca,fogo encontrado (final),74,efficientnet_b0_v12_neg_s7,efficientnet_b0_v12_neg_s2026,74,74,0,0,1.0,1.0
+fumaca,sem alarme falso (final),60,efficientnet_b0_v12,efficientnet_b0_v12_s7,4,5,1,2,1.0,1.0
+fumaca,sem alarme falso (final),60,efficientnet_b0_v12,efficientnet_b0_v12_s2026,4,0,4,0,0.125,1.0
+fumaca,sem alarme falso (final),60,efficientnet_b0_v12,efficientnet_b0_v12_neg,4,0,4,0,0.125,1.0
+fumaca,sem alarme falso (final),60,efficientnet_b0_v12,efficientnet_b0_v12_neg_s7,4,0,4,0,0.125,1.0
+fumaca,sem alarme falso (final),60,efficientnet_b0_v12,efficientnet_b0_v12_neg_s2026,4,2,3,1,0.625,1.0
+fumaca,sem alarme falso (final),60,efficientnet_b0_v12_s7,efficientnet_b0_v12_s2026,5,0,5,0,0.0625,0.9375
+fumaca,sem alarme falso (final),60,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg,5,0,5,0,0.0625,0.9375
+fumaca,sem alarme falso (final),60,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg_s7,5,0,5,0,0.0625,0.9375
+fumaca,sem alarme falso (final),60,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg_s2026,5,2,3,0,0.25,1.0
+fumaca,sem alarme falso (final),60,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg,0,0,0,0,1.0,1.0
+fumaca,sem alarme falso (final),60,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg_s7,0,0,0,0,1.0,1.0
+fumaca,sem alarme falso (final),60,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg_s2026,0,2,0,2,0.5,1.0
+fumaca,sem alarme falso (final),60,efficientnet_b0_v12_neg,efficientnet_b0_v12_neg_s7,0,0,0,0,1.0,1.0
+fumaca,sem alarme falso (final),60,efficientnet_b0_v12_neg,efficientnet_b0_v12_neg_s2026,0,2,0,2,0.5,1.0
+fumaca,sem alarme falso (final),60,efficientnet_b0_v12_neg_s7,efficientnet_b0_v12_neg_s2026,0,2,0,2,0.5,1.0
+fumaca,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12,efficientnet_b0_v12_s7,20,16,10,6,0.4545,1.0
+fumaca,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12,efficientnet_b0_v12_s2026,20,2,18,0,1e-05,0.0001
+fumaca,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12,efficientnet_b0_v12_neg,20,0,20,0,0.0,3e-05
+fumaca,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12,efficientnet_b0_v12_neg_s7,20,0,20,0,0.0,3e-05
+fumaca,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12,efficientnet_b0_v12_neg_s2026,20,5,17,2,0.00073,0.00656
+fumaca,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12_s7,efficientnet_b0_v12_s2026,16,2,15,1,0.00052,0.00519
+fumaca,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg,16,0,16,0,3e-05,0.00037
+fumaca,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg_s7,16,0,16,0,3e-05,0.00037
+fumaca,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg_s2026,16,5,12,1,0.00342,0.02734
+fumaca,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg,2,0,2,0,0.5,1.0
+fumaca,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg_s7,2,0,2,0,0.5,1.0
+fumaca,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg_s2026,2,5,1,4,0.375,1.0
+fumaca,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12_neg,efficientnet_b0_v12_neg_s7,0,0,0,0,1.0,1.0
+fumaca,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12_neg,efficientnet_b0_v12_neg_s2026,0,5,0,5,0.0625,0.4375
+fumaca,sem alarme falso (negativos difíceis),274,efficientnet_b0_v12_neg_s7,efficientnet_b0_v12_neg_s2026,0,5,0,5,0.0625,0.4375
+fumaca,sem alarme falso (pôr do sol),108,efficientnet_b0_v12,efficientnet_b0_v12_s7,4,2,4,2,0.6875,1.0
+fumaca,sem alarme falso (pôr do sol),108,efficientnet_b0_v12,efficientnet_b0_v12_s2026,4,0,4,0,0.125,1.0
+fumaca,sem alarme falso (pôr do sol),108,efficientnet_b0_v12,efficientnet_b0_v12_neg,4,0,4,0,0.125,1.0
+fumaca,sem alarme falso (pôr do sol),108,efficientnet_b0_v12,efficientnet_b0_v12_neg_s7,4,0,4,0,0.125,1.0
+fumaca,sem alarme falso (pôr do sol),108,efficientnet_b0_v12,efficientnet_b0_v12_neg_s2026,4,1,4,1,0.375,1.0
+fumaca,sem alarme falso (pôr do sol),108,efficientnet_b0_v12_s7,efficientnet_b0_v12_s2026,2,0,2,0,0.5,1.0
+fumaca,sem alarme falso (pôr do sol),108,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg,2,0,2,0,0.5,1.0
+fumaca,sem alarme falso (pôr do sol),108,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg_s7,2,0,2,0,0.5,1.0
+fumaca,sem alarme falso (pôr do sol),108,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg_s2026,2,1,1,0,1.0,1.0
+fumaca,sem alarme falso (pôr do sol),108,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg,0,0,0,0,1.0,1.0
+fumaca,sem alarme falso (pôr do sol),108,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg_s7,0,0,0,0,1.0,1.0
+fumaca,sem alarme falso (pôr do sol),108,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg_s2026,0,1,0,1,1.0,1.0
+fumaca,sem alarme falso (pôr do sol),108,efficientnet_b0_v12_neg,efficientnet_b0_v12_neg_s7,0,0,0,0,1.0,1.0
+fumaca,sem alarme falso (pôr do sol),108,efficientnet_b0_v12_neg,efficientnet_b0_v12_neg_s2026,0,1,0,1,1.0,1.0
+fumaca,sem alarme falso (pôr do sol),108,efficientnet_b0_v12_neg_s7,efficientnet_b0_v12_neg_s2026,0,1,0,1,1.0,1.0

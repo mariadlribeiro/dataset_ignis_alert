@@ -1,0 +1,273 @@
+Etapa 21 (limiar no externo + McNemar) | 2026-12-02T15:23:44+00:00
+versões: efficientnet_b0_v12, efficientnet_b0_v12_s7, efficientnet_b0_v12_s2026, efficientnet_b0_v12_neg, efficientnet_b0_v12_neg_s7, efficientnet_b0_v12_neg_s2026 | critério do limiar no externo: f2
+externo 270 imagens -> calibração 136 / final 134 | divisão criada agora (semente 2026) e salva em divisao_externo.csv
+  final: fogo=nao fumaça=nao: 60, fogo=nao fumaça=sim: 48, fogo=sim fumaça=sim: 26
+negativos difíceis: 274 (não entram na calibração)
+
+====================================================================================================
+REGRA ATUAL: fumaça sem chama = sem fogo
+====================================================================================================
+
+-- limiar da validação (Etapa 12); medido na METADE FINAL do externo e em todos os negativos difíceis
+  efficientnet_b0_v12                limiar 0.159 | recall 23/26 = 88,5% (71,0% a 96,0%) | alarme falso 30/108 = 27,8% (20,2% a 36,9%) | F2 73,2%
+                                     negativos difíceis 65/274 = 23,7% (19,1% a 29,1%) | pôr do sol 37/108 = 34,3% (26,0% a 43,6%) | luzes à noite 24/98 = 24,5% (17,0% a 33,9%)
+                                     alarme em fumaça sem chama 19/48 = 39,6% (27,0% a 53,7%)
+  efficientnet_b0_v12_s7             limiar 0.080 | recall 25/26 = 96,2% (81,1% a 99,3%) | alarme falso 56/108 = 51,9% (42,5% a 61,0%) | F2 67,6%
+                                     negativos difíceis 86/274 = 31,4% (26,2% a 37,1%) | pôr do sol 46/108 = 42,6% (33,7% a 52,0%) | luzes à noite 29/98 = 29,6% (21,5% a 39,3%)
+                                     alarme em fumaça sem chama 30/48 = 62,5% (48,4% a 74,8%)
+  efficientnet_b0_v12_s2026          limiar 0.500 | recall 21/26 = 80,8% (62,1% a 91,5%) | alarme falso 23/108 = 21,3% (14,6% a 29,9%) | F2 70,9%
+                                     negativos difíceis 32/274 = 11,7% (8,4% a 16,0%) | pôr do sol 19/108 = 17,6% (11,6% a 25,8%) | luzes à noite 8/98 = 8,2% (4,2% a 15,3%)
+                                     alarme em fumaça sem chama 14/48 = 29,2% (18,2% a 43,2%)
+  efficientnet_b0_v12_neg            limiar 0.063 | recall 23/26 = 88,5% (71,0% a 96,0%) | alarme falso 25/108 = 23,1% (16,2% a 31,9%) | F2 75,7%
+                                     negativos difíceis 29/274 = 10,6% (7,5% a 14,8%) | pôr do sol 19/108 = 17,6% (11,6% a 25,8%) | luzes à noite 7/98 = 7,1% (3,5% a 14,0%)
+                                     alarme em fumaça sem chama 14/48 = 29,2% (18,2% a 43,2%)
+  efficientnet_b0_v12_neg_s7         limiar 0.364 | recall 21/26 = 80,8% (62,1% a 91,5%) | alarme falso 19/108 = 17,6% (11,6% a 25,8%) | F2 72,9%
+                                     negativos difíceis 22/274 = 8,0% (5,4% a 11,9%) | pôr do sol 15/108 = 13,9% (8,6% a 21,7%) | luzes à noite 4/98 = 4,1% (1,6% a 10,0%)
+                                     alarme em fumaça sem chama 12/48 = 25,0% (14,9% a 38,8%)
+  efficientnet_b0_v12_neg_s2026      limiar 0.463 | recall 21/26 = 80,8% (62,1% a 91,5%) | alarme falso 32/108 = 29,6% (21,8% a 38,8%) | F2 66,9%
+                                     negativos difíceis 26/274 = 9,5% (6,6% a 13,5%) | pôr do sol 21/108 = 19,4% (13,1% a 27,9%) | luzes à noite 2/98 = 2,0% (0,6% a 7,1%)
+                                     alarme em fumaça sem chama 19/48 = 39,6% (27,0% a 53,7%)
+
+-- limiar calibrado na metade de calibração do externo (maior F2); medido na METADE FINAL do externo e em todos os negativos difíceis
+  efficientnet_b0_v12                limiar 0.062 | recall 23/26 = 88,5% (71,0% a 96,0%) | alarme falso 38/108 = 35,2% (26,8% a 44,6%) | F2 69,7%
+                                     negativos difíceis 107/274 = 39,1% (33,5% a 44,9%) | pôr do sol 56/108 = 51,9% (42,5% a 61,0%) | luzes à noite 43/98 = 43,9% (34,5% a 53,7%)
+                                     alarme em fumaça sem chama 22/48 = 45,8% (32,6% a 59,7%)
+  efficientnet_b0_v12_s7             limiar 0.417 | recall 20/26 = 76,9% (57,9% a 89,0%) | alarme falso 21/108 = 19,4% (13,1% a 27,9%) | F2 69,0%
+                                     negativos difíceis 22/274 = 8,0% (5,4% a 11,9%) | pôr do sol 17/108 = 15,7% (10,1% a 23,8%) | luzes à noite 2/98 = 2,0% (0,6% a 7,1%)
+                                     alarme em fumaça sem chama 13/48 = 27,1% (16,6% a 41,0%)
+  efficientnet_b0_v12_s2026          limiar 0.422 | recall 22/26 = 84,6% (66,5% a 93,9%) | alarme falso 27/108 = 25,0% (17,8% a 33,9%) | F2 71,9%
+                                     negativos difíceis 51/274 = 18,6% (14,4% a 23,6%) | pôr do sol 28/108 = 25,9% (18,6% a 34,9%) | luzes à noite 17/98 = 17,3% (11,1% a 26,0%)
+                                     alarme em fumaça sem chama 18/48 = 37,5% (25,2% a 51,6%)
+  efficientnet_b0_v12_neg            limiar 0.115 | recall 20/26 = 76,9% (57,9% a 89,0%) | alarme falso 19/108 = 17,6% (11,6% a 25,8%) | F2 69,9%
+                                     negativos difíceis 22/274 = 8,0% (5,4% a 11,9%) | pôr do sol 15/108 = 13,9% (8,6% a 21,7%) | luzes à noite 4/98 = 4,1% (1,6% a 10,0%)
+                                     alarme em fumaça sem chama 10/48 = 20,8% (11,7% a 34,3%)
+  efficientnet_b0_v12_neg_s7         limiar 0.176 | recall 24/26 = 92,3% (75,9% a 97,9%) | alarme falso 34/108 = 31,5% (23,5% a 40,7%) | F2 74,1%
+                                     negativos difíceis 34/274 = 12,4% (9,0% a 16,8%) | pôr do sol 22/108 = 20,4% (13,9% a 28,9%) | luzes à noite 9/98 = 9,2% (4,9% a 16,5%)
+                                     alarme em fumaça sem chama 22/48 = 45,8% (32,6% a 59,7%)
+  efficientnet_b0_v12_neg_s2026      limiar 0.413 | recall 25/26 = 96,2% (81,1% a 99,3%) | alarme falso 40/108 = 37,0% (28,5% a 46,4%) | F2 74,0%
+                                     negativos difíceis 33/274 = 12,0% (8,7% a 16,4%) | pôr do sol 25/108 = 23,1% (16,2% a 31,9%) | luzes à noite 4/98 = 4,1% (1,6% a 10,0%)
+                                     alarme em fumaça sem chama 24/48 = 50,0% (36,4% a 63,6%)
+
+-- Comparação PAREADA (McNemar exato, Holm por medida), limiar calibrado no externo
+   b = só a 1ª acerta, c = só a 2ª acerta (os pares em que as duas acertam ou erram não informam)
+
+   fogo encontrado (final) (n=26)
+     efficientnet_b0_v12 23 x 20 efficientnet_b0_v12_s7 | b=3 c=0 | p=0.2500 | p Holm=1.0000
+     efficientnet_b0_v12 23 x 22 efficientnet_b0_v12_s2026 | b=2 c=1 | p=1.0000 | p Holm=1.0000
+     efficientnet_b0_v12 23 x 20 efficientnet_b0_v12_neg | b=3 c=0 | p=0.2500 | p Holm=1.0000
+     efficientnet_b0_v12 23 x 24 efficientnet_b0_v12_neg_s7 | b=0 c=1 | p=1.0000 | p Holm=1.0000
+     efficientnet_b0_v12 23 x 25 efficientnet_b0_v12_neg_s2026 | b=0 c=2 | p=0.5000 | p Holm=1.0000
+     efficientnet_b0_v12_s7 20 x 22 efficientnet_b0_v12_s2026 | b=2 c=4 | p=0.6875 | p Holm=1.0000
+     efficientnet_b0_v12_s7 20 x 20 efficientnet_b0_v12_neg | b=3 c=3 | p=1.0000 | p Holm=1.0000
+     efficientnet_b0_v12_s7 20 x 24 efficientnet_b0_v12_neg_s7 | b=0 c=4 | p=0.1250 | p Holm=1.0000
+     efficientnet_b0_v12_s7 20 x 25 efficientnet_b0_v12_neg_s2026 | b=0 c=5 | p=0.0625 | p Holm=0.9375
+     efficientnet_b0_v12_s2026 22 x 20 efficientnet_b0_v12_neg | b=2 c=0 | p=0.5000 | p Holm=1.0000
+     efficientnet_b0_v12_s2026 22 x 24 efficientnet_b0_v12_neg_s7 | b=0 c=2 | p=0.5000 | p Holm=1.0000
+     efficientnet_b0_v12_s2026 22 x 25 efficientnet_b0_v12_neg_s2026 | b=0 c=3 | p=0.2500 | p Holm=1.0000
+     efficientnet_b0_v12_neg 20 x 24 efficientnet_b0_v12_neg_s7 | b=0 c=4 | p=0.1250 | p Holm=1.0000
+     efficientnet_b0_v12_neg 20 x 25 efficientnet_b0_v12_neg_s2026 | b=0 c=5 | p=0.0625 | p Holm=0.9375
+     efficientnet_b0_v12_neg_s7 24 x 25 efficientnet_b0_v12_neg_s2026 | b=0 c=1 | p=1.0000 | p Holm=1.0000
+
+   sem alarme falso (final) (n=108)
+     efficientnet_b0_v12 70 x 87 efficientnet_b0_v12_s7 | b=0 c=17 | p=0.0000 | p Holm=0.0002  <- diferença
+     efficientnet_b0_v12 70 x 81 efficientnet_b0_v12_s2026 | b=4 c=15 | p=0.0192 | p Holm=0.1537
+     efficientnet_b0_v12 70 x 89 efficientnet_b0_v12_neg | b=2 c=21 | p=0.0001 | p Holm=0.0009  <- diferença
+     efficientnet_b0_v12 70 x 74 efficientnet_b0_v12_neg_s7 | b=7 c=11 | p=0.4807 | p Holm=1.0000
+     efficientnet_b0_v12 70 x 68 efficientnet_b0_v12_neg_s2026 | b=13 c=11 | p=0.8388 | p Holm=1.0000
+     efficientnet_b0_v12_s7 87 x 81 efficientnet_b0_v12_s2026 | b=8 c=2 | p=0.1094 | p Holm=0.5537
+     efficientnet_b0_v12_s7 87 x 89 efficientnet_b0_v12_neg | b=4 c=6 | p=0.7539 | p Holm=1.0000
+     efficientnet_b0_v12_s7 87 x 74 efficientnet_b0_v12_neg_s7 | b=13 c=0 | p=0.0002 | p Holm=0.0027  <- diferença
+     efficientnet_b0_v12_s7 87 x 68 efficientnet_b0_v12_neg_s2026 | b=21 c=2 | p=0.0001 | p Holm=0.0009  <- diferença
+     efficientnet_b0_v12_s2026 81 x 89 efficientnet_b0_v12_neg | b=1 c=9 | p=0.0215 | p Holm=0.1537
+     efficientnet_b0_v12_s2026 81 x 74 efficientnet_b0_v12_neg_s7 | b=10 c=3 | p=0.0923 | p Holm=0.5537
+     efficientnet_b0_v12_s2026 81 x 68 efficientnet_b0_v12_neg_s2026 | b=14 c=1 | p=0.0010 | p Holm=0.0088  <- diferença
+     efficientnet_b0_v12_neg 89 x 74 efficientnet_b0_v12_neg_s7 | b=17 c=2 | p=0.0007 | p Holm=0.0073  <- diferença
+     efficientnet_b0_v12_neg 89 x 68 efficientnet_b0_v12_neg_s2026 | b=21 c=0 | p=0.0000 | p Holm=0.0000  <- diferença
+     efficientnet_b0_v12_neg_s7 74 x 68 efficientnet_b0_v12_neg_s2026 | b=10 c=4 | p=0.1796 | p Holm=0.7183
+
+   sem alarme falso (negativos difíceis) (n=274)
+     efficientnet_b0_v12 167 x 252 efficientnet_b0_v12_s7 | b=1 c=86 | p=0.0000 | p Holm=0.0000  <- diferença
+     efficientnet_b0_v12 167 x 223 efficientnet_b0_v12_s2026 | b=8 c=64 | p=0.0000 | p Holm=0.0000  <- diferença
+     efficientnet_b0_v12 167 x 252 efficientnet_b0_v12_neg | b=0 c=85 | p=0.0000 | p Holm=0.0000  <- diferença
+     efficientnet_b0_v12 167 x 240 efficientnet_b0_v12_neg_s7 | b=2 c=75 | p=0.0000 | p Holm=0.0000  <- diferença
+     efficientnet_b0_v12 167 x 241 efficientnet_b0_v12_neg_s2026 | b=2 c=76 | p=0.0000 | p Holm=0.0000  <- diferença
+     efficientnet_b0_v12_s7 252 x 223 efficientnet_b0_v12_s2026 | b=33 c=4 | p=0.0000 | p Holm=0.0000  <- diferença
+     efficientnet_b0_v12_s7 252 x 252 efficientnet_b0_v12_neg | b=7 c=7 | p=1.0000 | p Holm=1.0000
+     efficientnet_b0_v12_s7 252 x 240 efficientnet_b0_v12_neg_s7 | b=17 c=5 | p=0.0169 | p Holm=0.0845
+     efficientnet_b0_v12_s7 252 x 241 efficientnet_b0_v12_neg_s2026 | b=17 c=6 | p=0.0347 | p Holm=0.1041
+     efficientnet_b0_v12_s2026 223 x 252 efficientnet_b0_v12_neg | b=2 c=31 | p=0.0000 | p Holm=0.0000  <- diferença
+     efficientnet_b0_v12_s2026 223 x 240 efficientnet_b0_v12_neg_s7 | b=10 c=27 | p=0.0076 | p Holm=0.0458  <- diferença
+     efficientnet_b0_v12_s2026 223 x 241 efficientnet_b0_v12_neg_s2026 | b=7 c=25 | p=0.0021 | p Holm=0.0168  <- diferença
+     efficientnet_b0_v12_neg 252 x 240 efficientnet_b0_v12_neg_s7 | b=14 c=2 | p=0.0042 | p Holm=0.0293  <- diferença
+     efficientnet_b0_v12_neg 252 x 241 efficientnet_b0_v12_neg_s2026 | b=15 c=4 | p=0.0192 | p Holm=0.0845
+     efficientnet_b0_v12_neg_s7 240 x 241 efficientnet_b0_v12_neg_s2026 | b=12 c=13 | p=1.0000 | p Holm=1.0000
+
+   sem alarme falso (pôr do sol) (n=108)
+     efficientnet_b0_v12 52 x 91 efficientnet_b0_v12_s7 | b=0 c=39 | p=0.0000 | p Holm=0.0000  <- diferença
+     efficientnet_b0_v12 52 x 80 efficientnet_b0_v12_s2026 | b=2 c=30 | p=0.0000 | p Holm=0.0000  <- diferença
+     efficientnet_b0_v12 52 x 93 efficientnet_b0_v12_neg | b=0 c=41 | p=0.0000 | p Holm=0.0000  <- diferença
+     efficientnet_b0_v12 52 x 86 efficientnet_b0_v12_neg_s7 | b=2 c=36 | p=0.0000 | p Holm=0.0000  <- diferença
+     efficientnet_b0_v12 52 x 83 efficientnet_b0_v12_neg_s2026 | b=2 c=33 | p=0.0000 | p Holm=0.0000  <- diferença
+     efficientnet_b0_v12_s7 91 x 80 efficientnet_b0_v12_s2026 | b=15 c=4 | p=0.0192 | p Holm=0.1537
+     efficientnet_b0_v12_s7 91 x 93 efficientnet_b0_v12_neg | b=4 c=6 | p=0.7539 | p Holm=1.0000
+     efficientnet_b0_v12_s7 91 x 86 efficientnet_b0_v12_neg_s7 | b=9 c=4 | p=0.2668 | p Holm=1.0000
+     efficientnet_b0_v12_s7 91 x 83 efficientnet_b0_v12_neg_s2026 | b=12 c=4 | p=0.0768 | p Holm=0.4609
+     efficientnet_b0_v12_s2026 80 x 93 efficientnet_b0_v12_neg | b=2 c=15 | p=0.0023 | p Holm=0.0235  <- diferença
+     efficientnet_b0_v12_s2026 80 x 86 efficientnet_b0_v12_neg_s7 | b=7 c=13 | p=0.2632 | p Holm=1.0000
+     efficientnet_b0_v12_s2026 80 x 83 efficientnet_b0_v12_neg_s2026 | b=6 c=9 | p=0.6072 | p Holm=1.0000
+     efficientnet_b0_v12_neg 93 x 86 efficientnet_b0_v12_neg_s7 | b=8 c=1 | p=0.0391 | p Holm=0.2734
+     efficientnet_b0_v12_neg 93 x 83 efficientnet_b0_v12_neg_s2026 | b=12 c=2 | p=0.0129 | p Holm=0.1165
+     efficientnet_b0_v12_neg_s7 86 x 83 efficientnet_b0_v12_neg_s2026 | b=8 c=5 | p=0.5811 | p Holm=1.0000
+
+-- AUC no externo inteiro (sem limiar; 52 positivos, 218 negativos), bootstrap pareado 2000x
+   efficientnet_b0_v12 0.892 | efficientnet_b0_v12_s7 0.904 | efficientnet_b0_v12_s2026 0.908 | efficientnet_b0_v12_neg 0.887 | efficientnet_b0_v12_neg_s7 0.905 | efficientnet_b0_v12_neg_s2026 0.869
+   efficientnet_b0_v12 - efficientnet_b0_v12_s7: -0.013 (IC 95% -0.043 a +0.017)
+   efficientnet_b0_v12 - efficientnet_b0_v12_s2026: -0.016 (IC 95% -0.049 a +0.016)
+   efficientnet_b0_v12 - efficientnet_b0_v12_neg: +0.005 (IC 95% -0.028 a +0.037)
+   efficientnet_b0_v12 - efficientnet_b0_v12_neg_s7: -0.013 (IC 95% -0.038 a +0.013)
+   efficientnet_b0_v12 - efficientnet_b0_v12_neg_s2026: +0.023 (IC 95% -0.009 a +0.058)
+   efficientnet_b0_v12_s7 - efficientnet_b0_v12_s2026: -0.004 (IC 95% -0.029 a +0.023)
+   efficientnet_b0_v12_s7 - efficientnet_b0_v12_neg: +0.017 (IC 95% -0.018 a +0.055)
+   efficientnet_b0_v12_s7 - efficientnet_b0_v12_neg_s7: -0.000 (IC 95% -0.025 a +0.025)
+   efficientnet_b0_v12_s7 - efficientnet_b0_v12_neg_s2026: +0.035 (IC 95% +0.010 a +0.065)  <- diferença
+   efficientnet_b0_v12_s2026 - efficientnet_b0_v12_neg: +0.021 (IC 95% -0.010 a +0.054)
+   efficientnet_b0_v12_s2026 - efficientnet_b0_v12_neg_s7: +0.003 (IC 95% -0.021 a +0.028)
+   efficientnet_b0_v12_s2026 - efficientnet_b0_v12_neg_s2026: +0.039 (IC 95% +0.013 a +0.067)  <- diferença
+   efficientnet_b0_v12_neg - efficientnet_b0_v12_neg_s7: -0.018 (IC 95% -0.052 a +0.013)
+   efficientnet_b0_v12_neg - efficientnet_b0_v12_neg_s2026: +0.018 (IC 95% -0.016 a +0.053)
+   efficientnet_b0_v12_neg_s7 - efficientnet_b0_v12_neg_s2026: +0.036 (IC 95% +0.010 a +0.064)  <- diferença
+
+====================================================================================================
+REGRA ALTERNATIVA: fumaça sem chama também deve alarmar
+====================================================================================================
+
+-- limiar da validação (Etapa 12); medido na METADE FINAL do externo e em todos os negativos difíceis
+  efficientnet_b0_v12                limiar 0.159 | recall 42/74 = 56,8% (45,4% a 67,4%) | alarme falso 11/60 = 18,3% (10,6% a 29,9%) | F2 60,2%
+                                     negativos difíceis 65/274 = 23,7% (19,1% a 29,1%) | pôr do sol 37/108 = 34,3% (26,0% a 43,6%) | luzes à noite 24/98 = 24,5% (17,0% a 33,9%)
+  efficientnet_b0_v12_s7             limiar 0.080 | recall 55/74 = 74,3% (63,3% a 82,9%) | alarme falso 26/60 = 43,3% (31,6% a 55,9%) | F2 72,9%
+                                     negativos difíceis 86/274 = 31,4% (26,2% a 37,1%) | pôr do sol 46/108 = 42,6% (33,7% a 52,0%) | luzes à noite 29/98 = 29,6% (21,5% a 39,3%)
+  efficientnet_b0_v12_s2026          limiar 0.500 | recall 35/74 = 47,3% (36,3% a 58,5%) | alarme falso 9/60 = 15,0% (8,1% a 26,1%) | F2 51,5%
+                                     negativos difíceis 32/274 = 11,7% (8,4% a 16,0%) | pôr do sol 19/108 = 17,6% (11,6% a 25,8%) | luzes à noite 8/98 = 8,2% (4,2% a 15,3%)
+  efficientnet_b0_v12_neg            limiar 0.063 | recall 37/74 = 50,0% (38,9% a 61,1%) | alarme falso 11/60 = 18,3% (10,6% a 29,9%) | F2 53,8%
+                                     negativos difíceis 29/274 = 10,6% (7,5% a 14,8%) | pôr do sol 19/108 = 17,6% (11,6% a 25,8%) | luzes à noite 7/98 = 7,1% (3,5% a 14,0%)
+  efficientnet_b0_v12_neg_s7         limiar 0.364 | recall 33/74 = 44,6% (33,8% a 55,9%) | alarme falso 7/60 = 11,7% (5,8% a 22,2%) | F2 49,1%
+                                     negativos difíceis 22/274 = 8,0% (5,4% a 11,9%) | pôr do sol 15/108 = 13,9% (8,6% a 21,7%) | luzes à noite 4/98 = 4,1% (1,6% a 10,0%)
+  efficientnet_b0_v12_neg_s2026      limiar 0.463 | recall 40/74 = 54,1% (42,8% a 64,9%) | alarme falso 13/60 = 21,7% (13,1% a 33,6%) | F2 57,3%
+                                     negativos difíceis 26/274 = 9,5% (6,6% a 13,5%) | pôr do sol 21/108 = 19,4% (13,1% a 27,9%) | luzes à noite 2/98 = 2,0% (0,6% a 7,1%)
+
+-- limiar calibrado na metade de calibração do externo (maior F2); medido na METADE FINAL do externo e em todos os negativos difíceis
+  efficientnet_b0_v12                limiar 0.001 | recall 72/74 = 97,3% (90,7% a 99,3%) | alarme falso 56/60 = 93,3% (84,1% a 97,4%) | F2 84,9%
+                                     negativos difíceis 254/274 = 92,7% (89,0% a 95,2%) | pôr do sol 104/108 = 96,3% (90,9% a 98,6%) | luzes à noite 96/98 = 98,0% (92,9% a 99,4%)
+                                     ATENÇÃO: limiar degenerado (alarma em mais da metade das cenas sem alvo). Com esta regra a rede não separa o alvo do resto; o número não serve para comparar versões.
+  efficientnet_b0_v12_s7             limiar 0.002 | recall 73/74 = 98,6% (92,7% a 99,8%) | alarme falso 55/60 = 91,7% (81,9% a 96,4%) | F2 86,1%
+                                     negativos difíceis 258/274 = 94,2% (90,7% a 96,4%) | pôr do sol 106/108 = 98,1% (93,5% a 99,5%) | luzes à noite 98/98 = 100,0% (96,2% a 100,0%)
+                                     ATENÇÃO: limiar degenerado (alarma em mais da metade das cenas sem alvo). Com esta regra a rede não separa o alvo do resto; o número não serve para comparar versões.
+  efficientnet_b0_v12_s2026          limiar 0.003 | recall 74/74 = 100,0% (95,1% a 100,0%) | alarme falso 60/60 = 100,0% (94,0% a 100,0%) | F2 86,0%
+                                     negativos difíceis 272/274 = 99,3% (97,4% a 99,8%) | pôr do sol 108/108 = 100,0% (96,6% a 100,0%) | luzes à noite 97/98 = 99,0% (94,4% a 99,8%)
+                                     ATENÇÃO: limiar degenerado (alarma em mais da metade das cenas sem alvo). Com esta regra a rede não separa o alvo do resto; o número não serve para comparar versões.
+  efficientnet_b0_v12_neg            limiar 0.000 | recall 74/74 = 100,0% (95,1% a 100,0%) | alarme falso 60/60 = 100,0% (94,0% a 100,0%) | F2 86,0%
+                                     negativos difíceis 274/274 = 100,0% (98,6% a 100,0%) | pôr do sol 108/108 = 100,0% (96,6% a 100,0%) | luzes à noite 98/98 = 100,0% (96,2% a 100,0%)
+                                     ATENÇÃO: limiar degenerado (alarma em mais da metade das cenas sem alvo). Com esta regra a rede não separa o alvo do resto; o número não serve para comparar versões.
+  efficientnet_b0_v12_neg_s7         limiar 0.000 | recall 74/74 = 100,0% (95,1% a 100,0%) | alarme falso 60/60 = 100,0% (94,0% a 100,0%) | F2 86,0%
+                                     negativos difíceis 274/274 = 100,0% (98,6% a 100,0%) | pôr do sol 108/108 = 100,0% (96,6% a 100,0%) | luzes à noite 98/98 = 100,0% (96,2% a 100,0%)
+                                     ATENÇÃO: limiar degenerado (alarma em mais da metade das cenas sem alvo). Com esta regra a rede não separa o alvo do resto; o número não serve para comparar versões.
+  efficientnet_b0_v12_neg_s2026      limiar 0.016 | recall 74/74 = 100,0% (95,1% a 100,0%) | alarme falso 58/60 = 96,7% (88,6% a 99,1%) | F2 86,4%
+                                     negativos difíceis 269/274 = 98,2% (95,8% a 99,2%) | pôr do sol 107/108 = 99,1% (94,9% a 99,8%) | luzes à noite 97/98 = 99,0% (94,4% a 99,8%)
+                                     ATENÇÃO: limiar degenerado (alarma em mais da metade das cenas sem alvo). Com esta regra a rede não separa o alvo do resto; o número não serve para comparar versões.
+
+-- Comparação PAREADA (McNemar exato, Holm por medida), limiar calibrado no externo
+   b = só a 1ª acerta, c = só a 2ª acerta (os pares em que as duas acertam ou erram não informam)
+
+   fogo encontrado (final) (n=74)
+     efficientnet_b0_v12 72 x 73 efficientnet_b0_v12_s7 | b=0 c=1 | p=1.0000 | p Holm=1.0000
+     efficientnet_b0_v12 72 x 74 efficientnet_b0_v12_s2026 | b=0 c=2 | p=0.5000 | p Holm=1.0000
+     efficientnet_b0_v12 72 x 74 efficientnet_b0_v12_neg | b=0 c=2 | p=0.5000 | p Holm=1.0000
+     efficientnet_b0_v12 72 x 74 efficientnet_b0_v12_neg_s7 | b=0 c=2 | p=0.5000 | p Holm=1.0000
+     efficientnet_b0_v12 72 x 74 efficientnet_b0_v12_neg_s2026 | b=0 c=2 | p=0.5000 | p Holm=1.0000
+     efficientnet_b0_v12_s7 73 x 74 efficientnet_b0_v12_s2026 | b=0 c=1 | p=1.0000 | p Holm=1.0000
+     efficientnet_b0_v12_s7 73 x 74 efficientnet_b0_v12_neg | b=0 c=1 | p=1.0000 | p Holm=1.0000
+     efficientnet_b0_v12_s7 73 x 74 efficientnet_b0_v12_neg_s7 | b=0 c=1 | p=1.0000 | p Holm=1.0000
+     efficientnet_b0_v12_s7 73 x 74 efficientnet_b0_v12_neg_s2026 | b=0 c=1 | p=1.0000 | p Holm=1.0000
+     efficientnet_b0_v12_s2026 74 x 74 efficientnet_b0_v12_neg | b=0 c=0 | p=1.0000 | p Holm=1.0000
+     efficientnet_b0_v12_s2026 74 x 74 efficientnet_b0_v12_neg_s7 | b=0 c=0 | p=1.0000 | p Holm=1.0000
+     efficientnet_b0_v12_s2026 74 x 74 efficientnet_b0_v12_neg_s2026 | b=0 c=0 | p=1.0000 | p Holm=1.0000
+     efficientnet_b0_v12_neg 74 x 74 efficientnet_b0_v12_neg_s7 | b=0 c=0 | p=1.0000 | p Holm=1.0000
+     efficientnet_b0_v12_neg 74 x 74 efficientnet_b0_v12_neg_s2026 | b=0 c=0 | p=1.0000 | p Holm=1.0000
+     efficientnet_b0_v12_neg_s7 74 x 74 efficientnet_b0_v12_neg_s2026 | b=0 c=0 | p=1.0000 | p Holm=1.0000
+
+   sem alarme falso (final) (n=60)
+     efficientnet_b0_v12 4 x 5 efficientnet_b0_v12_s7 | b=1 c=2 | p=1.0000 | p Holm=1.0000
+     efficientnet_b0_v12 4 x 0 efficientnet_b0_v12_s2026 | b=4 c=0 | p=0.1250 | p Holm=1.0000
+     efficientnet_b0_v12 4 x 0 efficientnet_b0_v12_neg | b=4 c=0 | p=0.1250 | p Holm=1.0000
+     efficientnet_b0_v12 4 x 0 efficientnet_b0_v12_neg_s7 | b=4 c=0 | p=0.1250 | p Holm=1.0000
+     efficientnet_b0_v12 4 x 2 efficientnet_b0_v12_neg_s2026 | b=3 c=1 | p=0.6250 | p Holm=1.0000
+     efficientnet_b0_v12_s7 5 x 0 efficientnet_b0_v12_s2026 | b=5 c=0 | p=0.0625 | p Holm=0.9375
+     efficientnet_b0_v12_s7 5 x 0 efficientnet_b0_v12_neg | b=5 c=0 | p=0.0625 | p Holm=0.9375
+     efficientnet_b0_v12_s7 5 x 0 efficientnet_b0_v12_neg_s7 | b=5 c=0 | p=0.0625 | p Holm=0.9375
+     efficientnet_b0_v12_s7 5 x 2 efficientnet_b0_v12_neg_s2026 | b=3 c=0 | p=0.2500 | p Holm=1.0000
+     efficientnet_b0_v12_s2026 0 x 0 efficientnet_b0_v12_neg | b=0 c=0 | p=1.0000 | p Holm=1.0000
+     efficientnet_b0_v12_s2026 0 x 0 efficientnet_b0_v12_neg_s7 | b=0 c=0 | p=1.0000 | p Holm=1.0000
+     efficientnet_b0_v12_s2026 0 x 2 efficientnet_b0_v12_neg_s2026 | b=0 c=2 | p=0.5000 | p Holm=1.0000
+     efficientnet_b0_v12_neg 0 x 0 efficientnet_b0_v12_neg_s7 | b=0 c=0 | p=1.0000 | p Holm=1.0000
+     efficientnet_b0_v12_neg 0 x 2 efficientnet_b0_v12_neg_s2026 | b=0 c=2 | p=0.5000 | p Holm=1.0000
+     efficientnet_b0_v12_neg_s7 0 x 2 efficientnet_b0_v12_neg_s2026 | b=0 c=2 | p=0.5000 | p Holm=1.0000
+
+   sem alarme falso (negativos difíceis) (n=274)
+     efficientnet_b0_v12 20 x 16 efficientnet_b0_v12_s7 | b=10 c=6 | p=0.4545 | p Holm=1.0000
+     efficientnet_b0_v12 20 x 2 efficientnet_b0_v12_s2026 | b=18 c=0 | p=0.0000 | p Holm=0.0001  <- diferença
+     efficientnet_b0_v12 20 x 0 efficientnet_b0_v12_neg | b=20 c=0 | p=0.0000 | p Holm=0.0000  <- diferença
+     efficientnet_b0_v12 20 x 0 efficientnet_b0_v12_neg_s7 | b=20 c=0 | p=0.0000 | p Holm=0.0000  <- diferença
+     efficientnet_b0_v12 20 x 5 efficientnet_b0_v12_neg_s2026 | b=17 c=2 | p=0.0007 | p Holm=0.0066  <- diferença
+     efficientnet_b0_v12_s7 16 x 2 efficientnet_b0_v12_s2026 | b=15 c=1 | p=0.0005 | p Holm=0.0052  <- diferença
+     efficientnet_b0_v12_s7 16 x 0 efficientnet_b0_v12_neg | b=16 c=0 | p=0.0000 | p Holm=0.0004  <- diferença
+     efficientnet_b0_v12_s7 16 x 0 efficientnet_b0_v12_neg_s7 | b=16 c=0 | p=0.0000 | p Holm=0.0004  <- diferença
+     efficientnet_b0_v12_s7 16 x 5 efficientnet_b0_v12_neg_s2026 | b=12 c=1 | p=0.0034 | p Holm=0.0273  <- diferença
+     efficientnet_b0_v12_s2026 2 x 0 efficientnet_b0_v12_neg | b=2 c=0 | p=0.5000 | p Holm=1.0000
+     efficientnet_b0_v12_s2026 2 x 0 efficientnet_b0_v12_neg_s7 | b=2 c=0 | p=0.5000 | p Holm=1.0000
+     efficientnet_b0_v12_s2026 2 x 5 efficientnet_b0_v12_neg_s2026 | b=1 c=4 | p=0.3750 | p Holm=1.0000
+     efficientnet_b0_v12_neg 0 x 0 efficientnet_b0_v12_neg_s7 | b=0 c=0 | p=1.0000 | p Holm=1.0000
+     efficientnet_b0_v12_neg 0 x 5 efficientnet_b0_v12_neg_s2026 | b=0 c=5 | p=0.0625 | p Holm=0.4375
+     efficientnet_b0_v12_neg_s7 0 x 5 efficientnet_b0_v12_neg_s2026 | b=0 c=5 | p=0.0625 | p Holm=0.4375
+
+   sem alarme falso (pôr do sol) (n=108)
+     efficientnet_b0_v12 4 x 2 efficientnet_b0_v12_s7 | b=4 c=2 | p=0.6875 | p Holm=1.0000
+     efficientnet_b0_v12 4 x 0 efficientnet_b0_v12_s2026 | b=4 c=0 | p=0.1250 | p Holm=1.0000
+     efficientnet_b0_v12 4 x 0 efficientnet_b0_v12_neg | b=4 c=0 | p=0.1250 | p Holm=1.0000
+     efficientnet_b0_v12 4 x 0 efficientnet_b0_v12_neg_s7 | b=4 c=0 | p=0.1250 | p Holm=1.0000
+     efficientnet_b0_v12 4 x 1 efficientnet_b0_v12_neg_s2026 | b=4 c=1 | p=0.3750 | p Holm=1.0000
+     efficientnet_b0_v12_s7 2 x 0 efficientnet_b0_v12_s2026 | b=2 c=0 | p=0.5000 | p Holm=1.0000
+     efficientnet_b0_v12_s7 2 x 0 efficientnet_b0_v12_neg | b=2 c=0 | p=0.5000 | p Holm=1.0000
+     efficientnet_b0_v12_s7 2 x 0 efficientnet_b0_v12_neg_s7 | b=2 c=0 | p=0.5000 | p Holm=1.0000
+     efficientnet_b0_v12_s7 2 x 1 efficientnet_b0_v12_neg_s2026 | b=1 c=0 | p=1.0000 | p Holm=1.0000
+     efficientnet_b0_v12_s2026 0 x 0 efficientnet_b0_v12_neg | b=0 c=0 | p=1.0000 | p Holm=1.0000
+     efficientnet_b0_v12_s2026 0 x 0 efficientnet_b0_v12_neg_s7 | b=0 c=0 | p=1.0000 | p Holm=1.0000
+     efficientnet_b0_v12_s2026 0 x 1 efficientnet_b0_v12_neg_s2026 | b=0 c=1 | p=1.0000 | p Holm=1.0000
+     efficientnet_b0_v12_neg 0 x 0 efficientnet_b0_v12_neg_s7 | b=0 c=0 | p=1.0000 | p Holm=1.0000
+     efficientnet_b0_v12_neg 0 x 1 efficientnet_b0_v12_neg_s2026 | b=0 c=1 | p=1.0000 | p Holm=1.0000
+     efficientnet_b0_v12_neg_s7 0 x 1 efficientnet_b0_v12_neg_s2026 | b=0 c=1 | p=1.0000 | p Holm=1.0000
+
+-- AUC no externo inteiro (sem limiar; 149 positivos, 121 negativos), bootstrap pareado 2000x
+   efficientnet_b0_v12 0.733 | efficientnet_b0_v12_s7 0.761 | efficientnet_b0_v12_s2026 0.744 | efficientnet_b0_v12_neg 0.717 | efficientnet_b0_v12_neg_s7 0.757 | efficientnet_b0_v12_neg_s2026 0.750
+   efficientnet_b0_v12 - efficientnet_b0_v12_s7: -0.028 (IC 95% -0.061 a +0.005)
+   efficientnet_b0_v12 - efficientnet_b0_v12_s2026: -0.010 (IC 95% -0.044 a +0.023)
+   efficientnet_b0_v12 - efficientnet_b0_v12_neg: +0.016 (IC 95% -0.021 a +0.052)
+   efficientnet_b0_v12 - efficientnet_b0_v12_neg_s7: -0.024 (IC 95% -0.060 a +0.011)
+   efficientnet_b0_v12 - efficientnet_b0_v12_neg_s2026: -0.017 (IC 95% -0.053 a +0.018)
+   efficientnet_b0_v12_s7 - efficientnet_b0_v12_s2026: +0.017 (IC 95% -0.013 a +0.049)
+   efficientnet_b0_v12_s7 - efficientnet_b0_v12_neg: +0.044 (IC 95% +0.012 a +0.077)  <- diferença
+   efficientnet_b0_v12_s7 - efficientnet_b0_v12_neg_s7: +0.004 (IC 95% -0.025 a +0.035)
+   efficientnet_b0_v12_s7 - efficientnet_b0_v12_neg_s2026: +0.011 (IC 95% -0.020 a +0.043)
+   efficientnet_b0_v12_s2026 - efficientnet_b0_v12_neg: +0.026 (IC 95% -0.010 a +0.063)
+   efficientnet_b0_v12_s2026 - efficientnet_b0_v12_neg_s7: -0.014 (IC 95% -0.050 a +0.022)
+   efficientnet_b0_v12_s2026 - efficientnet_b0_v12_neg_s2026: -0.006 (IC 95% -0.038 a +0.024)
+   efficientnet_b0_v12_neg - efficientnet_b0_v12_neg_s7: -0.040 (IC 95% -0.076 a -0.005)  <- diferença
+   efficientnet_b0_v12_neg - efficientnet_b0_v12_neg_s2026: -0.032 (IC 95% -0.069 a +0.005)
+   efficientnet_b0_v12_neg_s7 - efficientnet_b0_v12_neg_s2026: +0.008 (IC 95% -0.027 a +0.041)
+
+Leitura:
+  * A metade final do externo só foi usada para medir; o limiar veio da outra metade. Com ~26 fogos na metade
+    final, o intervalo do recall é largo (cerca de ±15 pontos): diferença pequena entre versões não é conclusiva.
+  * Todas as versões já foram olhadas no externo inteiro (Etapa 20) antes desta divisão; para um número final
+    sem nenhum viés de escolha, o ideal é um terceiro conjunto, novo, avaliado uma única vez.
+  * McNemar só usa as imagens em que as duas versões discordam; por isso detecta diferenças que os intervalos
+    separados escondem. Sem '<- diferença', não dá para dizer que uma versão é melhor que a outra naquela medida.

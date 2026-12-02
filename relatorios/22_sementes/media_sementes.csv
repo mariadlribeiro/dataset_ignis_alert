@@ -1,0 +1,3 @@
+versao,sementes,limiar,auc_externo,auc_fogo_por_do_sol,fogo no externo,sem fogo no externo,fumaça sem chama (externo),negativos difíceis,pôr ou nascer do sol,luzes à noite,limiar_recall90,por_do_sol_recall90,externo_fa_recall90
+efficientnet_b0_v12_media,3,0.2987,0.9128,0.9104,0.9423,0.2064,0.3093,0.1642,0.25,0.1327,0.3806,0.1944,0.1743
+efficientnet_b0_v12_neg_media,3,0.4394,0.8974,0.9215,0.7115,0.1376,0.2165,0.0438,0.0833,0.0102,0.2757,0.1759,0.2156

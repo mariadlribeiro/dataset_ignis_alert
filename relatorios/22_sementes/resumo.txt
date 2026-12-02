@@ -1,0 +1,93 @@
+Etapa 22 (sementes) | 2026-12-02T15:43:37+00:00
+comparação: efficientnet_b0_v12  x  efficientnet_b0_v12_neg | sementes: 42, 7, 2026
+imagens: externo 270 | negativos difíceis 274
+regra: só chama visível é fogo (fumaça sem chama = sem fogo)
+
+====================================================================================================
+A) MESMA SEMENTE, cada rede com o seu limiar da validação (McNemar exato, imagem por imagem)
+====================================================================================================
+
+semente 42 | limiar efficientnet_b0_v12 0.159 | efficientnet_b0_v12_neg 0.063
+  fogo no externo              acertos  43 x  44 | só a 1ª acerta  3, só a 2ª  4 | p=1.0000
+  sem fogo no externo          acertos 166 x 172 | só a 1ª acerta 10, só a 2ª 16 | p=0.3269
+  fumaça sem chama (externo)   acertos  64 x  70 | só a 1ª acerta  2, só a 2ª  8 | p=0.1094
+  negativos difíceis           acertos 209 x 245 | só a 1ª acerta  4, só a 2ª 40 | p=0.0000  <- efficientnet_b0_v12_neg melhor
+  pôr ou nascer do sol         acertos  71 x  89 | só a 1ª acerta  3, só a 2ª 21 | p=0.0003  <- efficientnet_b0_v12_neg melhor
+  luzes à noite                acertos  74 x  91 | só a 1ª acerta  1, só a 2ª 18 | p=0.0001  <- efficientnet_b0_v12_neg melhor
+
+semente 7 | limiar efficientnet_b0_v12_s7 0.080 | efficientnet_b0_v12_neg_s7 0.364
+  fogo no externo              acertos  51 x  42 | só a 1ª acerta  9, só a 2ª  0 | p=0.0039  <- efficientnet_b0_v12 melhor
+  sem fogo no externo          acertos 113 x 182 | só a 1ª acerta  1, só a 2ª 70 | p=0.0000  <- efficientnet_b0_v12_neg melhor
+  fumaça sem chama (externo)   acertos  35 x  71 | só a 1ª acerta  1, só a 2ª 37 | p=0.0000  <- efficientnet_b0_v12_neg melhor
+  negativos difíceis           acertos 188 x 252 | só a 1ª acerta  1, só a 2ª 65 | p=0.0000  <- efficientnet_b0_v12_neg melhor
+  pôr ou nascer do sol         acertos  62 x  93 | só a 1ª acerta  0, só a 2ª 31 | p=0.0000  <- efficientnet_b0_v12_neg melhor
+  luzes à noite                acertos  69 x  94 | só a 1ª acerta  0, só a 2ª 25 | p=0.0000  <- efficientnet_b0_v12_neg melhor
+
+semente 2026 | limiar efficientnet_b0_v12_s2026 0.500 | efficientnet_b0_v12_neg_s2026 0.463
+  fogo no externo              acertos  43 x  44 | só a 1ª acerta  2, só a 2ª  3 | p=1.0000
+  sem fogo no externo          acertos 175 x 151 | só a 1ª acerta 27, só a 2ª  3 | p=0.0000  <- efficientnet_b0_v12 melhor
+  fumaça sem chama (externo)   acertos  71 x  55 | só a 1ª acerta 17, só a 2ª  1 | p=0.0001  <- efficientnet_b0_v12 melhor
+  negativos difíceis           acertos 242 x 248 | só a 1ª acerta  8, só a 2ª 14 | p=0.2863
+  pôr ou nascer do sol         acertos  89 x  87 | só a 1ª acerta  8, só a 2ª  6 | p=0.7905
+  luzes à noite                acertos  90 x  96 | só a 1ª acerta  0, só a 2ª  6 | p=0.0312  <- efficientnet_b0_v12_neg melhor
+
+Resumo (p < 0,05 a favor de cada lado, nas sementes):
+  fogo no externo              efficientnet_b0_v12_neg melhor em 0 de 3 | efficientnet_b0_v12 melhor em 1 de 3
+  sem fogo no externo          efficientnet_b0_v12_neg melhor em 1 de 3 | efficientnet_b0_v12 melhor em 1 de 3
+  fumaça sem chama (externo)   efficientnet_b0_v12_neg melhor em 1 de 3 | efficientnet_b0_v12 melhor em 1 de 3
+  negativos difíceis           efficientnet_b0_v12_neg melhor em 2 de 3 | efficientnet_b0_v12 melhor em 0 de 3
+  pôr ou nascer do sol         efficientnet_b0_v12_neg melhor em 2 de 3 | efficientnet_b0_v12 melhor em 0 de 3
+  luzes à noite                efficientnet_b0_v12_neg melhor em 3 de 3 | efficientnet_b0_v12 melhor em 0 de 3
+
+====================================================================================================
+B) MÉDIA DAS SEMENTES (probabilidade média; limiar escolhido na média da validação)
+====================================================================================================
+
+efficientnet_b0_v12 (média de 3 sementes) | limiar 0.299
+  fogo no externo              recall (alarmou) 49/52 = 94,2% (84,4% a 98,0%)
+  sem fogo no externo          alarme falso     45/218 = 20,6% (15,8% a 26,5%)
+  fumaça sem chama (externo)   alarme falso     30/97 = 30,9% (22,6% a 40,7%)
+  negativos difíceis           alarme falso     45/274 = 16,4% (12,5% a 21,3%)
+  pôr ou nascer do sol         alarme falso     27/108 = 25,0% (17,8% a 33,9%)
+  luzes à noite                alarme falso     13/98 = 13,3% (7,9% a 21,4%)
+  sem limiar: AUC externo 0.913 | AUC fogo x pôr do sol 0.910
+  com o MESMO recall de 90% no externo (limiar 0.381, escolhido no próprio externo; só para comparar): pôr do sol 21/108 = 19,4% (13,1% a 27,9%) | sem fogo no externo 38/218 = 17,4% (13,0% a 23,0%)
+
+efficientnet_b0_v12_neg (média de 3 sementes) | limiar 0.439
+  fogo no externo              recall (alarmou) 37/52 = 71,2% (57,7% a 81,7%)
+  sem fogo no externo          alarme falso     30/218 = 13,8% (9,8% a 19,0%)
+  fumaça sem chama (externo)   alarme falso     21/97 = 21,6% (14,6% a 30,8%)
+  negativos difíceis           alarme falso     12/274 = 4,4% (2,5% a 7,5%)
+  pôr ou nascer do sol         alarme falso     9/108 = 8,3% (4,4% a 15,1%)
+  luzes à noite                alarme falso     1/98 = 1,0% (0,2% a 5,6%)
+  sem limiar: AUC externo 0.897 | AUC fogo x pôr do sol 0.921
+  com o MESMO recall de 90% no externo (limiar 0.276, escolhido no próprio externo; só para comparar): pôr do sol 19/108 = 17,6% (11,6% a 25,8%) | sem fogo no externo 47/218 = 21,6% (16,6% a 27,5%)
+
+McNemar, média efficientnet_b0_v12 x média efficientnet_b0_v12_neg:
+  fogo no externo              só efficientnet_b0_v12 acerta 12, só efficientnet_b0_v12_neg  0 | p=0.0005  <- efficientnet_b0_v12 melhor
+  sem fogo no externo          só efficientnet_b0_v12 acerta  0, só efficientnet_b0_v12_neg 15 | p=0.0001  <- efficientnet_b0_v12_neg melhor
+  fumaça sem chama (externo)   só efficientnet_b0_v12 acerta  0, só efficientnet_b0_v12_neg  9 | p=0.0039  <- efficientnet_b0_v12_neg melhor
+  negativos difíceis           só efficientnet_b0_v12 acerta  1, só efficientnet_b0_v12_neg 34 | p=0.0000  <- efficientnet_b0_v12_neg melhor
+  pôr ou nascer do sol         só efficientnet_b0_v12 acerta  1, só efficientnet_b0_v12_neg 19 | p=0.0000  <- efficientnet_b0_v12_neg melhor
+  luzes à noite                só efficientnet_b0_v12 acerta  0, só efficientnet_b0_v12_neg 12 | p=0.0005  <- efficientnet_b0_v12_neg melhor
+
+Faixa entre sementes (cada rede sozinha, limiar da validação):
+  efficientnet_b0_v12          fogo no externo              82,7% a 98,1%
+  efficientnet_b0_v12          sem fogo no externo          19,7% a 48,2%
+  efficientnet_b0_v12          fumaça sem chama (externo)   26,8% a 63,9%
+  efficientnet_b0_v12          negativos difíceis           11,7% a 31,4%
+  efficientnet_b0_v12          pôr ou nascer do sol         17,6% a 42,6%
+  efficientnet_b0_v12          luzes à noite                8,2% a 29,6%
+  efficientnet_b0_v12_neg      fogo no externo              80,8% a 84,6%
+  efficientnet_b0_v12_neg      sem fogo no externo          16,5% a 30,7%
+  efficientnet_b0_v12_neg      fumaça sem chama (externo)   26,8% a 43,3%
+  efficientnet_b0_v12_neg      negativos difíceis           8,0% a 10,6%
+  efficientnet_b0_v12_neg      pôr ou nascer do sol         13,9% a 19,4%
+  efficientnet_b0_v12_neg      luzes à noite                2,0% a 7,1%
+
+Leitura:
+  * Na parte A, um efeito só conta como real se aparece nas três sementes; se muda de lado, é ruído de semente/limiar.
+  * Na parte B, a média tira boa parte desse ruído; o preço é rodar três redes no uso (3x tempo e memória).
+  * Os limiares da validação empatam muito (a validação está quase saturada); o desempate muda o ponto de operação.
+    Por isso a comparação justa é a de MESMO recall (parte B) e a AUC: elas não dependem do limiar escolhido.
+  * Nenhuma imagem do externo nem dos negativos difíceis entrou no treino; o limiar só olha a validação.

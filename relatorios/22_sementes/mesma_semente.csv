@@ -1,0 +1,19 @@
+semente,grupo,n,versao_1,versao_2,acertos_1,acertos_2,so_1,so_2,p
+42,fogo no externo,52,efficientnet_b0_v12,efficientnet_b0_v12_neg,43,44,3,4,1.0
+42,sem fogo no externo,218,efficientnet_b0_v12,efficientnet_b0_v12_neg,166,172,10,16,0.32694
+42,fumaça sem chama (externo),97,efficientnet_b0_v12,efficientnet_b0_v12_neg,64,70,2,8,0.10938
+42,negativos difíceis,274,efficientnet_b0_v12,efficientnet_b0_v12_neg,209,245,4,40,0.0
+42,pôr ou nascer do sol,108,efficientnet_b0_v12,efficientnet_b0_v12_neg,71,89,3,21,0.00028
+42,luzes à noite,98,efficientnet_b0_v12,efficientnet_b0_v12_neg,74,91,1,18,8e-05
+7,fogo no externo,52,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg_s7,51,42,9,0,0.00391
+7,sem fogo no externo,218,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg_s7,113,182,1,70,0.0
+7,fumaça sem chama (externo),97,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg_s7,35,71,1,37,0.0
+7,negativos difíceis,274,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg_s7,188,252,1,65,0.0
+7,pôr ou nascer do sol,108,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg_s7,62,93,0,31,0.0
+7,luzes à noite,98,efficientnet_b0_v12_s7,efficientnet_b0_v12_neg_s7,69,94,0,25,0.0
+2026,fogo no externo,52,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg_s2026,43,44,2,3,1.0
+2026,sem fogo no externo,218,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg_s2026,175,151,27,3,1e-05
+2026,fumaça sem chama (externo),97,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg_s2026,71,55,17,1,0.00014
+2026,negativos difíceis,274,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg_s2026,242,248,8,14,0.28628
+2026,pôr ou nascer do sol,108,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg_s2026,89,87,8,6,0.79053
+2026,luzes à noite,98,efficientnet_b0_v12_s2026,efficientnet_b0_v12_neg_s2026,90,96,0,6,0.03125

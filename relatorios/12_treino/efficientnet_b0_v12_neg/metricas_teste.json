@@ -1,0 +1,15 @@
+{
+  "limiar": 0.0634,
+  "precisao_fogo": 0.9801980198019802,
+  "recall_fogo": 0.99,
+  "f2_fogo": 0.9880239520958083,
+  "taxa_falso_negativo": 0.01,
+  "especificidade": 0.9789473684210527,
+  "acuracia": 0.9846153846153847,
+  "vp": 99,
+  "vn": 93,
+  "fp": 2,
+  "fn": 1,
+  "auc_roc": 0.9997894736842106,
+  "imagens": 195
+}

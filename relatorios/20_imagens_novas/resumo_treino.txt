@@ -1,0 +1,6 @@
+Etapa 20 (exportar-treino) | 2026-12-02T02:32:51+00:00
+base: data/treino_ignis_v12 | saída: data/treino_ignis_v12_neg
+revisadas na lista de treino: 150 | entram (fogo = não e cena em ['por_do_sol', 'luzes_noite', 'outono', 'reflexo_brilho']): 106 -> {'luzes_noite': 41, 'por_do_sol': 32, 'reflexo_brilho': 33}
+copiadas para train/NoFire: 106 | puladas: 0 []
+
+Próximo: 12_treinar.py --rede efficientnet_b0 --dados data/treino_ignis_v12_neg --nome efficientnet_b0_v12_neg
