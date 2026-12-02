@@ -1,0 +1,78 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:04.339
+<v Ignis>Rodei o código dos autores… e 3 de 12 hashes não batem!
+
+2
+00:00:04.439 --> 00:00:08.491
+<v Rosa>Mas esse artefato ganhou o selo de reprodutível. Quem está certo?
+
+3
+00:00:13.041 --> 00:00:19.587
+<v App>Artefato é o que acompanha um artigo: código, dados e instruções. Sem ele, ninguém confere o resultado.
+
+4
+00:00:19.637 --> 00:00:24.900
+<v Célia>Os eventos dão quatro selos: disponível, funcional, sustentável e reprodutível.
+
+5
+00:00:26.150 --> 00:00:33.848
+<v Rosa>Na Tarefa 7, avaliamos o IoT-ID, do SBRC 2026, com o mesmo prompt em três LLMs.
+
+6
+00:00:33.898 --> 00:00:39.344
+<v Ignis>Claude, Grok e Gemini concordaram mais no que é só ler. Divergiram no que precisa executar.
+
+7
+00:00:39.494 --> 00:00:46.396
+<v Vitor>Por isso, cada evidência ganhou uma letra: documentação, código, resultado dos autores ou execução independente.
+
+8
+00:00:47.646 --> 00:00:51.544
+<v Rosa>Na Tarefa 8, mudamos uma coisa só: o esforço de raciocínio.
+
+9
+00:00:51.594 --> 00:00:58.759
+<v Ignis>No esforço máximo, dei os mesmos quatro selos. Só achei mais evidências, e gastei 3,6 vezes mais tempo.
+
+10
+00:00:58.809 --> 00:01:04.222
+<v Célia>E o ChatGPT nem conseguiu baixar o repositório: sem acesso, não executou nada.
+
+11
+00:01:04.372 --> 00:01:08.267
+<v Rosa>Conclusão: dar acesso e execução importa mais do que pensar mais.
+
+12
+00:01:08.617 --> 00:01:14.864
+<v Ignis>E os hashes? O código publicado hoje não regenera 3 dos 12. É evidência, não contestação da banca.
+
+13
+00:01:16.114 --> 00:01:21.336
+<v Professor>E o artefato de vocês? Transformem os experimentos num benchmark parametrizável.
+
+14
+00:01:21.386 --> 00:01:28.025
+<v Vitor>Cada campanha é um arquivo de parâmetros. O programa roda todas as combinações e não treina nada duas vezes.
+
+15
+00:01:28.175 --> 00:01:32.525
+<v Ignis>Seis campanhas. Só trocando a semente, o alarme falso variou de 1 a 5.
+
+16
+00:01:32.675 --> 00:01:40.677
+<v Rosa>Então diferença menor que o acaso não é diferença. A EfficientNet-B0 ficou pelo custo: cerca de 3 vezes mais rápida.
+
+17
+00:01:42.127 --> 00:01:49.264
+<v App>E o que aprendemos avaliando os outros virou regra: público no GitHub, um comando para rodar, números saídos dos arquivos.
+
+18
+00:01:52.514 --> 00:01:54.959
+<v Ignis>Pronto! Vou me dar o selo de reprodutível.
+
+19
+00:01:55.109 --> 00:01:57.449
+<v Rosa>Calma. Primeiro, alguém de fora roda.
+

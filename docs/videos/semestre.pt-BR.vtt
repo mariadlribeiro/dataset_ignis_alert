@@ -1,0 +1,134 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:03.185
+<v Rosa>Esta foto estava guardada como “sem fogo”.
+
+2
+00:00:03.835 --> 00:00:06.807
+<v Rosa>Num dataset público, ninguém tinha conferido.
+
+3
+00:00:10.557 --> 00:00:14.235
+<v Rosa>Eu sou a Rosa, guarda florestal. Aqui, cada minuto conta.
+
+4
+00:00:14.285 --> 00:00:17.331
+<v Rosa>Quem vê fumaça tira uma foto pelo Ignis Alert.
+
+5
+00:00:17.481 --> 00:00:22.415
+<v Ignis>Eu sou a Ignis, a inteligência artificial. Olho a foto e separo o que parece fogo.
+
+6
+00:00:22.465 --> 00:00:24.780
+<v Vitor>E a gente decide se a equipe sai.
+
+7
+00:00:24.880 --> 00:00:27.422
+<v Ignis>Mas eu só aprendo com as fotos que me mostram.
+
+8
+00:00:28.372 --> 00:00:33.000
+<v Ignis>Então eu fui estudar as 999 fotos da primeira fonte…
+
+9
+00:00:33.250 --> 00:00:35.329
+<v Rosa>Sete estavam na pasta errada.
+
+10
+00:00:35.979 --> 00:00:38.493
+<v Rosa>Cento e quarenta e oito eram cópias.
+
+11
+00:00:39.143 --> 00:00:41.353
+<v Rosa>E onze nem eram fotografias.
+
+12
+00:00:42.003 --> 00:00:44.798
+<v Vitor>Se as fotos têm erro, o alarme também terá.
+
+13
+00:00:45.748 --> 00:00:50.483
+<v Rosa>Então a regra ficou assim: antes de ensinar o modelo, conferir cada imagem.
+
+14
+00:00:50.933 --> 00:00:52.164
+<v Ignis>Eu só sugiro.
+
+15
+00:00:52.164 --> 00:00:53.710
+<v Rosa>Uma pessoa decide.
+
+16
+00:00:53.710 --> 00:00:56.184
+<v Vitor>E cada decisão fica registrada.
+
+17
+00:00:56.834 --> 00:01:01.616
+<v Vitor>Foto repetida fica sempre no mesmo conjunto. Senão, a rede cola na prova.
+
+18
+00:01:02.966 --> 00:01:09.306
+<v Rosa>Uma segunda fonte trouxe 400 imagens. Revisei todas às cegas, sem ver a resposta da máquina.
+
+19
+00:01:09.756 --> 00:01:13.008
+<v Ignis>No fogo, concordamos em 399.
+
+20
+00:01:13.258 --> 00:01:15.769
+<v Rosa>No ambiente, eu mudei 87.
+
+21
+00:01:17.019 --> 00:01:23.245
+<v Vitor>Com 1.388 imagens conferidas, treinamos três redes com o mesmo protocolo.
+
+22
+00:01:23.495 --> 00:01:28.884
+<v Ignis>A EfficientNet-B0 acertou 205 das 207 fotos do teste.
+
+23
+00:01:31.034 --> 00:01:35.035
+<v Ignis>Esta foto do teste: 99,8% de fogo.
+
+24
+00:01:35.135 --> 00:01:36.990
+<v Vitor>Confirmado. Equipe a caminho.
+
+25
+00:01:36.940 --> 00:01:38.807
+<v Célia>Defesa Civil avisada.
+
+26
+00:01:40.957 --> 00:01:44.688
+<v Ignis>Esta outra tem só fumaça, lá longe: 3,1%.
+
+27
+00:01:44.738 --> 00:01:48.494
+<v Rosa>Sem chama, sem alarme. A fumaça fica registrada à parte.
+
+28
+00:01:49.644 --> 00:01:50.861
+<v Ignis>Alerta! Fogo!
+
+29
+00:01:51.061 --> 00:01:53.251
+<v Rosa>Calma, Ignis! Isso é o pôr do sol.
+
+30
+00:01:53.701 --> 00:02:01.347
+<v Rosa>Em cenas que parecem fogo, o alarme falso chega a perto de 10%. No pôr do sol, a 22%: 6 de 27.
+
+31
+00:02:01.797 --> 00:02:06.687
+<v Ignis>E em tons de cinza eu acho só 25% do fogo. Eu dependo da cor.
+
+32
+00:02:07.137 --> 00:02:09.890
+<v Rosa>Por isso: a rede aponta, uma pessoa confirma.
+
+33
+00:02:11.240 --> 00:02:16.930
+<v Rosa>Ignis Alert. Um dataset conferido imagem por imagem, para um alerta que uma pessoa confirma.
+

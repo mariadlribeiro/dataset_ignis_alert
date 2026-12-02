@@ -1,0 +1,114 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:02.575
+<v Ignis>Noventa e oito por cento de acerto!
+
+2
+00:00:02.625 --> 00:00:04.809
+<v Rosa>Tá… mas de onde vieram essas fotos?
+
+3
+00:00:09.459 --> 00:00:15.643
+<v App>Eu sou o Ignis Alert: alguém fotografa o fogo e a IA avisa quem responde.
+
+4
+00:00:15.643 --> 00:00:20.350
+<v Vitor>O back-end do app é da Duda. Mas o semestre foi sobre outra coisa: os dados.
+
+5
+00:00:20.900 --> 00:00:24.220
+<v Rosa>Oito de setembro: mostramos o app com modelos prontos.
+
+6
+00:00:24.170 --> 00:00:29.384
+<v Professor>Vocês estão atropelando o processo. Primeiro, só a análise do dataset, sem modelo.
+
+7
+00:00:30.834 --> 00:00:35.598
+<v Rosa>Dezoito de setembro: dois datasets de satélite, setenta por cento no treino.
+
+8
+00:00:35.548 --> 00:00:40.049
+<v Professor>Dividir não valida nada. Confiram uns 5% de cada classe.
+
+9
+00:00:39.999 --> 00:00:43.511
+<v Célia>Na LEAS, a cibersegurança virou validação de imagens.
+
+10
+00:00:44.561 --> 00:00:50.652
+<v Ignis>Vinte e dois de setembro: três datasets, cópias exatas e 88 grupos de quase cópias.
+
+11
+00:00:50.602 --> 00:00:54.531
+<v Professor>Um dataset por semana. E expliquem como acharam as cópias.
+
+12
+00:00:55.781 --> 00:01:01.293
+<v Vitor>Dois de outubro: 3.259 imagens balanceadas e três redes.
+
+13
+00:01:01.243 --> 00:01:08.360
+<v Ignis>A limpeza levou o acerto de 87,29% para 87,53%.
+
+14
+00:01:08.310 --> 00:01:12.536
+<v Professor>Na LEAS, um benchmark parametrizável que refaça os experimentos.
+
+15
+00:01:13.786 --> 00:01:20.527
+<v Célia>Dezesseis de outubro: a pasta “sem fogo” tinha imagens sem relação. E só 70% estava revisado.
+
+16
+00:01:20.477 --> 00:01:27.060
+<v Professor>Recomecem com um dataset só, separado por ambiente. Oitenta por cento do trabalho está no dataset.
+
+17
+00:01:28.310 --> 00:01:33.875
+<v Rosa>Vinte de outubro: sem apresentação. O professor mandou uma proposta de dataset florestal.
+
+18
+00:01:34.825 --> 00:01:39.235
+<v Rosa>Seis de novembro: um dataset só, ligado à NASA, e uma página de revisão.
+
+19
+00:01:39.185 --> 00:01:47.008
+<v Ignis>Primeira revisão: 415 imagens. Auditoria cega: 60. Pastas erradas, imagens de jogo e quase cópias.
+
+20
+00:01:46.958 --> 00:01:52.400
+<v Professor>Menos teoria, mais detalhe técnico. No mínimo mil imagens por classe e por ambiente.
+
+21
+00:01:53.450 --> 00:02:01.209
+<v App>Depois, cada imagem foi conferida: 1.388 imagens e 148 cópias encontradas.
+
+22
+00:02:01.259 --> 00:02:06.966
+<v Ignis>E eu, a EfficientNet-B0, acertei 205 de 207 fotos do teste.
+
+23
+00:02:08.016 --> 00:02:13.544
+<v Rosa>Ficaram oito combinados. Alguns já estão no repositório; mil imagens por ambiente, ainda não.
+
+24
+00:02:16.594 --> 00:02:21.605
+<v Vitor>E seis caminhos para depois, do dataset por ambiente até um artigo e o app no fim.
+
+25
+00:02:24.255 --> 00:02:29.827
+<v Célia>Na avaliação: progresso três, mérito três. Site cinco, qualidade cinco, vídeos quatro.
+
+26
+00:02:29.877 --> 00:02:35.121
+<v Rosa>Pontos fortes: persistência e revisão cega. Atenção: voltar cedo demais ao treino.
+
+27
+00:02:37.571 --> 00:02:39.356
+<v Ignis>Então… agora eu posso treinar?
+
+28
+00:02:39.506 --> 00:02:42.037
+<v Rosa>Ainda não. Faltam mil fotos por ambiente.
+
