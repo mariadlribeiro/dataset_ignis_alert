@@ -1,0 +1,3 @@
+Etapa 20 (completar-externo) | 2026-12-01T23:51:48+00:00
+candidatas sorteadas: 600 | quase iguais ou ilegíveis: 40 | escolhidas (k-centros): 120 -> revisao_externo2.html
+Revisão cega igual à do externo; exporte revisao_externo2_preenchida.csv para relatorios\20_imagens_novas\.
