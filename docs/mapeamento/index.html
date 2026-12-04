@@ -36,7 +36,7 @@ a{color:inherit}
 </style>
 <nav class="nav" aria-label="Seções"><div class="env">
 <b>Mapeamento</b>
-<a href="#problema">Problema</a><a href="#questoes">Questões</a><a href="#metodo">Método</a><a href="#selecao">Seleção</a><a href="#resultados">Resultados</a><a href="#estudos">Estudos</a><a href="#limites">Limites</a><a href="#referencias">Referências</a>
+<a href="#problema">Problema</a><a href="#questoes">Questões</a><a href="#metodo">Método</a><a href="#selecao">Seleção</a><a href="#terra">Mapa</a><a href="#resultados">Resultados</a><a href="#estudos">Estudos</a><a href="#limites">Limites</a><a href="#referencias">Referências</a>
 </div></nav>
 
 <style>
@@ -212,6 +212,37 @@ code{font-size:14px;overflow-wrap:anywhere}
 .linha:hover span{color:var(--rosa-t)}
 .linha b{text-align:right;font-variant-numeric:tabular-nums}
 </style>
+<style>
+#terra{background:var(--mata);color:#f6f4fb;border-top:0}
+#terra .cab p{color:#c3bfd6}
+#terra .cab h2::before{background:var(--ws);border-radius:50%}
+.terra-box{overflow-x:auto;border-radius:16px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+#terra-svg{display:block;width:100%;min-width:860px;height:auto}
+#terra-svg .reg{cursor:pointer;outline:none}
+#terra-svg .reg .ban rect{transition:fill .25s,stroke .25s}
+#terra-svg .reg:hover .ban rect,#terra-svg .reg:focus-visible .ban rect{fill:#1e1a33;stroke:#51B0C8}
+#terra-svg .reg:hover .ban text,#terra-svg .reg:focus-visible .ban text{fill:#f6f4fb}
+#terra-svg .ban text{font:700 15px var(--corpo);fill:#3d2f22}
+#terra-svg .ttl{font:800 34px var(--display);fill:#3d2f22;letter-spacing:-.01em}
+#terra-svg .sub{font:italic 15px var(--corpo);fill:#5e4a36}
+#terra-svg .pulso{animation:pulso 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulso{from{transform:scale(.3);opacity:.9}to{transform:scale(2.2);opacity:0}}
+#terra-svg .fumo{animation:fumo 5s ease-in-out infinite alternate}
+@keyframes fumo{to{transform:translate(14px,-10px)}}
+#terra-svg .facho{animation:facho 6s linear infinite;transform-origin:0 0}
+@keyframes facho{to{transform:rotate(360deg)}}
+#terra-svg .rota{stroke-dasharray:2 14;animation:rota 3s linear infinite}
+@keyframes rota{to{stroke-dashoffset:-32}}
+#terra-svg .barco{animation:balanca 4s ease-in-out infinite alternate}
+@keyframes balanca{to{transform:translateY(4px) rotate(2deg)}}
+.terra-nota{font-size:15px;color:#c3bfd6;margin:14px 0 0}
+</style>
+<section id="terra"><div class="env">
+<div class="cab"><h2>Mapa</h2><p>Os 86 estudos sugeridos como terras de um mapa: cada árvore, casa, torre ou navio é um estudo. A névoa guarda os que não dizem onde a proposta seria usada.</p></div>
+<div class="terra-box"><svg id="terra-svg" viewBox="0 0 1000 640" role="img" aria-label="Mapa ilustrado dos estudos por ambiente de aplicação"></svg></div>
+<p class="terra-nota">Passe o cursor numa região para ver as tecnologias mais usadas ali; clique para listar os estudos dela. Regiões pequenas e vazias são as lacunas do mapeamento.</p>
+</div></section>
+
 <section class="claro oculto anima" id="resultados"><div class="env">
 <div class="cab"><h2>Resultados</h2><p id="res-frase"></p></div>
 <style>
@@ -409,6 +440,80 @@ function render(foco){
   tb.innerHTML=r.length?r.map(e=>`<tr${e.i===foco?' class="foco"':''}><td data-l="ID">${esc(e.i)}</td><td data-l="Estudo">${esc(e.t)}<span class="j">${esc(e.c)}: ${esc(e.j)}</span></td><td data-l="Decisão"><span class="pill p-${esc(e.d)}">${esc(e.d)}</span></td><td data-l="Tecnologia">${esc(e.te||'—')}</td><td data-l="Ambiente">${esc(e.a||'—')}</td><td data-l="Base">${esc(e.b)}</td></tr>`).join(''):'<tr><td colspan="6">Nenhum estudo com esses filtros.</td></tr>';
 }
 render();
+
+{const T=document.getElementById('terra-svg');let s=11;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+const INK='#4a3a2a';
+const nome={'Edificação (indoor)':'Edificações','Urbano/vigilância':'Cidade','Industrial/energia':'Indústria e energia','Túnel/transporte':'Túneis','Mineração/subterrâneo':'Minas','Navios/transporte':'Navios','Aeronaves/transporte':'Aeronaves','Não especificado':'Névoa: ambiente não informado','Área externa/aberta':'Campo aberto','Vários ambientes':'Vários ambientes','Floresta':'Floresta','Agrícola':'Lavouras','Veículos':'Estradas'};
+const REG=[
+ {k:'Floresta',x:740,y:210,w:220,h:130,f:'arv',by:300},
+ {k:'Não especificado',x:500,y:300,f:'nevoa',by:372},
+ {k:'Urbano/vigilância',x:330,y:175,f:'torre',by:222},
+ {k:'Edificação (indoor)',x:350,y:455,f:'casa',by:520},
+ {k:'Industrial/energia',x:620,y:470,f:'fab',by:525},
+ {k:'Túnel/transporte',x:880,y:440,f:'tunel',by:500},
+ {k:'Mineração/subterrâneo',x:885,y:570,f:'mina',by:612},
+ {k:'Agrícola',x:520,y:580,f:'campo',by:618},
+ {k:'Veículos',x:700,y:590,f:'carro',by:620},
+ {k:'Navios/transporte',x:105,y:470,f:'navio',by:520},
+ {k:'Aeronaves/transporte',x:110,y:215,f:'aviao',by:262},
+ {k:'Área externa/aberta',x:230,y:575,f:'fogo',by:618},
+ {k:'Vários ambientes',x:880,y:330,f:'placa',by:360}];
+const nA={};inc.forEach(e=>{nA[e.a]=(nA[e.a]||0)+1});
+const tec=k=>conta(inc.filter(e=>e.a===k),'te').slice(0,3);
+const defs=`<defs>
+<radialGradient id="pap" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#f6ecd6"/><stop offset=".7" stop-color="#e9d8b3"/><stop offset="1" stop-color="#c9ad7e"/></radialGradient>
+<linearGradient id="mar" x1="0" x2="1"><stop offset="0" stop-color="#2f7f97"/><stop offset="1" stop-color="#7cc8db"/></linearGradient>
+<linearGradient id="luz" x1="0" x2="1"><stop offset="0" stop-color="#fff6c8" stop-opacity=".75"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></linearGradient>
+<g id="arv"><ellipse cx="3" cy="1" rx="10" ry="3" fill="#000" opacity=".18"/><rect x="-1.6" y="-6" width="3.2" height="7" fill="#6b4a2e"/><path d="M0,-30 L11,-12 L-11,-12Z" fill="#5f7d3c"/><path d="M0,-22 L13,-4 L-13,-4Z" fill="#4f6b32"/><path d="M0,-30 L-11,-12 L0,-12Z M0,-22 L-13,-4 L0,-4Z" fill="#8fae5a"/></g>
+<g id="casa"><ellipse cx="3" cy="1" rx="13" ry="3" fill="#000" opacity=".16"/><rect x="-10" y="-13" width="20" height="14" fill="#f6ead2" stroke="${INK}" stroke-width=".8"/><rect x="-10" y="-13" width="6" height="14" fill="#e6d3b0"/><path d="M-12,-13 L0,-24 L12,-13Z" fill="#C583B5" stroke="${INK}" stroke-width=".8"/><path d="M-12,-13 L0,-24 L0,-13Z" fill="#a8649a"/><rect x="2" y="-7" width="4" height="8" fill="${INK}"/><rect x="-6" y="-10" width="4" height="4" fill="#51B0C8"/></g>
+<g id="carro"><rect x="-11" y="-8" width="22" height="7" rx="2" fill="#51B0C8" stroke="${INK}" stroke-width=".8"/><path d="M-6,-8 L-3,-13 L5,-13 L8,-8Z" fill="#bfe6ef" stroke="${INK}" stroke-width=".8"/><circle cx="-6" cy="0" r="2.6" fill="${INK}"/><circle cx="6" cy="0" r="2.6" fill="${INK}"/></g>
+<g id="chama"><path d="M0,-14 C6,-8 6,-2 0,0 C-6,-2 -6,-8 0,-14Z" fill="#ff7a45"/><path d="M0,-8 C3,-5 3,-1 0,0 C-3,-1 -3,-5 0,-8Z" fill="#ffd36b"/></g>
+<g id="nuvem"><circle cx="-26" cy="4" r="16"/><circle cx="-6" cy="-8" r="22"/><circle cx="18" cy="-2" r="18"/><circle cx="34" cy="8" r="12"/><rect x="-40" y="4" width="84" height="16" rx="8"/></g>
+</defs>`;
+const borda=()=>{let p='M14,20';for(let x=14;x<=986;x+=18)p+=` L${x},${(14+rnd()*8).toFixed(1)}`;for(let y=14;y<=626;y+=18)p+=` L${(986-rnd()*8).toFixed(1)},${y}`;for(let x=986;x>=14;x-=18)p+=` L${x},${(626-rnd()*8).toFixed(1)}`;for(let y=626;y>=14;y-=18)p+=` L${(14+rnd()*8).toFixed(1)},${y}`;return p+'Z'};
+let o=defs+`<rect width="1000" height="640" fill="#2a2440"/><path d="${borda()}" fill="url(#pap)"/><rect x="34" y="34" width="932" height="572" fill="none" stroke="${INK}" stroke-opacity=".5" stroke-width="1.5"/><rect x="40" y="40" width="920" height="560" fill="none" stroke="${INK}" stroke-opacity=".35"/>`;
+// mar e costa
+let cs='M40,40 L190,40';for(let y=40;y<=600;y+=30)cs+=` Q${200+rnd()*40},${y+15} ${185+rnd()*45},${y+30}`;cs+=' L40,600Z';
+o+=`<path d="${cs}" fill="url(#mar)" opacity=".85"/>`;
+for(let i=0;i<22;i++){const x=55+rnd()*120,y=60+rnd()*520;o+=`<path d="M${x},${y} q5,-4 10,0 q5,4 10,0" fill="none" stroke="#e8f6fa" stroke-width="1.4" opacity=".7"/>`}
+// estradas
+const est=['M330,215 C420,260 450,380 350,455','M330,215 C520,160 600,190 700,215','M350,455 C450,470 520,470 620,470','M620,470 C700,460 780,430 880,440','M700,215 C800,260 860,300 880,330','M620,470 C640,540 690,560 700,590','M350,455 C330,520 260,560 230,575','M880,440 C900,500 890,540 885,570','M350,455 C430,520 480,560 520,580'];
+est.forEach(d=>o+=`<path d="${d}" fill="none" stroke="#c9ad7e" stroke-width="9" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#efe0c0" stroke-width="5" stroke-linecap="round"/>`);
+est.slice(0,4).forEach(d=>o+=`<path class="rota" d="${d}" fill="none" stroke="#51B0C8" stroke-width="3" stroke-linecap="round"/>`);
+// farol (detecção)
+o+=`<g transform="translate(238,330)"><g class="facho"><path d="M0,0 L170,-30 L170,30Z" fill="url(#luz)"/></g><ellipse cx="3" cy="38" rx="20" ry="5" fill="#000" opacity=".18"/><path d="M-11,38 L-7,-4 L7,-4 L11,38Z" fill="#f6ead2" stroke="${INK}"/><path d="M-10,26 L10,26 L9,16 L-9,16Z M-8,6 L8,6 L7.5,-2 L-7.5,-2Z" fill="#C583B5"/><rect x="-8" y="-14" width="16" height="10" fill="#fff6c8" stroke="${INK}"/><path d="M-10,-14 L0,-24 L10,-14Z" fill="${INK}"/><text x="0" y="62" text-anchor="middle" style="font:italic 13px var(--corpo);fill:#5e4a36">farol da detecção</text></g>`;
+// rosa dos ventos e título
+o+=`<g transform="translate(920,96)" opacity=".85"><circle r="34" fill="none" stroke="${INK}" stroke-width="1"/><circle r="26" fill="none" stroke="${INK}" stroke-opacity=".5"/><path d="M0,-40 L6,0 L0,40 L-6,0Z" fill="${INK}"/><path d="M-40,0 L0,6 L40,0 L0,-6Z" fill="#a08660"/><path d="M0,-40 L6,0 L0,0Z M0,40 L-6,0 L0,0Z" fill="#C583B5"/><text y="-46" text-anchor="middle" style="font:700 13px var(--corpo);fill:${INK}">N</text></g>`;
+o+=`<g transform="translate(500,78)"><path d="M-230,-30 L230,-30 L248,4 L230,36 L-230,36 L-248,4Z" fill="#f6ecd6" stroke="${INK}" stroke-width="1.2"/><path d="M-222,-24 L222,-24 L238,4 L222,30 L-222,30 L-238,4Z" fill="none" stroke="${INK}" stroke-opacity=".4"/><text class="ttl" x="0" y="6" text-anchor="middle">Terra dos Estudos</text><text class="sub" x="0" y="26" text-anchor="middle">onde as propostas de detecção de incêndio são aplicadas</text></g>`;
+const ban=(r,n)=>{const t=`${nome[r.k]||r.k} · ${n}`;const w=t.length*8.2+22;return `<g class="ban"><rect x="${r.x-w/2}" y="${r.by-14}" width="${w}" height="26" rx="4" fill="#f6ecd6" stroke="${INK}" stroke-width="1"/><text x="${r.x}" y="${r.by+4}" text-anchor="middle">${esc(t)}</text></g>`};
+const desenhos={
+ arv(r,n){let g='';const pts=[];for(let i=0;i<n;i++){const a=rnd()*Math.PI*2,d=Math.sqrt(rnd());pts.push([r.x+Math.cos(a)*d*r.w/2,r.y+Math.sin(a)*d*r.h/2])}pts.sort((p,q)=>p[1]-q[1]).forEach(([x,y])=>{const sc=(.85+rnd()*.35).toFixed(2);g+=`<use href="#arv" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${sc})"/>`});
+   [[r.x-60,r.y-20],[r.x+50,r.y+30],[r.x+10,r.y-50]].forEach(([x,y])=>g+=`<g transform="translate(${x},${y})"><circle class="pulso" r="12" fill="none" stroke="#51B0C8" stroke-width="2.5"/><use href="#chama"/></g>`);return g},
+ nevoa(r,n){let g='';for(let i=0;i<n;i++){const x=r.x-120+rnd()*240,y=r.y-35+rnd()*70;g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#C583B5" opacity=".75"/>`}
+   [[r.x-90,r.y-10,1.3],[r.x+30,r.y-30,1.6],[r.x+110,r.y+5,1.2],[r.x-20,r.y+25,1.5]].forEach(([x,y,sc])=>g+=`<g transform="translate(${x},${y}) scale(${sc})"><g class="fumo"><use href="#nuvem" fill="#fbf7ee" opacity=".78"/></g></g>`);return g},
+ torre(r,n){let g='';for(let i=0;i<n;i++){const x=r.x-45+i*30,h=34+rnd()*26;g+=`<ellipse cx="${x+4}" cy="${r.y+1}" rx="13" ry="3" fill="#000" opacity=".16"/><rect x="${x-9}" y="${r.y-h}" width="18" height="${h}" fill="#e6d3b0" stroke="${INK}" stroke-width=".8"/><rect x="${x-9}" y="${r.y-h}" width="6" height="${h}" fill="#d2bc93"/>`;for(let w=r.y-h+6;w<r.y-6;w+=8)g+=`<rect x="${x-4}" y="${w}" width="3" height="4" fill="#51B0C8"/><rect x="${x+2}" y="${w}" width="3" height="4" fill="#51B0C8"/>`;g+=`<circle cx="${x+9}" cy="${r.y-h+4}" r="3" fill="${INK}"/><circle class="pulso" cx="${x+9}" cy="${r.y-h+4}" r="5" fill="none" stroke="#51B0C8" stroke-width="1.5"/>`}return g},
+ casa(r,n){let g='';const pts=[];for(let i=0;i<n;i++)pts.push([r.x-70+(i%5)*35+rnd()*8,r.y-22+Math.floor(i/5)*34+rnd()*6]);pts.forEach(([x,y])=>g+=`<use href="#casa" transform="translate(${x.toFixed(1)},${y.toFixed(1)})"/>`);return g},
+ fab(r,n){let g=`<ellipse cx="${r.x+6}" cy="${r.y+2}" rx="${n*9+30}" ry="5" fill="#000" opacity=".16"/><path d="M${r.x-n*8-20},${r.y} L${r.x-n*8-20},${r.y-24}`;for(let i=0;i<4;i++)g+=` l${(n*16+40)/4/2},-10 l0,10 l${(n*16+40)/4/2},0`;g+=` L${r.x+n*8+20},${r.y}Z" fill="#e6d3b0" stroke="${INK}"/>`;
+   for(let i=0;i<n;i++){const x=r.x-n*8+i*16+4,h=30+rnd()*14;g+=`<rect x="${x-3}" y="${r.y-24-h}" width="7" height="${h}" fill="#C583B5" stroke="${INK}" stroke-width=".8"/><g class="fumo" style="animation-delay:-${(rnd()*5).toFixed(1)}s"><circle cx="${x+1}" cy="${r.y-30-h}" r="5" fill="#fbf7ee" opacity=".85"/><circle cx="${x+7}" cy="${r.y-38-h}" r="7" fill="#fbf7ee" opacity=".6"/></g>`}return g},
+ tunel(r,n){let g=`<path d="M${r.x-80},${r.y+10} L${r.x-30},${r.y-60} L${r.x},${r.y-30} L${r.x+30},${r.y-80} L${r.x+90},${r.y+10}Z" fill="#a08660" stroke="${INK}"/><path d="M${r.x+30},${r.y-80} L${r.x+42},${r.y-62} L${r.x+20},${r.y-64}Z M${r.x-30},${r.y-60} L${r.x-22},${r.y-48} L${r.x-38},${r.y-48}Z" fill="#fbf7ee"/><path d="M${r.x-80},${r.y+10} L${r.x-30},${r.y-60} L${r.x-30},${r.y+10}Z" fill="#8c7350"/><path d="M${r.x-14},${r.y+10} L${r.x-14},${r.y-8} A14,14 0 0 1 ${r.x+14},${r.y-8} L${r.x+14},${r.y+10}Z" fill="#2a2440"/><path d="M${r.x-110},${r.y+12} L${r.x+14},${r.y+12}" stroke="${INK}" stroke-width="2"/>`;
+   for(let i=0;i<n;i++)g+=`<rect x="${r.x-100+i*26}" y="${r.y-4}" width="22" height="14" rx="2" fill="${i?'#51B0C8':'#C583B5'}" stroke="${INK}" stroke-width=".8"/>`;return g},
+ mina(r,n){let g=`<path d="M${r.x-50},${r.y+10} Q${r.x},${r.y-50} ${r.x+50},${r.y+10}Z" fill="#a08660" stroke="${INK}"/><path d="M${r.x-10},${r.y+10} L${r.x-10},${r.y-8} L${r.x+10},${r.y-8} L${r.x+10},${r.y+10}Z" fill="#2a2440" stroke="#6b4a2e" stroke-width="3"/>`;for(let i=0;i<n;i++)g+=`<path d="M${r.x+18+i*20},${r.y+2} l14,0 l-2,8 l-10,0Z" fill="#C583B5" stroke="${INK}" stroke-width=".8"/>`;return g},
+ campo(r,n){let g=`<path d="M${r.x-50},${r.y-20} L${r.x+50},${r.y-20} L${r.x+60},${r.y+6} L${r.x-60},${r.y+6}Z" fill="#D1DD9B" stroke="${INK}" stroke-width=".8"/>`;for(let i=0;i<5;i++)g+=`<path d="M${r.x-48+i*24},${r.y-18} L${r.x-56+i*28},${r.y+4}" stroke="#8fae5a" stroke-width="2"/>`;for(let i=0;i<n;i++)g+=`<path d="M${r.x+10+i*16},${r.y-8} q8,-14 16,0Z" fill="#e8c86a" stroke="${INK}" stroke-width=".6"/>`;return g},
+ carro(r,n){let g='';for(let i=0;i<n;i++)g+=`<use href="#carro" transform="translate(${r.x-10+i*28},${r.y-6})"/>`;return g},
+ navio(r,n){let g='';for(let i=0;i<n;i++){const x=r.x+i*40,y=r.y-10;g+=`<g class="barco"><path d="M${x-22},${y} L${x+22},${y} L${x+14},${y+12} L${x-14},${y+12}Z" fill="#8c5a3c" stroke="${INK}"/><path d="M${x},${y} L${x},${y-38}" stroke="${INK}" stroke-width="2"/><path d="M${x+2},${y-36} L${x+20},${y-6} L${x+2},${y-6}Z" fill="#fbf7ee" stroke="${INK}" stroke-width=".8"/><path d="M${x-2},${y-30} L${x-16},${y-6} L${x-2},${y-6}Z" fill="#f3d9ea" stroke="${INK}" stroke-width=".8"/></g>`}return g},
+ aviao(r,n){let g='';for(let i=0;i<n;i++){const x=r.x+i*40,y=r.y-20;g+=`<path d="M${x-70},${y+18} Q${x-35},${y+30} ${x-14},${y+4}" fill="none" stroke="#fbf7ee" stroke-width="2" stroke-dasharray="4 5"/><g transform="translate(${x},${y}) rotate(-14)"><path d="M-16,0 L16,-2 Q22,0 16,2 L-16,2Z" fill="#fbf7ee" stroke="${INK}"/><path d="M-2,-1 L-8,-14 L-2,-14 L6,-1Z M-2,1 L-8,14 L-2,14 L6,1Z" fill="#C583B5" stroke="${INK}" stroke-width=".8"/><path d="M-16,0 L-20,-8 L-14,-8 L-10,0Z" fill="#C583B5" stroke="${INK}" stroke-width=".8"/></g>`}return g},
+ fogo(r,n){let g='';for(let i=0;i<n;i++)g+=`<g transform="translate(${r.x+i*26},${r.y})"><path d="M-9,2 L9,-2 M-9,-2 L9,2" stroke="#6b4a2e" stroke-width="3"/><use href="#chama"/><circle class="pulso" cy="-6" r="10" fill="none" stroke="#51B0C8" stroke-width="2"/></g>`;return g},
+ placa(r,n){let g=`<rect x="${r.x-2}" y="${r.y-34}" width="4" height="36" fill="#6b4a2e"/>`;for(let i=0;i<Math.max(n,1);i++)g+=`<path d="M${r.x},${r.y-32+i*11} l26,0 l6,5 l-6,5 l-26,0Z" fill="#D1DD9B" stroke="${INK}" stroke-width=".8"/>`;return g}};
+REG.forEach(r=>{const n=nA[r.k]||0;if(!n)return;o+=`<g class="reg" data-k="${esc(r.k)}" tabindex="0" role="button" aria-label="${esc((nome[r.k]||r.k)+': '+n+' estudos')}">${desenhos[r.f](r,n)}${ban(r,n)}</g>`});
+const outros=Object.keys(nA).filter(k=>!REG.some(r=>r.k===k));
+if(outros.length)o+=`<text x="60" y="590" style="font:13px var(--corpo);fill:${INK}">Outros: ${esc(outros.map(k=>k+' ('+nA[k]+')').join(', '))}</text>`;
+T.innerHTML=o;
+const abreA=k=>{busca.value='';['f-d','f-te','f-b'].forEach(id=>document.getElementById(id).value='');document.getElementById('f-d').value='Incluir';document.getElementById('f-a').value=k;render();document.getElementById('estudos').scrollIntoView({behavior:reduz?'auto':'smooth'})};
+T.addEventListener('mousemove',ev=>{const g=ev.target.closest('.reg');if(!g){dica.style.opacity=0;return}const k=g.dataset.k;dica.innerHTML=`<b>${esc(nome[k]||k)} · ${nA[k]} estudo${nA[k]>1?'s':''}</b><br>${tec(k).map(([v,n])=>esc(v)+': '+n).join('<br>')}`;dica.style.opacity=1;dica.style.left=Math.min(ev.clientX+14,innerWidth-290)+'px';dica.style.top=(ev.clientY+16)+'px'});
+T.addEventListener('mouseleave',()=>dica.style.opacity=0);
+T.addEventListener('click',ev=>{const g=ev.target.closest('.reg');if(g)abreA(g.dataset.k)});
+T.addEventListener('keydown',ev=>{const g=ev.target.closest('.reg');if(g&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();abreA(g.dataset.k)}});}
+
 }
 </script>
 </body>
