@@ -38,6 +38,7 @@ Revisão humana da 2ª fonte (24 a 26/11/2026): **as 400 imagens novas** passara
 | 20. Imagens novas | `20` | Fonte externa (The Wildfire Dataset) para testar generalização; mais pôr do sol e luzes à noite nos negativos difíceis; cenas laranja sem fogo para o treino, separadas por dHash de tudo que é avaliação. Tudo com revisão humana cega |
 | 21. Limiar no externo e McNemar | `21` | Divide o externo em duas metades fixas (calibração e final), escolhe o limiar só na primeira e mede uma vez na segunda; compara as versões imagem por imagem (McNemar exato, correção de Holm) e a AUC por bootstrap pareado; mostra tudo nas duas regras para fumaça sem chama |
 | 22. Três sementes | `22` | Compara duas receitas (v12 × v12_neg) com 3 sementes: mesma semente com o limiar da validação, média das 3 redes e comparação com o mesmo recall de 90% no externo |
+| 23. Modelo de base | `23` | Pergunta: a confusão fogo × pôr do sol vem da rede ou da foto parada? DINOv2 ou CLIP congelado + regressão logística treinada só no split de treino (lambda e limiar na validação); com CLIP, também o zero-shot com frases fixas. Mede teste, teste em cinza, externo e negativos difíceis e compara com a EfficientNet por McNemar, AUC fogo × pôr do sol (bootstrap pareado) e mesmo recall de 90% |
 | 16. Privacidade e versão | `16` | Remove EXIF/GPS sem recodificar, borra rostos e placas marcados por uma pessoa e gera a cópia pública versionada com manifesto |
 
 Resultado das Etapas 20 a 22 (02/12/2026): em 270 fotos de outra fonte, rotuladas às cegas, todas as versões ficam com AUC
