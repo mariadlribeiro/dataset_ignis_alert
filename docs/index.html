@@ -1905,8 +1905,14 @@ const MATERIAIS = [
   {t:'Medidas das imagens', s:'Luz, tamanho, formato, nitidez e cores', h:REPO + '/blob/main/relatorios/09_condicoes/combinado_1388/medidas_auto.csv'},
   {t:'Pesos de treino', s:'Um peso por imagem do treino', h:REPO + '/blob/main/relatorios/08_equilibrio/pesos_treino.csv'},
   {t:'Página do projeto na disciplina', s:'Histórico das apresentações e avaliação', h:'https://unipampa4all.github.io/disciplinas/liaa/20262/projetos_html/maria-lurdes-incendio.html'},
+  {t:'Apresentação: do dataset bruto ao plano aprovado', s:'04/11/2026', h:'https://claude.ai/artifact/F6an8Fh5ih8YvZHarEPoMU', publica:false},
+  {t:'Apresentação: do dataset ao modelo', s:'04/11/2026', h:'https://claude.ai/artifact/KGU941cbhqH8RFRE4NfRxi', publica:false},
   {t:'Apresentação: resumo em 5 minutos', s:'6 slides', h:'https://claude.ai/artifact/5sVntahwpmJCansKTHVAcB', publica:false},
-  {t:'Apresentação: equilíbrio e condições', s:'7 slides', h:'https://claude.ai/artifact/4moshQNRePaonxZ2LGAQ6H', publica:false}
+  {t:'Apresentação: equilíbrio e condições', s:'7 slides', h:'https://claude.ai/artifact/4moshQNRePaonxZ2LGAQ6H', publica:false},
+  {t:'Apresentação final LIAA e LEAS', s:'21/11/2026', h:'https://claude.ai/artifact/XSdLW7yfV59SkHf1hLHsAj', publica:false},
+  {t:'Apresentação: o que foi pedido e o que entregamos', s:'26/11/2026', h:'https://claude.ai/artifact/PjJ7nWMs5MduP3jjLLZTqD', publica:false},
+  {t:'Apresentação: dicas práticas de uso de IA', s:'01/12/2026', h:'https://claude.ai/artifact/6MtDabdmnX9kWBJ13i31f7', publica:false},
+  {t:'Apresentação: etapas, resultados e uso de IA', s:'02/12/2026', h:'https://claude.ai/artifact/QEam3Qmsqc1XPkiMciewGe', publica:false}
 ];
 function materiais(){
   $('#materiais').innerHTML = MATERIAIS.filter(m => m.publica !== false).map(m => `<li><a href="${m.h}"><b>${m.t}</b><span>${m.s}</span></a></li>`).join('');
