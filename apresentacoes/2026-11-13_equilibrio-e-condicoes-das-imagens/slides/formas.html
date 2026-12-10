@@ -1,0 +1,22 @@
+<section id="formas" data-transition="fade">
+<p class="olho">COMO EQUILIBRAR</p>
+<h2>Usamos duas formas, uma depois da outra</h2>
+<div class="corpo">
+<div class="linha">
+<div class="forma peso" style="--i:0">
+<p class="tit">1. Pesos no sorteio</p>
+<p class="txt">Cada imagem do treino recebe um peso. A classe com menos imagens é sorteada mais vezes, e o modelo vê as duas na mesma proporção.</p>
+<p class="txt">Nenhuma imagem é criada, copiada ou apagada. Validação e teste ficam sem peso.</p>
+<p class="lim">Limite: o peso só repete o que já existe. Com 2 imagens urbanas sem fogo, não há o que repetir.</p>
+</div>
+<div class="forma nova" style="--i:1">
+<p class="tit">2. Imagens novas</p>
+<p class="txt">Buscamos uma segunda fonte no Kaggle e trouxemos 400 imagens reais, quase todas sem fogo.</p>
+<p class="txt">Elas passaram pelo mesmo processo: conferência de duplicatas, revisão e cópia verificada.</p>
+<p class="lim">Limite: imagens de outra fonte chegam com tamanho, formato e luz diferentes.</p>
+</div>
+</div>
+</div>
+<div class="rodape"><p class="marca">Ignis Alert</p><p class="pag">3 / 7</p></div>
+<aside>(Lurdes, 55 s) Usamos duas formas de equilibrar. A primeira são os pesos. Em vez de apagar ou duplicar imagem, cada imagem do treino ganha um peso, e a classe menor é sorteada mais vezes. Validação e teste ficam sem peso, porque precisam mostrar o mundo como ele é. Também testamos um esquema por ambiente, com teto de três repetições por época, para o modelo não decorar as imagens raras. Mas o peso tem um limite: ele só repete o que já existe. Por isso veio a segunda forma: buscar imagens novas de verdade. Trouxemos 400 de uma segunda fonte, pelo mesmo processo de conferência. E essa forma também tem um limite, que aparece mais adiante: imagem de outra fonte vem com outras características.</aside>
+</section>

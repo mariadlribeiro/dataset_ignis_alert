@@ -1,0 +1,17 @@
+<section id="teste-atalho" class="papel">
+<div class="faixa-topo"></div>
+<div class="cab">
+<p class="pilula">LIAA · O TESTE DE ATALHO</p>
+<h2>Em 297 fotos quadradas e pequenas, as redes ainda acham a chama</h2>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div class="legenda"><p><span class="c t">●</span> recall de fogo no teste principal</p><p><span class="c n">●</span> recall nas 297 fotos do teste de atalho</p></div>
+<div class="marcas"><p></p><div class="esc"><p>90%</p><p>95%</p><p>100%</p></div><p></p></div>
+<div class="eixo-linha entra" style="--i:0"><p class="nome">ResNet18</p><div class="trilho-eixo"><div class="base"></div><div class="ponto teste" style="left:calc(73% - 15px)"></div><div class="ponto novo" style="left:calc(53% - 15px)"></div></div><p class="vals">97,3% → <b>95,3%</b></p></div>
+<div class="eixo-linha entra" style="--i:1"><p class="nome">EfficientNet-B0</p><div class="trilho-eixo"><div class="base"></div><div class="ponto teste" style="left:calc(91% - 15px)"></div><div class="ponto novo" style="left:calc(66% - 15px)"></div></div><p class="vals">99,1% → <b>96,6%</b></p></div>
+<div class="eixo-linha entra" style="--i:2"><p class="nome">DenseNet121</p><div class="trilho-eixo"><div class="base"></div><div class="ponto teste" style="left:calc(91% - 15px)"></div><div class="ponto novo" style="left:calc(100% - 15px)"></div></div><p class="vals">99,1% → <b>100%</b></p></div>
+</div>
+<p class="nota">No treino, toda foto quadrada e pequena era sem fogo. Se a rede usasse o formato, o recall despencaria. A maior queda foi de 2,5 pontos: <b>sem sinal de atalho</b>. Limite: são casos claros, rotulados às cegas por IA e conferidos por amostra.</p>
+<div class="rodape"><span>Ignis Alert · 148 com fogo, 149 sem fogo, mesmo limiar da validação</span><span class="pg"></span></div>
+<aside>(Lurdes, 50 s) Então testamos o atalho. Pegamos 297 fotos novas da segunda fonte, todas de floresta, quadradas e pequenas, metade com fogo e metade sem. É exatamente o formato que, no treino, só aparecia sem fogo. Se a rede tivesse aprendido o formato, ela diria sem fogo para essas fotos com fogo, e o recall despencaria. Não despencou: a ResNet18 foi de 97 para 95 por cento, a EfficientNet de 99 para 97, e a DenseNet acertou todas. A maior queda foi de 2,5 pontos. Um cuidado: são casos claros, e os rótulos desse teste foram dados por IA, às cegas, e conferidos por amostra.</aside>
+</section>

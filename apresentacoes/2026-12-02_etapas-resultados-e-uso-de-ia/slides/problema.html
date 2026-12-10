@@ -1,0 +1,17 @@
+<section id="problema" style="gap:32px">
+<div class="head">
+<p class="eyebrow">Por que</p>
+<h2 class="t">Os datasets públicos de incêndio vêm com erros que ninguém conferiu</h2>
+</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:56px;align-items:start">
+<div class="card" style="background:var(--dark);border-color:var(--dark)"><p class="num" style="color:#F08A5D">+62%</p><p class="tx" style="color:var(--mist)">área queimada no Brasil em 2024 acima da média histórica (MapBiomas). Câmeras e drones geram imagens 24 h por dia: alguém precisa fazer a triagem.</p></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px">
+<div class="card rise" style="--i:0;padding:28px 32px"><p class="num">7</p><p class="tx">fotos na pasta errada: fogo guardado como sem fogo, e fumaça como fogo</p></div>
+<div class="card rise" style="--i:1;padding:28px 32px"><p class="num">148</p><p class="tx">cópias e quase cópias: se uma vai ao treino e a outra ao teste, o modelo cola na prova</p></div>
+<div class="card rise" style="--i:2;padding:28px 32px"><p class="num">11</p><p class="tx">não são fotos: imagens de jogo, CGI, um sensor LiDAR e um GIF</p></div>
+<div class="card rise" style="--i:3;padding:28px 32px"><p class="num">249</p><p class="tx">fora da floresta: prédios, casas e ruas, quase sempre em chamas</p></div>
+</div>
+</div>
+<p class="small">Auditoria das 999 fotos do primeiro dataset (fire-dataset, Kaggle), imagem por imagem.</p>
+<aside>Problema (1 min 30). O motivo do projeto: o fogo no Brasil cresceu, e ninguém consegue olhar todas as imagens; uma triagem automática separa o que merece atenção humana. Mas, antes de treinar, auditamos o dataset e achamos estes quatro tipos de erro. O de 148 cópias é o mais perigoso: infla o acerto do teste.</aside>
+</section>

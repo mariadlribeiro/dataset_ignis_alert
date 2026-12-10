@@ -1,0 +1,14 @@
+<section id="etapas1">
+<div class="head">
+<p class="eyebrow">Etapas 1 a 4 · preparar sem estragar</p>
+<h2 class="t">Primeiro garantir que o teste não seria uma cola</h2>
+</div>
+<table class="tb">
+<tr><th style="width:22%">Etapa</th><th style="width:40%">O que faz</th><th style="width:38%">Por quê</th></tr>
+<tr><td>1. Origem</td><td>Inventário e SHA-256 de cada original</td><td>Provar depois que nenhum arquivo foi trocado</td></tr>
+<tr><td>2. Validação</td><td>Procura arquivos corrompidos, formatos e tamanhos</td><td>Não treinar com arquivo quebrado</td></tr>
+<tr><td>3. Duplicatas</td><td>Cópias exatas (SHA-256) e quase iguais (dHash, limiar 6)</td><td>148 repetidas: 67 grupos, o maior com 9</td></tr>
+<tr><td>4. Divisão</td><td>Treino, validação e teste por grupo, nunca por imagem</td><td>A mesma cena nunca fica dos dois lados</td></tr>
+</table>
+<aside>Etapas 1 a 4 (2 min). O motivo comum: um acerto de 99% não vale nada se o teste tem cópias do treino. O SHA-256 só acha cópias exatas; o dHash resume a forma da imagem em 64 marcas e acha as quase iguais, como recortes e outra resolução da mesma foto. Por isso a divisão é por grupo: o grupo inteiro vai para um só conjunto.</aside>
+</section>

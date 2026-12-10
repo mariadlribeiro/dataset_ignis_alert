@@ -1,0 +1,18 @@
+<section id="treino">
+<div class="head">
+<p class="eyebrow">Etapas 11 e 12 · treinar</p>
+<h2 class="t">Três redes com o mesmo protocolo, para a comparação ser justa</h2>
+</div>
+<div style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:22px">
+<div class="card" style="padding:28px 32px;gap:8px"><h3>Mesmos dados, épocas e aumento</h3><p class="tx">ResNet18, DenseNet121 e EfficientNet-B0.</p></div>
+<div class="card" style="padding:28px 32px;gap:8px"><h3>Escolha pelo F2 de fogo</h3><p class="tx">Pesa mais o incêndio perdido do que o alarme falso.</p></div>
+<div class="card" style="padding:28px 32px;gap:8px"><h3>Limiar só na validação</h3><p class="tx">O teste é usado uma única vez, no fim.</p></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:22px">
+<div class="card" style="background:var(--dark);border-color:var(--dark)"><p class="num" style="color:#F08A5D">99%</p><p class="tx" style="color:var(--mist)">de acerto no teste interno; F2 de 97,8% a 99,1% nas três redes.</p></div>
+<div class="card"><p class="num ok">35 ms</p><p class="tx">por imagem na EfficientNet-B0, contra 97 ms da DenseNet121, com o mesmo F2. Ela vai para o aplicativo.</p></div>
+</div>
+</div>
+<aside>Etapas 11 e 12 (1 min 30). O motivo do protocolo único: se cada rede tivesse dados ou épocas diferentes, a comparação não diria nada. A diferença entre as redes foi de 1 a 2 imagens, dentro do acaso, então a escolha foi pelo custo. Os 99% vão ser questionados nas próximas etapas.</aside>
+</section>

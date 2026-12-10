@@ -1,0 +1,14 @@
+<section id="ex3" style="gap:32px">
+<div class="head">
+<p class="eyebrow">Exemplo 3 · hoje, com acesso ao repositório</p>
+<h2 class="t">A IA corrigiu a própria sugestão ao ler um arquivo</h2>
+</div>
+<p class="quote">“Antes da apresentação vamos fazer isso: 1. Treinar a torchvision com os mesmos negativos difíceis…”</p>
+<div class="row">
+<div class="card"><p class="tag">De onde veio</p><p class="tx">A sugestão era da própria IA, feita lendo só o log que colamos no chat.</p></div>
+<div class="card"><p class="tag">O que ela achou</p><p class="tx">No config.json, “torchvision” é só o aumento de dados padrão: a v12_neg já era “torchvision + negativos”.</p></div>
+<div class="card"><p class="tag">O que mudou</p><p class="tx">O plano virou repetir com 3 sementes, e isso deu o achado principal de hoje.</p></div>
+</div>
+<div class="licao"><p class="k">Lição</p><p class="v">Dar acesso ao repositório, não só colar resultados. Com os arquivos, a IA confere antes de afirmar.</p></div>
+<aside>Exemplo 3 (1 min 30). Este é o exemplo de “o que deu errado”. A frase do slide é o nosso pedido real de hoje, que repetia uma sugestão da IA. A IA leu o repositório, viu nos config.json que a versão já existia, admitiu o erro e propôs as sementes. Sem acesso aos arquivos, teríamos gastado cerca de 50 minutos treinando uma versão repetida.</aside>
+</section>

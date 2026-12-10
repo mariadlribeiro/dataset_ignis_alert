@@ -1,0 +1,83 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-04T19:40:00Z"
+  },
+  "lists": "css",
+  "title": "Ignis Alert – do dataset ao modelo",
+  "order": [
+    "cover",
+    "roteiro",
+    "problema",
+    "proposta",
+    "c4-n1",
+    "c4-n2",
+    "metodo",
+    "fase-a",
+    "p1-regras",
+    "p2-origem",
+    "p3-validacao",
+    "p4-duplicatas",
+    "fase-b",
+    "p5-clip",
+    "p6-auditoria",
+    "achados",
+    "p6b-segunda",
+    "p7-consolidar",
+    "p8-dividir",
+    "fase-c",
+    "p9-copia",
+    "antes-depois",
+    "artefatos",
+    "linha-tempo",
+    "proximos",
+    "licoes",
+    "fim"
+  ],
+  "sections": {
+    "s1": {
+      "description": "Abertura e roteiro",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "Contexto e proposta",
+      "start": "problema"
+    },
+    "s3": {
+      "description": "Arquitetura em C4 e o método em fluxograma",
+      "start": "c4-n1"
+    },
+    "s4": {
+      "description": "Fase A: obter e auditar",
+      "start": "fase-a"
+    },
+    "s5": {
+      "description": "Fase B: rotular e dividir",
+      "start": "fase-b"
+    },
+    "s6": {
+      "description": "Fase C: organizar e treinar",
+      "start": "fase-c"
+    },
+    "s7": {
+      "description": "Resultado: antes e depois, artefatos e linha do tempo",
+      "start": "antes-depois"
+    },
+    "s8": {
+      "description": "Próximos passos, lições e encerramento",
+      "start": "proximos"
+    }
+  },
+  "faces": {
+    "bricolage-grotesque": {
+      "family": "Bricolage Grotesque",
+      "href": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap"
+    },
+    "atkinson-hyperlegible": {
+      "family": "Atkinson Hyperlegible",
+      "href": "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap"
+    }
+  },
+  "designSystems": []
+}

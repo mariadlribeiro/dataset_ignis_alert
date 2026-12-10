@@ -1,0 +1,13 @@
+<section id="alarme" class="escuro">
+<p class="eyebrow">Negativos difíceis</p>
+<h2>Nas cenas difíceis, o falso alarme sobe de 1% para 10%</h2>
+<div class="barras">
+<div class="linha"><span class="rot">ResNet18</span><div class="trilho"><div class="b1" style="width:4px"></div><div class="b2" style="width:47%"></div></div><span class="val">0,0% → <b>9,4%</b> (12/128)</span></div>
+<div class="linha"><span class="rot">DenseNet121</span><div class="trilho"><div class="b1" style="width:5.5%"></div><div class="b2" style="width:43%"></div></div><span class="val">1,1% → <b>8,6%</b> (11/128)</span></div>
+<div class="linha"><span class="rot">EfficientNet-B0</span><div class="trilho"><div class="b1" style="width:5.5%"></div><div class="b2" style="width:54.5%"></div></div><span class="val">1,1% → <b>10,9%</b> (14/128)</span></div>
+</div>
+<div class="legenda"><span><i class="qd" style="background:#8FA89C"></i>teste principal (95 fotos sem fogo)</span><span><i class="qd" style="background:#E8742A"></i>negativos difíceis (128 fotos)</span><span>escala de 0% a 20%</span></div>
+<p class="lead" style="margin-top:44px">Nas 112 cenas comuns da mesma fonte, o falso alarme ficou entre 0% e 0,9%. O aumento vem do tipo de cena, não da fonte.</p>
+<p class="fonte">Intervalos de 95% (Wilson) nos difíceis: ResNet18 5,4–15,7%; DenseNet121 4,9–14,7%; EfficientNet-B0 6,6–17,5%. As três redes estão empatadas.</p>
+<aside>Mesmo limiar calibrado na validação, sem treinar de novo. O teste principal subestima o falso alarme do uso real.</aside>
+</section>

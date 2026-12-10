@@ -1,0 +1,77 @@
+section {
+  box-sizing: border-box;
+  padding: 128px 128px 160px;
+  background: #FAF6EF;
+  color: #3D3832;
+  font-family: 'Inter', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; color: #1C1A17; }
+h2 { font-size: 64px; font-weight: 600; line-height: 1.1; }
+h3 { font-size: 34px; font-weight: 600; line-height: 1.2; }
+p { font-size: 30px; line-height: 1.4; }
+
+.olho { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: #D9481F; padding-bottom: 20px; }
+.corpo { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 36px; padding-top: 44px; }
+.rodape { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; }
+.rodape .marca { font-size: 24px; color: #6B6359; }
+.rodape .pag { font-size: 24px; color: #6B6359; }
+.nota { font-size: 26px; line-height: 1.4; color: #6B6359; }
+
+/* capa */
+.escuro { background: #1C1A17; color: #EFE7DA; padding: 128px; justify-content: space-between; }
+.escuro h1 { color: #FAF6EF; font-size: 112px; font-weight: 600; line-height: 1.04; }
+.escuro .olho { color: #F2A65A; }
+.escuro .sub { font-size: 40px; line-height: 1.3; color: #EFE7DA; width: 1250px; padding-top: 32px; }
+.escuro .quem { font-size: 28px; color: #BDB3A4; }
+.faixa { position: absolute; left: 0; top: 0; width: 24px; height: 1080px; background: #D9481F; }
+
+/* cartões com número */
+.linha { display: flex; gap: 32px; }
+.cartao { flex: 1; background: #EFE7DA; border-radius: 16px; padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+.cartao .num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 104px; font-weight: 600; line-height: 1; color: #D9481F; white-space: nowrap; }
+.cartao .rot { font-size: 32px; font-weight: 600; line-height: 1.25; color: #1C1A17; }
+.cartao .det { font-size: 26px; line-height: 1.4; color: #6B6359; }
+.cartao.bom .num { color: #2F6B4F; }
+
+/* duas formas */
+.forma { flex: 1; background: #EFE7DA; border-radius: 16px; padding: 44px; display: flex; flex-direction: column; gap: 18px; }
+.forma.peso { border-top: 10px solid #D9481F; }
+.forma.nova { border-top: 10px solid #2F6B4F; }
+.forma .tit { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 600; line-height: 1.15; color: #1C1A17; }
+.forma .txt { font-size: 28px; line-height: 1.4; color: #3D3832; }
+.forma .lim { font-size: 26px; line-height: 1.4; color: #6B6359; }
+
+/* tabela */
+table { width: 100%; font-family: 'Inter', Arial, sans-serif; font-size: 28px; color: #3D3832; }
+tr.destaque { background: #DCEBE2; }
+
+/* medidas */
+.grade { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; }
+.medida { background: #EFE7DA; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+.medida .rot { font-size: 28px; font-weight: 600; line-height: 1.2; color: #1C1A17; }
+.medida .det { font-size: 24px; line-height: 1.35; color: #6B6359; }
+
+/* barras do alerta */
+.barras { display: flex; flex-direction: column; gap: 30px; }
+.item { display: flex; align-items: center; gap: 40px; }
+.item .oque { width: 520px; display: flex; flex-direction: column; gap: 6px; }
+.item .rot { font-size: 32px; font-weight: 600; line-height: 1.2; color: #1C1A17; }
+.item .det { font-size: 24px; line-height: 1.35; color: #6B6359; }
+.par { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+.bar { display: flex; align-items: center; gap: 18px; }
+.bar .quem { font-size: 24px; color: #3D3832; width: 150px; }
+.bar .fogo { height: 40px; background: #D9481F; border-radius: 6px; }
+.bar .sem { height: 40px; background: #2F6B4F; border-radius: 6px; }
+.bar .val { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 600; color: #1C1A17; }
+
+/* próximos passos */
+.coluna { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+.coluna h3 { padding-bottom: 8px; }
+.acao { font-size: 28px; line-height: 1.4; color: #3D3832; background: #EFE7DA; border-radius: 12px; padding: 22px 28px; }
+.acao.treino { border-left: 8px solid #2F6B4F; }
+.acao.dados { border-left: 8px solid #D9481F; }
+
+@keyframes subir { from { opacity: 0; transform: translateY(24px); } }
+.cartao, .forma, .medida, .item { animation: subir 500ms both; animation-delay: calc(var(--i) * 110ms); }

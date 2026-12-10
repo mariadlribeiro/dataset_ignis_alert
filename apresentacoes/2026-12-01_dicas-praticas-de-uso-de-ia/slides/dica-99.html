@@ -1,0 +1,23 @@
+<section id="dica-99" data-transition="fade">
+<div class="cab">
+<p class="pilula">DICA 4 · VERIFICAÇÃO DOS RESULTADOS</p>
+<h2>Desconfie do 99%: teste o que pode derrubar o modelo</h2>
+</div>
+<div class="dica-grade">
+<div class="coluna">
+<p class="rotulo">O QUE A REDE OLHA (GRAD-CAM)</p>
+<div class="mapas">
+<div class="mapa cresce" style="--i:0"><img src="../img/63abf72b6b7c7a9747fc3d1d6f3facc5.jpg" alt="Grad-CAM de uma foto com fogo: o calor está sobre as chamas"><p><b>Fogo:</b> a rede olha a chama.</p></div>
+<div class="mapa cresce" style="--i:1"><img src="../img/31012d00d23bf06590ddfa4b2c38fc9a.jpg" alt="Grad-CAM de um pôr do sol sem fogo: o calor está no céu laranja"><p><b>Pôr do sol:</b> olha o céu laranja e dá alarme falso.</p></div>
+</div>
+<p class="caso"><b>Caso real:</b> pedimos à IA testes para tentar derrubar a rede: só cor, tons de cinza, cenas difíceis.</p>
+</div>
+<div class="coluna">
+<div class="balanco entra" style="--i:0"><h3>FUNCIONOU</h3><p>Achamos o atalho: um classificador que <b>só olha as cores</b> acerta <b>91,3%</b>; em tons de cinza a rede cai de 99,1% para <b>25%</b>.</p></div>
+<div class="balanco ruim entra" style="--i:1"><h3>DEU ERRADO</h3><p>O “99%” escondia isso: no pôr do sol, <b>22%</b> de alarme falso. O teste principal não tinha cenas difíceis.</p></div>
+<div class="balanco tempo entra" style="--i:2"><h3>TEMPO ECONOMIZADO</h3><p class="marca">[preencher: escrever 4 testes de robustez à mão × com IA]</p></div>
+</div>
+</div>
+<div class="rodape"><span>Etapas 14 e 15 · dataset_ignis_alert</span><span class="pg"></span></div>
+<aside>Quarta dica, e o achado central do nosso trabalho: desconfie de número bonito. Nossa rede acertava 99% no teste. Pedimos à IA testes para tentar derrubá-la. Um classificador burro, que só olha as cores, já acertava 91%. E quando tiramos a cor, a rede caía para 25%. O Grad-CAM mostra por quê: no pôr do sol, a rede olha o céu laranja. O teste principal não tinha cenas difíceis, então o 99% escondia isso.</aside>
+</section>

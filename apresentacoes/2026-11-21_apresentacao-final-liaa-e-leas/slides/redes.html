@@ -1,0 +1,20 @@
+<section id="redes">
+<div class="faixa-topo"></div>
+<div class="cab">
+<p class="pilula">LIAA · O TREINO</p>
+<h2>Três redes, o mesmo protocolo, o teste usado uma única vez</h2>
+</div>
+<div class="cartoes">
+<div class="cartao entra" style="--i:0"><p class="rot" style="font-weight:600;color:var(--tinta)">ResNet18</p><p class="num">97,8%</p><p class="rot">F2 no teste · 3 fogos perdidos, 0 alarme falso · ~30 min de treino</p></div>
+<div class="cartao entra" style="--i:1"><p class="rot" style="font-weight:600;color:var(--tinta)">DenseNet121</p><p class="num">99,1%</p><p class="rot">F2 no teste · 1 fogo perdido, 1 alarme falso · ~70 min de treino</p></div>
+<div class="cartao v entra" style="--i:2"><p class="rot" style="font-weight:600;color:var(--tinta)">EfficientNet-B0</p><p class="num verde">99,1%</p><p class="rot">F2 no teste · 1 fogo perdido, 1 alarme falso · 29 min de treino</p></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+<div class="cresce" style="--i:0;display:flex;gap:14px;align-items:flex-start"><x-icon name="Database" style="color:var(--fogo);width:40px;height:40px"></x-icon><p class="rot" style="font-size:25px;line-height:1.35;color:var(--mudo)">Pré-treino ImageNet; aumento de dados só no treino</p></div>
+<div class="cresce" style="--i:1;display:flex;gap:14px;align-items:flex-start"><x-icon name="Settings" style="color:var(--fogo);width:40px;height:40px"></x-icon><p class="rot" style="font-size:25px;line-height:1.35;color:var(--mudo)">Melhor época e limiar escolhidos na validação</p></div>
+<div class="cresce" style="--i:2;display:flex;gap:14px;align-items:flex-start"><x-icon name="Lock" style="color:var(--fogo);width:40px;height:40px"></x-icon><p class="rot" style="font-size:25px;line-height:1.35;color:var(--mudo)">Teste de 207 imagens, aberto uma única vez</p></div>
+<div class="cresce" style="--i:3;display:flex;gap:14px;align-items:flex-start"><x-icon name="Clock" style="color:var(--fogo);width:40px;height:40px"></x-icon><p class="rot" style="font-size:25px;line-height:1.35;color:var(--mudo)">Na CPU do nosso próprio computador</p></div>
+</div>
+<div class="rodape"><span>Ignis Alert · teste: 112 com fogo e 95 sem fogo · scripts/12_treinar.py</span><span class="pg"></span></div>
+<aside>(Heduarda, 45 s) Treinamos três redes conhecidas: ResNet18, DenseNet121 e EfficientNet-B0, todas com o mesmo protocolo. Partem de pesos do ImageNet, o aumento de dados é só no treino, e a melhor época e o limiar de decisão são escolhidos na validação. O teste, com 207 imagens, foi aberto uma única vez, no fim. A DenseNet121 e a EfficientNet-B0 empataram: 99,1 por cento de F2, um fogo perdido e um alarme falso cada. A ResNet18 perdeu três fogos, mas não deu nenhum alarme falso.</aside>
+</section>

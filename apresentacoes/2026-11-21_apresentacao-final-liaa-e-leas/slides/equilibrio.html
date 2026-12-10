@@ -1,0 +1,24 @@
+<section id="equilibrio" class="papel">
+<div class="faixa-topo"></div>
+<div class="cab">
+<p class="pilula">LIAA · O EQUILÍBRIO DO TREINO</p>
+<h2>Equilibrar sem apagar nem duplicar: cada imagem ganha um peso no sorteio</h2>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:22px">
+<p class="nota" style="font-size:26px">Chance de cada classe no sorteio do treino (971 imagens)</p>
+<div class="trilho"><p class="qual" style="width:170px">com fogo</p><div class="barra fogo" style="width:270px;--i:0"></div><p class="val">54,1% → 50%</p></div>
+<div class="trilho"><p class="qual" style="width:170px">sem fogo</p><div class="barra sem" style="width:230px;--i:1"></div><p class="val">45,9% → 50%</p></div>
+<p class="texto" style="font-size:28px">O peso muda só o sorteio. Nenhuma imagem é apagada ou copiada, e validação e teste ficam com a distribuição real.</p>
+</div>
+<div class="cartao entra" style="--i:1"><h3>O peso não cria exemplos</h3>
+<p class="rot">Sem fogo no treino, fora da floresta:</p>
+<table style="font-size:28px"><tr><th>Ambiente</th><th style="text-align:right">Imagens</th></tr>
+<tr><td>casa</td><td style="text-align:right">3</td></tr>
+<tr><td>prédios</td><td style="text-align:right">4</td></tr>
+<tr><td>cidade</td><td style="text-align:right">13</td></tr></table>
+<p class="rot">Faltam fotos reais de cenas urbanas sem fogo.</p></div>
+</div>
+<div class="rodape"><span>Ignis Alert · etapa 8 · scripts/08_equilibrio.py</span><span class="pg"></span></div>
+<aside>(Heduarda, 30 s) Para equilibrar o treino, não apagamos nem duplicamos imagens. Cada imagem ganha um peso no sorteio: com fogo era 54 por cento do sorteio e passou a 50; sem fogo, de 46 para 50. A validação e o teste ficam com a distribuição real. Mas o peso não cria exemplos: no treino há só 3 casas, 4 prédios e 13 cenas de cidade sem fogo. Isso só se resolve com fotos novas.</aside>
+</section>

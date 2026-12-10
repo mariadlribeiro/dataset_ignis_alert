@@ -1,0 +1,16 @@
+<section id="resposta">
+<div class="head">
+<p class="eyebrow">A resposta · média das 3 sementes</p>
+<h2 class="t">Os negativos deixam a rede mais cautelosa, não melhor em separar</h2>
+</div>
+<table class="tb" style="font-size:28px">
+<tr><th style="width:56%">Medida</th><th style="width:22%;text-align:right">v12</th><th style="width:22%;text-align:right">v12_neg</th></tr>
+<tr><td>Alarme falso no pôr do sol (limiar da validação)</td><td style="text-align:right">25,0%</td><td style="text-align:right">8,3%</td></tr>
+<tr><td>Fogo encontrado nas fotos de outra fonte</td><td style="text-align:right">94,2%</td><td style="text-align:right">71,2%</td></tr>
+<tr><td>Pôr do sol com o mesmo recall de 90%</td><td style="text-align:right">19,4%</td><td style="text-align:right">17,6%</td></tr>
+<tr><td>AUC fogo × pôr do sol (sem limiar)</td><td style="text-align:right">0,910</td><td style="text-align:right">0,921</td></tr>
+<tr><td>Variação do pôr do sol entre sementes</td><td style="text-align:right">18% a 43%</td><td style="text-align:right">14% a 19%</td></tr>
+</table>
+<div class="licao"><p class="k">Em uma frase</p><p class="v">Menos alarme falso no pôr do sol, mas à custa de fogo perdido. Com o mesmo recall, empatam: a dependência de cor continua. O ganho real é estabilidade entre treinos.</p></div>
+<aside>Resposta (2 min). A média das probabilidades das três redes tira boa parte do ruído de semente. Ler a tabela de cima para baixo: a v12_neg dá menos alarme no pôr do sol, mas perde 12 fogos que a v12 achava (McNemar p = 0,0005). Quando forçamos as duas ao mesmo recall de 90%, o pôr do sol fica igual (19% e 18%) e a AUC também. Então os negativos funcionam como subir o limiar, não como ensinar a rede a ver a chama. O que eles dão de verdade é estabilidade. Custo da média: rodar 3 redes no aplicativo. Números: relatorios/22_sementes/resumo.txt.</aside>
+</section>

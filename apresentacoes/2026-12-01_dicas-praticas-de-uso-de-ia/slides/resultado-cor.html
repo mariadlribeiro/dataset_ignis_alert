@@ -1,0 +1,16 @@
+<section id="resultado-cor" class="escuro" data-transition="fade">
+<div class="cab">
+<p class="pilula neutra">O EXPERIMENTO PEDIDO · 3 SEMENTES POR GRUPO</p>
+<h2>Aumento de cor no treino reduziu o atalho</h2>
+</div>
+<div class="faixas">
+<div class="faixa-linha"><p class="nome">Pôr do sol: alarme falso<span>sem aumento · média 25,9%</span></p><div class="regua"><div class="base"></div><div class="faixa antes" style="left:204px;width:203px;--i:0"></div></div></div>
+<div class="faixa-linha"><p class="nome">Pôr do sol: alarme falso<span>com aumento de cor · média 8,6%</span></p><div class="regua"><div class="base"></div><div class="faixa depois" style="left:0;width:163px;--i:1"></div></div></div>
+<div class="faixa-linha"><p class="nome">Cinza: fogo encontrado<span>sem aumento · média 41,1%</span></p><div class="regua"><div class="base"></div><div class="faixa antes" style="left:275px;width:432px;--i:2"></div></div></div>
+<div class="faixa-linha"><p class="nome">Cinza: fogo encontrado<span>com aumento de cor · média 91,7%</span></p><div class="regua"><div class="base"></div><div class="faixa depois" style="left:972px;width:88px;--i:3"></div></div></div>
+<div class="escala"><span></span><div class="marcas"><span style="left:0">0%</span><span style="left:258px">25%</span><span style="left:530px">50%</span><span style="left:805px">75%</span><span style="left:1040px">100%</span></div></div>
+</div>
+<p class="nota">Cada faixa vai da pior à melhor de 3 sementes (EfficientNet-B0); as faixas não se tocam. Grad-CAM: os 3 pores do sol que ainda dão alarme ficam logo acima do limiar, e o calor ainda cai no laranja (58%). <b>Cuidado:</b> só 27 fotos; uma semente perdeu 4 incêndios; luzes à noite sem ganho claro.</p>
+<div class="rodape"><span>Etapa 17 · relatorios/17_cor</span><span class="pg"></span></div>
+<aside>Este é o experimento que o professor pediu. Treinamos a mesma rede com parte das imagens em cinza e as cores variando muito, só no treino. Repetimos com três sementes, porque descobrimos que só trocar a semente muda bastante o resultado. Cada faixa vai da pior à melhor semente. No pôr do sol, o alarme falso caiu de 26% para 9% em média, e a pior semente nova ficou abaixo da melhor antiga. Em cinza, a rede passou de 41% para 92% dos incêndios. Os cuidados: são só 27 fotos de pôr do sol, uma semente perdeu quatro incêndios no teste principal, e as luzes à noite não melhoraram. No Grad-CAM, os três pores do sol que ainda dão alarme estão logo acima do limiar, e a rede ainda olha o laranja neles; os que deixaram de dar alarme eram os de céu mais laranja. Por isso o próximo passo é o que o professor sugeriu: pôr cenas laranja sem fogo no treino, e mais fotos de pôr do sol e de noite.</aside>
+</section>

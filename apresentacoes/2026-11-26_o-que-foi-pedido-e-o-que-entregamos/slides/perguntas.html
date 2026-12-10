@@ -1,0 +1,19 @@
+<section id="perguntas">
+<p class="eyebrow">As 11 perguntas da avaliação</p>
+<h2>Dez respondidas com dados, uma fora desta etapa</h2>
+<table class="pequena">
+<tr><th>Nº</th><th>Pergunta</th><th>Resposta</th></tr>
+<tr><td>1</td><td>Quase duplicatas por embeddings</td><td>CLIP + revisão cega: 4 cenas repetidas, 30 do mesmo incêndio; sem elas, 99,0%</td></tr>
+<tr><td>2</td><td>Concordância humana × IA</td><td>400 fotos: fogo 399 iguais; ambiente era o ponto fraco da IA</td></tr>
+<tr><td>3</td><td>Negativos difíceis</td><td>128 fotos (8,6% a 10,9%) e faróis à noite (3 de 19)</td></tr>
+<tr><td>4</td><td>Fumaça × nuvem e neblina</td><td>Critérios em GUIA_ROTULAGEM.md; neblina: 1 a 2 alarmes em 12</td></tr>
+<tr><td>5</td><td>Linha de base de cor e tons de cinza</td><td>Só cor: 91,3%. Em cinza, o recall cai de 99,1% para 25%</td></tr>
+<tr><td>6</td><td>Grad-CAM</td><td>Acertos: 60% da atenção na chama; pôr do sol: 65% no laranja</td></tr>
+<tr><td>7</td><td>Conjunto externo</td><td>Atalho (297), difíceis (240) e 2ª rodada (80), da 2ª fonte</td></tr>
+<tr><td>8</td><td>Classificação ou detecção</td><td>Classificação (“há fogo?”); caixas ficam para depois</td></tr>
+<tr><td>9</td><td>Qual erro é mais grave</td><td>Incêndio perdido: F2 e limiar 0,227; o custo aparece no pôr do sol</td></tr>
+<tr><td>10</td><td>EfficientNet-B0 no celular</td><td>Fora desta etapa; 35 ms por imagem no computador</td></tr>
+<tr><td>11</td><td>Datasheet</td><td>DATASHEET.md com versões v1.0 e v1.1; EXIF e GPS removidos</td></tr>
+</table>
+<aside>Respondidas com dados: 1 a 9 e 11. Na 1, a triagem dos 53 pares achou cenas repetidas que o dHash não pegou; o resultado não mudou. Fora por decisão: 10. Na privacidade, 229 fotos tinham EXIF e 20 tinham GPS; nenhuma tinha rosto ou placa legível.</aside>
+</section>

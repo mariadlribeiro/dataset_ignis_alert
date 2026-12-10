@@ -1,0 +1,16 @@
+<section id="cor" class="escuro">
+<p class="eyebrow">Quanto dos 99% vem da cor?</p>
+<h2>A rede olha a chama, mas depende muito do laranja</h2>
+<div class="grandes">
+<div class="grande sobe"><div class="num">99,1%</div><p>fogo encontrado, imagem colorida</p></div>
+<div class="seta sobe d1">→</div>
+<div class="grande sobe d2"><div class="num acc">25%</div><p>a mesma imagem em tons de cinza</p></div>
+</div>
+<div class="cards c3" style="margin-top:72px">
+<div class="card"><h3>Só cor: 91,3%</h3><p>Um classificador que vê apenas o histograma de cores acerta quase todo o teste. A rede ganha 7,7 pontos, quase todos em menos alarmes falsos.</p></div>
+<div class="card"><h3>Grad-CAM, acertos: 60%</h3><p>Nas fotos com fogo, 60% da atenção da rede cai em pixels cor de chama. Ela olha o lugar certo.</p></div>
+<div class="card"><h3>Grad-CAM, pôr do sol: 65%</h3><p>Nos alarmes falsos de pôr do sol, a atenção cai no laranja do céu. É o atalho que explica os 22%.</p></div>
+</div>
+<p class="fonte">EfficientNet-B0, as mesmas 207 imagens de teste e o mesmo limiar. Nas três redes, o recall em cinza ficou entre 3,6% e 25%. Etapas 15b, 15c e 15d.</p>
+<aside>Responde às perguntas 5 e 6 da avaliação. Não é um defeito escondido: é o limite que o dataset revelou. Por isso o aplicativo pede confirmação humana, e o próximo treino precisa de mais cenas laranja sem fogo. A rede nunca viu imagens em cinza no treino, então alguma queda era esperada; o tamanho dela é o que importa.</aside>
+</section>

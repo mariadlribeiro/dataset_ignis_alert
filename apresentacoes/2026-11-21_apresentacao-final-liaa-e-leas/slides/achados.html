@@ -1,0 +1,12 @@
+<section id="achados" class="escuro">
+<p class="pilula leas">LEAS · O QUE O BENCHMARK MOSTROU</p>
+<h2>Uma ou duas imagens de diferença não provam que uma rede é melhor</h2>
+<div class="cartoes">
+<div class="cartao entra" style="--i:0"><p class="num">1 a 5</p><h3>alarmes falsos só por acaso</h3><p class="rot">Mesma EfficientNet-B0, 3 sementes. O F2 ficou em 99,1% nas três: ele não enxerga essa variação.</p></div>
+<div class="cartao entra" style="--i:1"><p class="num" style="font-size:64px">99,5–99,8%</p><h3>F2 na validação, nas 3 redes</h3><p class="rot">A validação de 210 imagens saturou e não separa as arquiteturas.</p></div>
+<div class="cartao entra" style="--i:2"><p class="num">1 imagem</p><h3>com e sem aumento de dados</h3><p class="rot">Menos que a variação entre sementes: neste teste, o aumento não fez diferença mensurável.</p></div>
+</div>
+<p class="nota" style="font-size:28px">Por isso relatamos <b style="color:var(--claro)">fogo perdido e alarme falso junto com o F2</b>, e escolhemos a rede pelo custo, não por uma vantagem de uma imagem.</p>
+<div class="rodape"><span>Ignis Alert · campanhas sementes, redes e aumento</span><span class="pg"></span></div>
+<aside>(Heduarda, 45 s) O benchmark mostrou três coisas que mudam como lemos os números. Primeiro: rodando a mesma rede com três sementes, os alarmes falsos foram de 1 a 5 só por acaso, e o F2 ficou igual nas três, porque ele pesa mais o fogo perdido. Segundo: na validação, as três redes ficaram entre 99,5 e 99,8 por cento; a validação saturou. Terceiro: com e sem aumento de dados, a diferença foi de uma imagem, menos que o acaso. Conclusão: uma ou duas imagens de diferença não provam que uma rede é melhor. Por isso escolhemos pelo custo.</aside>
+</section>
